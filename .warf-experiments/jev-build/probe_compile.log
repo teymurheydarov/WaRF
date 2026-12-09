@@ -1,0 +1,15 @@
+missed build break  12 changes: new diagnostic on an added line  3; both compiles reached the end 12; seconds per compile median 1
+    28c82ff:metadata.h:defective                       warning: #pragma once in main file
+    a2bb7c3:write_controller.h:defective               warning: #pragma once in main file
+    d343c3f:db_test.cc:defective                       warning: moving a local object in a return statement prevents copy elision [-Wpessimizing-move]
+caught build break  12 changes: new diagnostic on an added line  6; both compiles reached the end 12; seconds per compile median 1
+    4be6d44:sst_dump_tool.cc:defective                 warning: format '%lu' expects argument of type 'long unsigned int', but argument 3 has type 'size_t' {aka 'long long un
+    d55c2ba:version_set.cc:defective                   error: 'port' has not been declared
+    2074ddd:env_mirror.cc:defective                    warning: unused variable 'bs' [-Wunused-variable]
+    53af5d8:db_test.cc:defective                       error: 'periodic_non_writable_' was not declared in this scope
+    d367555:options.cc:defective                       error: variable or field 'Java_org_rocksdb_Options_setAllowConcurrentMemtableWrite' declared void
+    f4d9863:rocksjni.cc:defective                      error: variable or field 'Java_org_rocksdb_RocksDB_setOptions' declared void
+other defect        12 changes: new diagnostic on an added line  0; both compiles reached the end 12; seconds per compile median 1
+clean               12 changes: new diagnostic on an added line  0; both compiles reached the end 12; seconds per compile median 1
+
+Go rule (README): missed build breaks with a new diagnostic 3/12 (needs >= 4), clean 0/12 (needs <= 1) -> NO GO

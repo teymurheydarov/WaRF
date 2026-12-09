@@ -1,0 +1,28 @@
+
+=== RocksDB: 800 changes, 716 with LOCATE shown the commit context
+  PANEL3      73.6%  (mean of 5: 73.6%)
+  PANEL3-CC   72.6%  (mean of 5: 72.9%)
+  COMBINED    72.9%  (mean of 5: 73.2%)
+  PANEL3-CC vs PANEL3 (rep 0): 16 vs 24, exact McNemar p = 0.268
+  COMBINED vs PANEL3 (rep 0): 22 vs 28, exact McNemar p = 0.480
+  COMBINED: weight on r_old, median of 50 fits +0.187
+
+=== DuckDB: 800 changes, 701 with LOCATE shown the commit context
+  PANEL3      76.5%  (mean of 5: 76.6%)
+  PANEL3-CC   77.4%  (mean of 5: 77.5%)
+  COMBINED    78.1%  (mean of 5: 77.9%)
+  PANEL3-CC vs PANEL3 (rep 0): 13 vs 6, exact McNemar p = 0.167
+  COMBINED vs PANEL3 (rep 0): 23 vs 10, exact McNemar p = 0.035
+  COMBINED: weight on r_old, median of 50 fits +0.144
+
+=== PPSSPP: 800 changes, 614 with LOCATE shown the commit context
+  PANEL3      70.8%  (mean of 5: 70.8%)
+  PANEL3-CC   71.1%  (mean of 5: 71.0%)
+  COMBINED    71.9%  (mean of 5: 71.7%)
+  PANEL3-CC vs PANEL3 (rep 0): 19 vs 16, exact McNemar p = 0.736
+  COMBINED vs PANEL3 (rep 0): 27 vs 18, exact McNemar p = 0.233
+  COMBINED: weight on r_old, median of 50 fits +0.151
+
+=== Summed over the three projects (rep 0)
+  PANEL3-CC: 48 vs 46, p = 0.918; 5-rep gains -0.8, +0.8, +0.2
+  COMBINED: 72 vs 56, p = 0.185; 5-rep gains -0.4, +1.3, +0.9 -> not promoted (README promotion rule)

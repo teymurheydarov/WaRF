@@ -1,0 +1,36 @@
+Exact McNemar power (two-sided, alpha 0.05); gain = true balanced-accuracy gain averaged over the projects;
+discordant = changes the two arms decide differently, as a share of all changes
+
+400 + 400 per project, 5% discordant
+  projects  gain 0.5  gain 1.0  gain 1.5  gain 2.0
+  1             7.5%     21.1%     44.1%     70.3%
+  2            10.8%     36.9%     72.4%     94.1%
+  3            15.6%     54.0%     89.2%     99.3%
+  4            23.8%     71.5%     97.0%     99.9%
+
+400 + 400 per project, 10% discordant
+  projects  gain 0.5  gain 1.0  gain 1.5  gain 2.0
+  1             4.6%     10.8%     21.5%     36.9%
+  2             8.9%     23.8%     47.0%     71.5%
+  3            11.0%     32.6%     62.9%     86.8%
+  4            12.0%     39.0%     73.4%     93.8%
+
+1000 + 1000 per project, 5% discordant
+  projects  gain 0.5  gain 1.0  gain 1.5  gain 2.0
+  1            13.4%     46.2%     82.8%     97.9%
+  2            26.2%     78.7%     98.8%    100.0%
+  3            38.7%     92.9%     99.9%    100.0%
+  4            48.1%     97.6%    100.0%    100.0%
+
+1000 + 1000 per project, 10% discordant
+  projects  gain 0.5  gain 1.0  gain 1.5  gain 2.0
+  1             8.9%     26.2%     53.0%     78.7%
+  2            14.7%     48.1%     83.2%     97.6%
+  3            21.9%     67.5%     95.4%     99.8%
+  4            27.4%     79.3%     98.8%    100.0%
+
+Judging per project for 40 history + N test defects, at the observed rates
+  DuckDB rates, 400 test defects: about 1302 candidates judged, 33 judge-A and 12 judge-B batches of 40 (DuckDB's own run for 400: 33 + 18)
+  DuckDB rates, 1000 test defects: about 3078 candidates judged, 77 judge-A and 28 judge-B batches of 40 (DuckDB's own run for 400: 33 + 18)
+  PPSSPP rates, 400 test defects: about 1124 candidates judged, 28 judge-A and 12 judge-B batches of 40 (PPSSPP's own run for 400: 29 + 14)
+  PPSSPP rates, 1000 test defects: about 2657 candidates judged, 66 judge-A and 27 judge-B batches of 40 (PPSSPP's own run for 400: 29 + 14)

@@ -1,0 +1,20 @@
+
+=== RocksDB: 253 matched pairs
+  matched (primary)    PANEL3  74.7% (mean of 5 74.8%)   PANEL3-H  74.9% (mean of 5 74.9%)   7 vs 6, p = 1.000
+  all 800 (secondary)  PANEL3  73.6% (mean of 5 73.6%)   PANEL3-H  72.5% (mean of 5 72.5%)   6 vs 15, p = 0.078
+  within bins of n_365 (all 800, rep 0, PANEL3 -> PANEL3-H): 0-0 (56/34): 76.1 -> 73.7; 1-2 (45/56): 69.5 -> 69.5; 3-5 (46/77): 77.9 -> 75.5; 6-12 (68/80): 72.4 -> 71.7; 13-+ (185/153): 72.8 -> 71.9
+  seat AUC on the matched changes, without -> with history: BOUNDARY 0.786 -> 0.788; LOCATE 0.808 -> 0.807; CHECKLIST 0.800 -> 0.804
+
+=== DuckDB: 303 matched pairs
+  matched (primary)    PANEL3  76.2% (mean of 5 76.0%)   PANEL3-H  75.6% (mean of 5 75.5%)   5 vs 9, p = 0.424
+  all 800 (secondary)  PANEL3  76.5% (mean of 5 76.6%)   PANEL3-H  76.2% (mean of 5 76.2%)   8 vs 10, p = 0.815
+  within bins of n_365 (all 800, rep 0, PANEL3 -> PANEL3-H): 0-0 (41/53): 88.9 -> 88.9; 1-2 (41/57): 75.0 -> 75.9; 3-5 (36/57): 72.4 -> 75.2; 6-12 (76/94): 70.5 -> 69.3; 13-+ (206/139): 76.9 -> 75.9
+  seat AUC on the matched changes, without -> with history: BOUNDARY 0.842 -> 0.840; LOCATE 0.837 -> 0.832; CHECKLIST 0.828 -> 0.824
+
+=== PPSSPP: 251 matched pairs
+  matched (primary)    PANEL3  68.9% (mean of 5 69.1%)   PANEL3-H  69.3% (mean of 5 69.5%)   11 vs 9, p = 0.824
+  all 800 (secondary)  PANEL3  70.8% (mean of 5 70.8%)   PANEL3-H  71.5% (mean of 5 71.4%)   18 vs 12, p = 0.362
+  within bins of n_365 (all 800, rep 0, PANEL3 -> PANEL3-H): 0-0 (25/72): 82.4 -> 81.1; 1-2 (21/51): 76.2 -> 75.2; 3-5 (38/57): 68.9 -> 72.4; 6-12 (61/89): 64.0 -> 63.4; 13-+ (255/131): 70.2 -> 71.2
+  seat AUC on the matched changes, without -> with history: BOUNDARY 0.750 -> 0.755; LOCATE 0.756 -> 0.758; CHECKLIST 0.731 -> 0.741
+
+PRIMARY, matched changes summed over the three projects (rep 0): PANEL3-H right only 23, PANEL3 only 24, p = 1.000; 5-rep gains +0.1, -0.5, +0.4 -> not promoted (README promotion rule)

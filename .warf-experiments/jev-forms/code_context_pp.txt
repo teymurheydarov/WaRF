@@ -1,0 +1,92 @@
+// Core/Config.h
+class Request;
+class RequestManager;
+struct UrlEncoder;
+class Section;
+class IniFile;
+class PlayTimeTracker {
+struct PlayTime {
+struct ConfigSetting;
+struct ConfigSettingRef;
+struct ConfigSectionMeta {
+struct DisplayLayoutConfig : public ConfigBlock {
+struct TouchControlConfig : public ConfigBlock {
+enum { CUSTOM_BUTTON_COUNT = 20 };
+struct GestureControlConfig : public ConfigBlock {
+struct Config : public ConfigBlock {
+// Core/System.h
+class MetaFileSystem;
+class ParamSFOData;
+enum GlobalUIState {
+class GraphicsContext;
+enum class GPUBackend;
+enum class BootState {
+struct BootRequest {
+// Common/StringUtils.h
+#define strncasecmp _strnicmp
+#define strcasecmp _stricmp
+enum class StringRestriction {
+// Common/Log.h
+#define	NOTICE_LEVEL  1  // VERY important information that is NOT errors. Like startup and debugprintfs from the game itself.
+#define	ERROR_LEVEL   2  // Important errors.
+#define	WARNING_LEVEL 3  // Something is suspicious.
+#define	INFO_LEVEL    4  // General information.
+#define	DEBUG_LEVEL   5  // Detailed debugging - might make things slow.
+#define	VERBOSE_LEVEL 6  // Noisy debugging - sometimes needed but usually unimportant.
+enum class Log {
+enum class LogLevel : int {
+struct LogChannel {
+#define MAX_LOGLEVEL DEBUG_LEVEL
+#define GENERIC_LOG(t, v, ...) \
+#define ERROR_LOG(t,...)   do { GENERIC_LOG(t, LogLevel::LERROR,   __VA_ARGS__) } while (false)
+#define WARN_LOG(t,...)    do { GENERIC_LOG(t, LogLevel::LWARNING, __VA_ARGS__) } while (false)
+#define NOTICE_LOG(t,...)  do { GENERIC_LOG(t, LogLevel::LNOTICE,  __VA_ARGS__) } while (false)
+#define INFO_LOG(t,...)    do { GENERIC_LOG(t, LogLevel::LINFO,    __VA_ARGS__) } while (false)
+#define DEBUG_LOG(t,...)   do { GENERIC_LOG(t, LogLevel::LDEBUG,   __VA_ARGS__) } while (false)
+#define VERBOSE_LOG(t,...) do { GENERIC_LOG(t, LogLevel::LVERBOSE, __VA_ARGS__) } while (false)
+enum class DebugCounter {
+typedef void (*AssertNoCallbackFunc)(const char *message, void *userdata);
+#define __FILENAME__ (__builtin_strrchr(__FILE__, '/') ? __builtin_strrchr(__FILE__, '/') + 1 : (__builtin_strrchr(__FILE__, '\\') ? __builtin_strrchr(__FILE__, '\\') + 1 : __FILE__))
+#define __FILENAME__ __FILE__
+#define _dbg_assert_(_a_) \
+#define _dbg_assert_or_log_(_a_) \
+#define _dbg_assert_msg_(_a_, ...) \
+#define _dbg_assert_msg_or_log_(_a_, log, ...) \
+#define _dbg_assert_(_a_) {}
+#define _dbg_assert_or_log_(_a_) \
+#define _dbg_assert_msg_(_a_, _desc_, ...) {}
+#define _dbg_assert_msg_or_log_(_a_, log, ...) \
+#define _assert_(_a_) \
+#define _assert_msg_(_a_, ...) \
+// Core/Reporting.h
+class PointerWrap;
+struct MIPSExceptionInfo;
+enum class ReportStatus {
+// Core/HLE/HLE.h
+class PointerWrap;
+class PSPAction;
+typedef void (* HLEFunc)(MIPSState *mips);
+enum {
+struct HLEFunction {
+struct HLEModule {
+typedef char SyscallModuleName[32];
+struct Syscall {
+#define PARAM(n) mips->r[MIPS_REG_A0 + n]
+#define PARAM64(n) (mips->r[MIPS_REG_A0 + n] | ((u64)mips->r[MIPS_REG_A0 + n + 1] << 32))
+#define PARAMF(n) mips->f[12 + n]
+#define RETURN(n) mips->r[MIPS_REG_V0] = n;
+#define RETURN64(n) {u64 RETURN64_tmp = n; mips->r[MIPS_REG_V0] = RETURN64_tmp & 0xFFFFFFFF; mips->r[MIPS_REG_V1] = RETURN64_tmp >> 32;}
+#define RETURNF(fl) mips->f[0] = fl
+struct HLEModuleMeta {
+#define hleCall(module, retType, funcName, ...) hleCallImpl<retType>(#module, #funcName, funcName, ## __VA_ARGS__)
+#define HLE_LOG_LDEBUG LNOTICE
+#define HLE_LOG_LVERBOSE LDEBUG
+#define DEBUG_LOG NOTICE_LOG
+#define VERBOSE_LOG DEBUG_LOG
+#define DEBUG_LEVEL NOTICE_LEVEL
+#define VERBOSE_LEVEL NOTICE_LEVEL
+#define HLE_LOG_LDEBUG LogLevel::LDEBUG
+#define HLE_LOG_LVERBOSE LogLevel::LVERBOSE
+#define hleLogReturnHelper(convert, t, level, res, ...) \
+#define hleLogError(t, res, ...) hleLogReturnHelper(false, t, LogLevel::LERROR, res, ##__VA_ARGS__)
+#define hleLogWarning(t, res, ...) hleLogReturnHelper(false, t, LogLevel::LWARNING, res, ##__VA_ARGS__)

@@ -1,0 +1,40 @@
+
+=== RocksDB: 800 changes, 727 with an old region
+view        AUC     d'    within-class corr with PANEL3 evidence / with BOUNDARY on the diff
+  r_new    0.724   0.846   0.60 / 0.63   (400 defective, 400 clean)
+  r_old    0.686   0.674   0.39 / 0.42   (347 defective, 380 clean)
+  DELTA    0.574   0.265   0.32 / 0.33   (347 defective, 380 clean)
+  PANEL3         73.6%  (mean of 5: 73.6%)
+  PANEL3+DELTA   72.9%  (mean of 5: 72.9%)
+  PANEL3+OLD     74.2%  (mean of 5: 74.2%)
+  PANEL3+DELTA vs PANEL3 (rep 0): 8 vs 14, exact McNemar p = 0.286
+  PANEL3+OLD vs PANEL3 (rep 0): 23 vs 18, exact McNemar p = 0.533
+  PANEL3+OLD: weight on r_old over 50 fits: median +0.206 (range +0.141 .. +0.278; weight on PANEL3's evidence not shown)
+
+=== DuckDB: 800 changes, 719 with an old region
+view        AUC     d'    within-class corr with PANEL3 evidence / with BOUNDARY on the diff
+  r_new    0.779   1.096   0.59 / 0.64   (400 defective, 400 clean)
+  r_old    0.710   0.791   0.38 / 0.43   (363 defective, 356 clean)
+  DELTA    0.611   0.363   0.24 / 0.25   (363 defective, 356 clean)
+  PANEL3         76.5%  (mean of 5: 76.6%)
+  PANEL3+DELTA   77.0%  (mean of 5: 76.9%)
+  PANEL3+OLD     77.2%  (mean of 5: 77.3%)
+  PANEL3+DELTA vs PANEL3 (rep 0): 6 vs 2, exact McNemar p = 0.289
+  PANEL3+OLD vs PANEL3 (rep 0): 16 vs 10, exact McNemar p = 0.327
+  PANEL3+OLD: weight on r_old over 50 fits: median +0.176 (range +0.135 .. +0.225; weight on PANEL3's evidence not shown)
+
+=== PPSSPP: 800 changes, 737 with an old region
+view        AUC     d'    within-class corr with PANEL3 evidence / with BOUNDARY on the diff
+  r_new    0.759   0.983   0.61 / 0.66   (400 defective, 400 clean)
+  r_old    0.673   0.631   0.37 / 0.42   (379 defective, 358 clean)
+  DELTA    0.627   0.472   0.35 / 0.34   (379 defective, 358 clean)
+  PANEL3         70.8%  (mean of 5: 70.8%)
+  PANEL3+DELTA   70.4%  (mean of 5: 70.2%)
+  PANEL3+OLD     71.0%  (mean of 5: 71.1%)
+  PANEL3+DELTA vs PANEL3 (rep 0): 16 vs 19, exact McNemar p = 0.736
+  PANEL3+OLD vs PANEL3 (rep 0): 18 vs 16, exact McNemar p = 0.864
+  PANEL3+OLD: weight on r_old over 50 fits: median +0.165 (range +0.106 .. +0.232; weight on PANEL3's evidence not shown)
+
+=== Summed over the three projects (rep 0)
+  PANEL3+DELTA: 30 vs 35, p = 0.620; 5-rep gains -0.7, +0.3, -0.6 -> not promoted (README promotion rule)
+  PANEL3+OLD: 57 vs 44, p = 0.232; 5-rep gains +0.5, +0.7, +0.3 -> not promoted (README promotion rule)

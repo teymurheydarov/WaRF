@@ -1,0 +1,18 @@
+
+=== RocksDB
+  BOUNDARY  within-class corr. without/with history 0.987; mean shift of p(REJECT): new file (73) -0.003; fix_365 = 0 (352) -0.022; fix_365 = 1 (118) -0.019; fix_365 >= 2 (257) -0.023
+  LOCATE    within-class corr. without/with history 0.987; mean shift of p(REJECT): new file (73) -0.008; fix_365 = 0 (352) -0.010; fix_365 = 1 (118) -0.012; fix_365 >= 2 (257) -0.006
+  CHECKLIST within-class corr. without/with history 0.988; mean shift of p(REJECT): new file (73) -0.006; fix_365 = 0 (352) -0.016; fix_365 = 1 (118) -0.019; fix_365 >= 2 (257) -0.009
+  positive control on the matched changes: PANEL3 74.8%, synthetic arm 79.8% (+5.0, mean of 5)
+
+=== DuckDB
+  BOUNDARY  within-class corr. without/with history 0.987; mean shift of p(REJECT): new file (82) -0.011; fix_365 = 0 (380) -0.024; fix_365 = 1 (129) -0.026; fix_365 >= 2 (209) -0.020
+  LOCATE    within-class corr. without/with history 0.985; mean shift of p(REJECT): new file (82) -0.007; fix_365 = 0 (380) -0.016; fix_365 = 1 (129) -0.004; fix_365 >= 2 (209) -0.006
+  CHECKLIST within-class corr. without/with history 0.980; mean shift of p(REJECT): new file (82) -0.017; fix_365 = 0 (380) -0.022; fix_365 = 1 (129) -0.021; fix_365 >= 2 (209) -0.008
+  positive control on the matched changes: PANEL3 76.0%, synthetic arm 80.3% (+4.2, mean of 5)
+
+=== PPSSPP
+  BOUNDARY  within-class corr. without/with history 0.988; mean shift of p(REJECT): new file (62) -0.018; fix_365 = 0 (359) -0.028; fix_365 = 1 (120) -0.033; fix_365 >= 2 (259) -0.023
+  LOCATE    within-class corr. without/with history 0.984; mean shift of p(REJECT): new file (62) -0.016; fix_365 = 0 (359) -0.018; fix_365 = 1 (120) -0.012; fix_365 >= 2 (259) -0.009
+  CHECKLIST within-class corr. without/with history 0.987; mean shift of p(REJECT): new file (62) -0.009; fix_365 = 0 (359) -0.015; fix_365 = 1 (120) -0.012; fix_365 >= 2 (259) -0.012
+  positive control on the matched changes: PANEL3 69.1%, synthetic arm 74.9% (+5.9, mean of 5)

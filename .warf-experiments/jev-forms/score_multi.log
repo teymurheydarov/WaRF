@@ -1,0 +1,28 @@
+
+=== RocksDB
+  PANEL3       73.6%  (mean of 5: 73.6%)
+  PANEL3+REV   73.9%  (mean of 5: 74.0%)
+  MULTI        74.6%  (mean of 5: 73.9%)
+  PANEL3+REV vs PANEL3 (rep 0): 19 vs 17, exact McNemar p = 0.868
+  MULTI vs PANEL3 (rep 0): 26 vs 18, exact McNemar p = 0.291
+  MULTI weights (median of 50 fits): PANEL3 evidence +0.352, r_old +0.187, r_rev +0.058
+
+=== DuckDB
+  PANEL3       76.5%  (mean of 5: 76.6%)
+  PANEL3+REV   78.2%  (mean of 5: 78.1%)
+  MULTI        78.6%  (mean of 5: 78.5%)
+  PANEL3+REV vs PANEL3 (rep 0): 28 vs 14, exact McNemar p = 0.044
+  MULTI vs PANEL3 (rep 0): 30 vs 13, exact McNemar p = 0.014
+  MULTI weights (median of 50 fits): PANEL3 evidence +0.318, r_old +0.093, r_rev +0.279
+
+=== PPSSPP
+  PANEL3       70.8%  (mean of 5: 70.8%)
+  PANEL3+REV   72.0%  (mean of 5: 71.9%)
+  MULTI        72.0%  (mean of 5: 71.8%)
+  PANEL3+REV vs PANEL3 (rep 0): 35 vs 25, exact McNemar p = 0.245
+  MULTI vs PANEL3 (rep 0): 36 vs 26, exact McNemar p = 0.253
+  MULTI weights (median of 50 fits): PANEL3 evidence +0.330, r_old +0.086, r_rev +0.233
+
+=== Summed over the three projects (rep 0)
+  PANEL3+REV: 82 vs 56, p = 0.033; 5-rep gains +0.3, +1.5, +1.1
+  MULTI: 92 vs 57, p = 0.005; 5-rep gains +0.3, +1.9, +1.0 -> not promoted (README H)

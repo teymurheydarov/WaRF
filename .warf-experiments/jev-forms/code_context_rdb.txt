@@ -1,0 +1,151 @@
+// include/rocksdb/env.h
+#define ROCKSDB_PRINTF_FORMAT_ATTR(format_param, dots_param) \
+#define ROCKSDB_PRINTF_FORMAT_ATTR(format_param, dots_param)
+class DynamicLibrary;
+class FileLock;
+class Logger;
+class RandomAccessFile;
+class SequentialFile;
+class Slice;
+struct DataVerificationInfo;
+class WritableFile;
+class RandomRWFile;
+class MemoryMappedFileBuffer;
+class Directory;
+struct DBOptions;
+struct ImmutableDBOptions;
+struct MutableDBOptions;
+class RateLimiter;
+class ThreadStatusUpdater;
+struct ThreadStatus;
+class FileSystem;
+class SystemClock;
+struct ConfigOptions;
+struct IOOptions;
+struct EnvOptions {
+class Env : public Customizable {
+struct FileAttributes {
+enum WriteLifeTimeHint {
+enum Priority { BOTTOM, LOW, HIGH, READ, USER, TOTAL };
+enum IOPriority {
+enum class IOActivity : uint8_t {
+using FWType = FunctorWrapper<Args...>;
+class SequentialFile {
+struct ReadRequest {
+class RandomAccessFile {
+enum AccessPattern { NORMAL, RANDOM, SEQUENTIAL, WILLNEED, DONTNEED };
+class WritableFile {
+class RandomRWFile {
+class MemoryMappedFileBuffer {
+class Directory {
+enum InfoLogLevel : unsigned char {
+class Logger {
+class FileLock {
+class DynamicLibrary {
+class EnvWrapper : public Env {
+struct Target {
+class SequentialFileWrapper : public SequentialFile {
+class RandomAccessFileWrapper : public RandomAccessFile {
+class WritableFileWrapper : public WritableFile {
+class RandomRWFileWrapper : public RandomRWFile {
+class DirectoryWrapper : public Directory {
+class LoggerWrapper : public Logger {
+// port/port.h
+#define ROCKSDB_THREAD_YIELD_CHECK_ABORT() \
+#define ROCKSDB_THREAD_YIELD_CHECK_ABORT() (false)
+// include/rocksdb/db.h
+struct ColumnFamilyOptions;
+struct CompactionOptions;
+struct CompactRangeOptions;
+struct DBOptions;
+struct ExternalSstFileInfo;
+struct FlushOptions;
+struct FlushWALOptions;
+struct IOStatsContext;
+struct Options;
+struct PerfContext;
+struct ReadOptions;
+struct TableProperties;
+struct WriteOptions;
+struct WaitForCompactOptions;
+class Env;
+class CoroDB;
+class EventListener;
+class FileSystem;
+class LazyWideColumns;
+class LazyWideColumnsBatch;
+class MultiScan;
+class Replayer;
+class StatsHistoryIterator;
+class TraceReader;
+class TraceWriter;
+class WriteBatch;
+struct ColumnFamilyDescriptor {
+struct OutputMetadata {
+struct MultiGetOutputMetadata {
+class ColumnFamilyHandle {
+class FileIngestionHandle {
+struct GetMergeOperandsOptions {
+using ContinueCallback = std::function<bool(Slice)>;
+using TablePropertiesCollection =
+class DB {
+class AsyncCallback {
+class CallbackWrapper final : public AsyncCallback {
+struct Properties {
+enum class SizeApproximationFlags : uint8_t {
+struct WriteStallStatsMapKeys {
+// util/coding.h
+#define PLATFORM_UNALIGNED_ACCESS_NOT_ALLOWED
+// util/random.h
+class Random {
+enum : uint32_t {
+enum : uint64_t {
+enum : uint32_t { kMaxNext = M };
+class Random32 {
+class Random64 {
+// include/rocksdb/slice.h
+class Slice {
+class OptSlice {
+class PinnableSlice : public Slice, public Cleanable {
+struct SliceParts {
+// util/string_util.h
+class Slice;
+// db/dbformat.h
+class InternalKey;
+enum ValueType : unsigned char {
+struct UserKeyRange {
+struct UserKeyRangeOpt {
+struct ParsedInternalKey {
+class InternalKeyComparator
+class InternalKey {
+class IterKey {
+class InternalKeySliceTransform : public SliceTransform {
+struct RangeTombstone {
+struct ParsedInternalKeyComparator {
+class PredecessorWALInfo {
+// include/rocksdb/options.h
+class Cache;
+class CompactionFilter;
+class CompactionFilterFactory;
+class Comparator;
+class ConcurrentTaskLimiter;
+class Env;
+enum InfoLogLevel : unsigned char;
+class SstFileManager;
+class FilterPolicy;
+class Logger;
+class MergeOperator;
+class Snapshot;
+class MemTableRepFactory;
+class RateLimiter;
+class ReadScopedBlockBufferProvider;
+class Slice;
+class Statistics;
+class InternalKeyComparator;
+class WalFilter;
+class FileSystem;
+class IndexFactory;
+using UserDefinedIndexFactory = IndexFactory;
+class IODispatcher;
+struct Options;
+struct DbPath;

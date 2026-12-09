@@ -1,0 +1,14 @@
+=== RocksDB (50 defective, 50 clean)
+  FWD (diff without function context): AUC 0.751, d' 0.949
+  REV (the change undone):             AUC 0.613, d' +0.472
+  within-class corr.: FWD-REV 0.45; REV-PANEL3 evidence 0.39; predicted gain of PANEL3 + REV +0.0 points
+=== DuckDB (50 defective, 50 clean)
+  FWD (diff without function context): AUC 0.878, d' 1.684
+  REV (the change undone):             AUC 0.784, d' +1.059
+  within-class corr.: FWD-REV 0.50; REV-PANEL3 evidence 0.51; predicted gain of PANEL3 + REV +0.5 points
+=== PPSSPP (50 defective, 50 clean)
+  FWD (diff without function context): AUC 0.799, d' 1.195
+  REV (the change undone):             AUC 0.734, d' +0.874
+  within-class corr.: FWD-REV 0.32; REV-PANEL3 evidence 0.17; predicted gain of PANEL3 + REV +3.1 points
+
+Go rule (README F): mean predicted gain +1.2 (needs >= +1.5) -> NO GO

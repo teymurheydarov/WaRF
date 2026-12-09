@@ -1,0 +1,15 @@
+
+=== RocksDB
+  INDEP  PANEL3 73.6%  PANEL3+OLD 75.9% (+2.2),  median weight on the view +0.570
+  NOISE  PANEL3 73.6%  PANEL3+OLD 81.0% (+7.4),  median weight on the view -1.775
+  NULL   PANEL3 73.6%  PANEL3+OLD 73.5% (-0.2),  median weight on the view -0.082
+
+=== DuckDB
+  INDEP  PANEL3 76.6%  PANEL3+OLD 79.0% (+2.4),  median weight on the view +0.566
+  NOISE  PANEL3 76.6%  PANEL3+OLD 84.4% (+7.8),  median weight on the view -2.102
+  NULL   PANEL3 76.6%  PANEL3+OLD 76.1% (-0.5),  median weight on the view -0.045
+
+=== PPSSPP
+  INDEP  PANEL3 70.8%  PANEL3+OLD 71.9% (+1.1),  median weight on the view +0.594
+  NOISE  PANEL3 70.8%  PANEL3+OLD 77.5% (+6.6),  median weight on the view -1.685
+  NULL   PANEL3 70.8%  PANEL3+OLD 71.2% (+0.4),  median weight on the view -0.081

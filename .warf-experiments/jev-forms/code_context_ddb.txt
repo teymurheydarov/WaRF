@@ -1,0 +1,118 @@
+// src/include/duckdb/main/client_context.hpp
+class Logger;
+class Appender;
+class AttachedDatabase;
+class Catalog;
+class CatalogSearchPath;
+class ColumnDataCollection;
+class DatabaseInstance;
+class FileOpener;
+class Context;
+class LogicalOperator;
+class PreparedStatement;
+class PreparedStatementData;
+class StatementIterator;
+struct PreprocessedStatement;
+class Relation;
+class BufferedFileWriter;
+class QueryProfiler;
+class ClientContextLock;
+struct CreateScalarFunctionInfo;
+class ScalarFunctionCatalogEntry;
+struct ActiveQueryContext;
+struct ParserOptions;
+class SimpleBufferedData;
+class BufferedData;
+struct ClientData;
+class ClientContextState;
+class Connection;
+class PhysicalTransaction;
+class RegisteredStateManager;
+struct TransactionInfo;
+struct StatementParameter {
+struct StatementSignature {
+enum class ClientInterruptState : uint8_t { NOT_INTERRUPTED, INTERRUPTED, INTERRUPTS_SUPPRESSED };
+class ClientContext : public enable_shared_from_this<ClientContext> {
+enum class Retention : uint8_t { UNDECIDED, RETAINED_AT_SUBMISSION };
+class ClientContextLock {
+// src/include/duckdb/common/exception.hpp
+enum class PhysicalType : uint8_t;
+struct LogicalType;
+class Expression;
+class ParsedExpression;
+class QueryErrorContext;
+class TableRef;
+struct hugeint_t;
+class optional_idx; // NOLINT: matching std style
+struct QueryLocation;
+#define ASSERT_RESTRICT(left_start, left_end, right_start, right_end)                                                  \
+enum class ExceptionType : uint8_t {
+class Exception : public std::runtime_error {
+class ConnectionException : public Exception {
+class PermissionException : public Exception {
+class OutOfRangeException : public Exception {
+class OutOfMemoryException : public Exception {
+class SyntaxException : public Exception {
+class ConstraintException : public Exception {
+class DependencyException : public Exception {
+class IOException : public Exception {
+class DataCorruptionException : public Exception {
+class ResourceInUseException : public Exception {
+class MissingExtensionException : public Exception {
+class NotImplementedException : public Exception {
+class AutoloadException : public Exception {
+class SerializationException : public Exception {
+class SequenceException : public Exception {
+class InterruptException : public Exception {
+class FatalException : public Exception {
+class InternalException : public Exception {
+class InvalidInputException : public Exception {
+class ExecutorException : public Exception {
+class InvalidConfigurationException : public Exception {
+class InvalidTypeException : public Exception {
+class TypeMismatchException : public Exception {
+class ParameterNotAllowedException : public Exception {
+class ParameterNotResolvedException : public Exception {
+// src/include/duckdb/common/string_util.hpp
+#define DUCKDB_QUOTE_DEFINE_IMPL(x) #x
+#define DUCKDB_QUOTE_DEFINE(x)      DUCKDB_QUOTE_DEFINE_IMPL(x)
+class StringUtil {
+struct EnumStringLiteral {
+// src/include/duckdb/common/common.hpp
+// src/include/duckdb/common/vector_operations/vector_operations.hpp
+class CastFunctionSet;
+struct GetCastFunctionInput;
+class Context;
+struct VectorOperations {
+// src/include/duckdb/planner/operator/logical_get.hpp
+class TableCatalogEntry;
+class DynamicTableFilterSet;
+struct LogicalPlanSQLExportField;
+class LogicalGet : public LogicalOperator {
+// src/include/duckdb/execution/expression_executor.hpp
+class Allocator;
+class ClientContext;
+class Context;
+class DatabaseInstance;
+class ExecutionContext;
+class ExpressionExecutor {
+// src/include/duckdb/planner/binder.hpp
+class RE2;
+class BoundResultModifier;
+struct PreparedExecution;
+class BoundSelectNode;
+class ClientContext;
+class ExpressionBinder;
+struct ExternalResourceOptions;
+class LimitModifier;
+class OrderBinder;
+class TableCatalogEntry;
+class ViewCatalogEntry;
+class TableMacroCatalogEntry;
+class UpdateSetInfo;
+class LogicalProjection;
+class LogicalGet;
+class LogicalUpdate;
+class CopyQueryNode;
+class LogicalVacuum;
+class ColumnList;

@@ -1,0 +1,5 @@
+RocksDB, 800 changes (400 defective, 400 clean), jev-1.14 verdict without / with the build rules
+  within-class correlation of the log-odds: defective 0.952, clean 0.952, mean 0.952
+  mean shift of p(REJECT) with the context: +0.026
+  AUC without 0.740, with 0.758
+Rule (README B): correlation >= 0.95 -> the prose context barely moves Jev; probe E runs

@@ -1,0 +1,7 @@
+RocksDB, 800 test changes: lint rules (lint_seat.py) and PANEL3 (rep 0)
+  format    fires on  23 defects (2 of them missed by PANEL3) and   0 clean (0 of them approved by PANEL3)
+  assert    fires on   0 defects (0 of them missed by PANEL3) and   0 clean (0 of them approved by PANEL3)
+  override  fires on   1 defects (0 of them missed by PANEL3) and   0 clean (0 of them approved by PANEL3)
+  signcmp   fires on   8 defects (2 of them missed by PANEL3) and  15 clean (11 of them approved by PANEL3)
+  narrow    fires on   5 defects (0 of them missed by PANEL3) and   3 clean (1 of them approved by PANEL3)
+  any       fires on  37 defects (4 of them missed by PANEL3) and  18 clean (12 of them approved by PANEL3)

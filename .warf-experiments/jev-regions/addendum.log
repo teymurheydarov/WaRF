@@ -1,0 +1,27 @@
+
+=== RocksDB (347 defective, 380 clean with an old region)
+  r_old AUC within source: 0.565 (197/116);  PANEL3 evidence within source: see ../jev-headroom/strata.log
+  r_old AUC within header: 0.599 (49/118);  PANEL3 evidence within header: see ../jev-headroom/strata.log
+  PANEL3 evidence d' 1.101, r_old d' 0.674, within-class rho 0.40: PANEL3 keeps d' 0.909 given r_old (68% of its d'^2)
+  PANEL3 AUC within terciles of r_old (riskiest old code first): 0.743 (157/85) | 0.743 (122/120) | 0.788 (68/175); overall on these changes 0.791
+  PANEL3 seats                   Fisher BA bound 71.1% in-sample, 70.8% 10-fold
+  PANEL3 seats + r_new + r_old   Fisher BA bound 71.7% in-sample, 71.1% 10-fold
+  all 8 seats + r_new + r_old    Fisher BA bound 72.7% in-sample, 71.8% 10-fold
+
+=== DuckDB (363 defective, 356 clean with an old region)
+  r_old AUC within source: 0.672 (314/186);  PANEL3 evidence within source: see ../jev-headroom/strata.log
+  r_old AUC within header: 0.581 (41/129);  PANEL3 evidence within header: see ../jev-headroom/strata.log
+  PANEL3 evidence d' 1.387, r_old d' 0.791, within-class rho 0.38: PANEL3 keeps d' 1.173 given r_old (72% of its d'^2)
+  PANEL3 AUC within terciles of r_old (riskiest old code first): 0.842 (165/74) | 0.796 (127/113) | 0.777 (71/169); overall on these changes 0.835
+  PANEL3 seats                   Fisher BA bound 75.9% in-sample, 75.1% 10-fold
+  PANEL3 seats + r_new + r_old   Fisher BA bound 76.3% in-sample, 76.3% 10-fold
+  all 8 seats + r_new + r_old    Fisher BA bound 77.2% in-sample, 76.5% 10-fold
+
+=== PPSSPP (379 defective, 358 clean with an old region)
+  r_old AUC within source: 0.610 (352/239);  PANEL3 evidence within source: see ../jev-headroom/strata.log
+  r_old AUC within header: 0.596 (27/114);  PANEL3 evidence within header: see ../jev-headroom/strata.log
+  PANEL3 evidence d' 1.043, r_old d' 0.631, within-class rho 0.36: PANEL3 keeps d' 0.874 given r_old (70% of its d'^2)
+  PANEL3 AUC within terciles of r_old (riskiest old code first): 0.748 (167/78) | 0.694 (129/117) | 0.756 (83/163); overall on these changes 0.762
+  PANEL3 seats                   Fisher BA bound 70.1% in-sample, 68.5% 10-fold
+  PANEL3 seats + r_new + r_old   Fisher BA bound 71.0% in-sample, 69.6% 10-fold
+  all 8 seats + r_new + r_old    Fisher BA bound 72.0% in-sample, 69.5% 10-fold

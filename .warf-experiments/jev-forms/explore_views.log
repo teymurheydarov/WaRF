@@ -1,0 +1,3 @@
+RocksDB (90 changes with an old region): Fisher BA, in-sample: PANEL3 67.0%; +OLD 67.6%; +REV 67.6%; +OLD+REV 68.0%; within-class corr. OLD-REV 0.31
+DuckDB (88 changes with an old region): Fisher BA, in-sample: PANEL3 75.2%; +OLD 75.3%; +REV 75.7%; +OLD+REV 75.7%; within-class corr. OLD-REV 0.37
+PPSSPP (91 changes with an old region): Fisher BA, in-sample: PANEL3 71.0%; +OLD 71.5%; +REV 73.5%; +OLD+REV 73.5%; within-class corr. OLD-REV 0.34

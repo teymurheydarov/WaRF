@@ -1,0 +1,21 @@
+5a5779d:System.cpp:clean                 stored 0.87  AR 0.81  RA 0.76
+33c4516:Config.cpp:clean                 stored 0.51  AR 0.48  RA 0.46
+a31d7dc:HLE.h:clean                      stored 0.14  AR 0.08  RA 0.08
+3c5510e:IRInst.cpp:defective             stored 0.86  AR 0.84  RA 0.80
+f759a2a:sceSas.cpp:defective             stored 0.65  AR 0.64  RA 0.57
+e6e96c0:file_util.cpp:defective          stored 0.21  AR 0.22  RA 0.23
+5d53e59:SavedataParam.cpp:clean          stored 0.69  AR 0.73  RA 0.64
+0ca8f5c:SymbolMap.cpp:defective          stored 0.47  AR 0.50  RA 0.46
+6413b44:IRPassSimplify.cpp:clean         stored 0.07  AR 0.08  RA 0.07
+4938ab7:ShaderManagerGLES.cpp:defective  stored 0.46  AR 0.44  RA 0.41
+95e86c7:SasAudio.h:clean                 stored 0.48  AR 0.55  RA 0.53
+d6fa301:FuncId.h:defective               stored 0.58  AR 0.60  RA 0.50
+79b10c4:MiscScreens.cpp:defective        stored 0.18  AR 0.19  RA 0.15
+247ea27:Rasterizer.cpp:defective         stored 0.90  AR 0.92  RA 0.91
+44e2a69:StateMapping.cpp:defective       stored 0.50  AR 0.55  RA 0.46
+9f43010:VertexDecoderRiscV.cpp:clean     stored 0.16  AR 0.14  RA 0.13
+07e39b2:SavedataParam.cpp:defective      stored 0.74  AR 0.76  RA 0.73
+8037eaa:UAHMenuBar.h:clean               stored 0.06  AR 0.06  RA 0.07
+cbb786c:Core.cpp:defective               stored 0.88  AR 0.88  RA 0.81
+4befbea:Playback.cpp:clean               stored 0.54  AR 0.49  RA 0.51
+corr(AR, stored) 0.989  corr(RA, AR) 0.995  mean |RA-AR| 0.038  mean (RA-AR) -0.034

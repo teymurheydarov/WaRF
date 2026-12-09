@@ -1,0 +1,25 @@
+[
+  {
+    "name": "LOCATE",
+    "persona": "Which added line makes this change fail to build on a supported RocksDB configuration: a compiler error, or a warning that -Werror or /WX turns into an error (sign-compare, shadowing, an unused variable or parameter in release builds, a missing override, a narrowing conversion, a format specifier that does not match its argument, a name unavailable under ROCKSDB_LITE, a custom ROCKSDB_NAMESPACE, Windows/MSVC or another platform)? Choose NONE if every added line builds everywhere.\nWhich added line introduces a runtime defect: a wrong result, a crash, a leak, a read of an uninitialised or freed value, a data race or deadlock, or a test that can hang or fail intermittently? Choose NONE if no added line does.",
+    "weights": {
+      "LOGIC": {
+        "alpha": 1.0,
+        "beta": 1.0
+      },
+      "SECURITY": {
+        "alpha": 1.0,
+        "beta": 1.0
+      },
+      "PERFORMANCE": {
+        "alpha": 1.0,
+        "beta": 1.0
+      }
+    },
+    "last_updated": null,
+    "provider": "jev",
+    "model": "jev-1.14",
+    "persona_hash": "d5aa1062c20a",
+    "question": "locate"
+  }
+]

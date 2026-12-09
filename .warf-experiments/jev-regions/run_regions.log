@@ -1,0 +1,27 @@
+pp: 1533 calls to make (4 done)
+  200/1533  input tokens 531769
+  400/1533  input tokens 1062401
+  600/1533  input tokens 1574026
+  800/1533  input tokens 2111010
+  1000/1533  input tokens 2684430
+  1200/1533  input tokens 3216958
+  1400/1533  input tokens 3755988
+done: 1533 calls, input tokens 4092963 (about $0.17), errors 0
+ddb: 1519 calls to make (0 done)
+  200/1519  input tokens 424490
+  400/1519  input tokens 857487
+  600/1519  input tokens 1298923
+  800/1519  input tokens 1709873
+  1000/1519  input tokens 2157553
+  1200/1519  input tokens 2577570
+  1400/1519  input tokens 3007027
+done: 1519 calls, input tokens 3261966 (about $0.14), errors 0
+rdb: 1527 calls to make (0 done)
+  200/1527  input tokens 419647
+  400/1527  input tokens 918424
+  600/1527  input tokens 1375146
+  800/1527  input tokens 1846209
+  1000/1527  input tokens 2310757
+  1200/1527  input tokens 2774934
+  1400/1527  input tokens 3233364
+done: 1527 calls, input tokens 3506143 (about $0.15), errors 0

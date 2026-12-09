@@ -1,0 +1,58 @@
+
+=== RocksDB
+  type     defects  clean  defect share
+  source      227    121   0.65
+  test        109    149   0.42
+  header       64    130   0.33
+  AUC of the file type alone (ranked by defect share): 0.647
+  seat           all    within source   within header
+  SKEPTIC       0.766   0.724 (227/121)   0.775 (64/130)
+  ADVOCATE      0.757   0.730 (227/121)   0.775 (64/130)
+  AUDITOR       0.761   0.739 (227/121)   0.776 (64/130)
+  TEST-FOCUSED  0.757   0.710 (227/121)   0.753 (64/130)
+  BOUNDARY      0.770   0.735 (227/121)   0.781 (64/130)
+  DEFAULT       0.765   0.740 (227/121)   0.779 (64/130)
+  LOCATE        0.789   0.750 (227/121)   0.816 (64/130)
+  CHECKLIST     0.794   0.752 (227/121)   0.808 (64/130)
+  PANEL3        0.802   0.759 (227/121)   0.815 (64/130)
+  PANEL3 balanced accuracy within source: 69.3%
+  PANEL3 balanced accuracy within header: 72.0%
+  PANEL3 balanced accuracy within test: 72.1%
+
+=== DuckDB
+  type     defects  clean  defect share
+  source      339    189   0.64
+  header       51    170   0.23
+  test         10     41   0.20
+  AUC of the file type alone (ranked by defect share): 0.689
+  seat           all    within source   within header
+  SKEPTIC       0.851   0.829 (339/189)   0.833 (51/170)
+  ADVOCATE      0.821   0.804 (339/189)   0.816 (51/170)
+  AUDITOR       0.816   0.806 (339/189)   0.817 (51/170)
+  TEST-FOCUSED  0.841   0.813 (339/189)   0.845 (51/170)
+  BOUNDARY      0.847   0.836 (339/189)   0.817 (51/170)
+  DEFAULT       0.835   0.815 (339/189)   0.836 (51/170)
+  LOCATE        0.837   0.815 (339/189)   0.806 (51/170)
+  CHECKLIST     0.830   0.814 (339/189)   0.822 (51/170)
+  PANEL3        0.853   0.840 (339/189)   0.830 (51/170)
+  PANEL3 balanced accuracy within source: 75.1%
+  PANEL3 balanced accuracy within header: 71.8%
+
+=== PPSSPP
+  type     defects  clean  defect share
+  source      370    244   0.60
+  header       30    148   0.17
+  test          0      8   0.00
+  AUC of the file type alone (ranked by defect share): 0.658
+  seat           all    within source   within header
+  SKEPTIC       0.772   0.760 (370/244)   0.674 (30/148)
+  ADVOCATE      0.734   0.753 (370/244)   0.630 (30/148)
+  AUDITOR       0.715   0.740 (370/244)   0.612 (30/148)
+  TEST-FOCUSED  0.778   0.735 (370/244)   0.692 (30/148)
+  BOUNDARY      0.777   0.754 (370/244)   0.681 (30/148)
+  DEFAULT       0.723   0.750 (370/244)   0.614 (30/148)
+  LOCATE        0.766   0.739 (370/244)   0.734 (30/148)
+  CHECKLIST     0.769   0.745 (370/244)   0.704 (30/148)
+  PANEL3        0.784   0.759 (370/244)   0.721 (30/148)
+  PANEL3 balanced accuracy within source: 68.2%
+  PANEL3 balanced accuracy within header: 67.9%

@@ -1,0 +1,4 @@
+  defective with other files 356/400; context chars median (when present) 7612 (budget 8000)
+  clean     with other files 360/400; context chars median (when present) 7649 (budget 8000)
+rdb: 716 changes to review (0 done)
+done: 716 reviews, input tokens 9029567 (about $0.38), errors 0

@@ -1,0 +1,33 @@
+
+=== RocksDB: AUC of each history feature alone (defects high; below 0.5: defects low)
+  n_all            AUC 0.434   median defective 29, clean 45
+  n_fix            AUC 0.472   median defective 2, clean 3
+  n_365            AUC 0.550   median defective 11, clean 8
+  fix_365          AUC 0.589   median defective 1, clean 0
+  n_authors        AUC 0.408   median defective 11, clean 18
+  age_days         AUC 0.309   median defective 744, clean 1672
+  days_since_last  AUC 0.349   median defective 7, clean 20
+  new_path         AUC 0.541   median defective 0, clean 0
+  10-fold logistic combination of all eight: AUC 0.730
+
+=== DuckDB: AUC of each history feature alone (defects high; below 0.5: defects low)
+  n_all            AUC 0.551   median defective 25, clean 17
+  n_fix            AUC 0.590   median defective 1, clean 0
+  n_365            AUC 0.600   median defective 14, clean 7
+  fix_365          AUC 0.613   median defective 1, clean 0
+  n_authors        AUC 0.498   median defective 3, clean 3
+  age_days         AUC 0.451   median defective 352, clean 559
+  days_since_last  AUC 0.452   median defective 2, clean 5
+  new_path         AUC 0.492   median defective 0, clean 0
+  10-fold logistic combination of all eight: AUC 0.649
+
+=== PPSSPP: AUC of each history feature alone (defects high; below 0.5: defects low)
+  n_all            AUC 0.591   median defective 42, clean 25
+  n_fix            AUC 0.643   median defective 3, clean 1
+  n_365            AUC 0.703   median defective 24, clean 7
+  fix_365          AUC 0.727   median defective 1, clean 0
+  n_authors        AUC 0.605   median defective 5, clean 3
+  age_days         AUC 0.400   median defective 296, clean 788
+  days_since_last  AUC 0.454   median defective 1, clean 2
+  new_path         AUC 0.475   median defective 0, clean 0
+  10-fold logistic combination of all eight: AUC 0.752

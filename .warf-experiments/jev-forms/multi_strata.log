@@ -1,0 +1,18 @@
+=== RocksDB
+  source                 (227/121): PANEL3 69.3% -> MULTI 68.5%; 7 vs 6
+  header                 (64/130): PANEL3 72.0% -> MULTI 70.8%; 8 vs 6
+  test                   (109/149): PANEL3 72.1% -> MULTI 73.4%; 11 vs 6
+  history-matched pairs  (253/253): PANEL3 75.3% -> MULTI 75.7%; 14 vs 12
+=== DuckDB
+  source                 (339/189): PANEL3 75.1% -> MULTI 77.2%; 20 vs 7
+  header                 (51/170): PANEL3 71.8% -> MULTI 72.0%; 7 vs 4
+  history-matched pairs  (303/303): PANEL3 75.9% -> MULTI 77.4%; 21 vs 12
+=== PPSSPP
+  source                 (370/244): PANEL3 68.2% -> MULTI 68.7%; 28 vs 23
+  header                 (30/148): PANEL3 67.9% -> MULTI 65.6%; 8 vs 3
+  history-matched pairs  (251/251): PANEL3 70.1% -> MULTI 71.1%; 23 vs 18
+=== summed over the projects (strata with at least 15 of each class)
+  source                 MULTI right only 55, PANEL3 only 36, exact McNemar p = 0.059
+  header                 MULTI right only 23, PANEL3 only 13, exact McNemar p = 0.132
+  test                   MULTI right only 11, PANEL3 only 6, exact McNemar p = 0.332
+  history-matched pairs  MULTI right only 58, PANEL3 only 42, exact McNemar p = 0.133

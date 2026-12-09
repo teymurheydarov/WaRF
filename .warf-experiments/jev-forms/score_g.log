@@ -1,0 +1,4 @@
+RocksDB: AUC V0 0.733 -> with code elsewhere 0.744 (+0.011); on the 86 changes that have it, within-class corr. with V0 0.977
+DuckDB: AUC V0 0.850 -> with code elsewhere 0.825 (-0.025); on the 81 changes that have it, within-class corr. with V0 0.967
+PPSSPP: AUC V0 0.796 -> with code elsewhere 0.800 (+0.005); on the 75 changes that have it, within-class corr. with V0 0.968
+Go rule (README G): mean AUC gain -0.003 (needs >= +0.02) -> NO GO

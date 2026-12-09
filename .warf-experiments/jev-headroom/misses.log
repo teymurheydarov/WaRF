@@ -1,0 +1,54 @@
+
+=== RocksDB
+  build-break wording in 157 of 400 defects; PANEL3 misses 50 of them (32%), and 48 of the other 243 (20%); build breaks are 51% of all misses
+  by added lines: added 1-17: AUC 0.810, BA 71.7% | added 17-50: AUC 0.810, BA 74.7% | added 50-408: AUC 0.823, BA 72.3%
+  47 defects approved with margin >= 2; a seeded sample of 12:
+  - [needs_other_file] util/options.cc (+13 lines, margin 2.3): The new default target_file_size_multiplier of 10, together with the per-level sizing in version_set.cc, makes file and level targets grow per level instead of the previous fixed 2MB files and 10MB level-1 limit, regressing compac
+  - [needs_other_file] db_stress_tool/db_stress_test_base.cc (+1 lines, margin 4.2): The change sets MultiScan use_async_io straight from the flag without checking that the file system supports async IO, hitting an assertion in the block-based table iterator.
+  - [diff] include/rocksdb/file_system.h (+7 lines, margin 2.9): FSDirectory::Close is added as a new pure virtual method of a public interface, breaking compilation of existing user FSDirectory implementations (not backward compatible).
+  - [needs_other_file] utilities/blob_db/blob_db.h (+181 lines, margin 2.1): BlobDB overrides the std::string Get overload, but DB's designated virtual getter is the PinnableSlice overload, so Get through that path returns the stored blob index instead of the value.
+  - [needs_other_file] db/db_impl.h (+1 lines, margin 2.0): SlowdownAmount is declared as (int n, int top, int bottom), but callers pass the lower and upper limits in the opposite order and pass double rate-limit scores that are truncated to int.
+  - [diff] util/autovector_test.cc (+2 lines, margin 2.6): The loop now compares a signed difference_type i with the unsigned vec.size(), which still trips -Werror=sign-compare.
+  - [needs_other_file] db/plain_table_db_test.cc (+2 lines, margin 2.9): CurrentOptions assigns NewFixedPrefixTransform(8) to the raw, non-owning options.prefix_extractor on every call and never frees it, leaking (valgrind).
+  - [needs_other_file] examples/compact_files_example.cc (+2 lines, margin 6.9): The example calls rocksdb::ToString, which lives in the internal header util/string_util.h that the example (built only against public headers) does not include, so it fails to compile.
+  - [needs_other_file] util/histogram.cc (+4 lines, margin 2.2): 'data->max = max();' assigns a uint64_t to the double HistogramData::max without a cast, which breaks the Windows (VS2015, warnings as errors) build.
+  - [split] db/log_writer.cc (+1 lines, margin 4.6): The rewritten assert compares kBlockSize - block_offset_ (unsigned, since kBlockSize is unsigned int) with the signed kHeaderSize, a sign-compare warning that breaks -Werror builds on some compilers.
+  - [needs_other_file] monitoring/iostats_context_imp.h (+1 lines, margin 3.4): The added no-thread-local IOSTATS_CPU_TIMER_GUARD expands to nothing and ignores its env argument, leaving the env_ field in file_reader_writer.h unused and failing the clang -Werror (-Wunused-private-field) build for iOS/LITE.
+  - [diff] tools/db_stress.cc (+1 lines, margin 2.5): Printing the uint64_t FLAGS_db_write_buffer_size with %llu is non-portable and triggers a format warning (an error under -Werror) on platforms where uint64_t is unsigned long, e.g. Linux.
+  'X instead of Y' kind, visible from the diff: 36 defects, PANEL3 misses 6 (6% of its misses); catching all of them: +0.8 points
+
+=== DuckDB
+  build-break wording in 52 of 400 defects; PANEL3 misses 21 of them (40%), and 70 of the other 348 (20%); build breaks are 23% of all misses
+  by added lines: added 1-11: AUC 0.809, BA 69.8% | added 11-26: AUC 0.839, BA 74.3% | added 26-432: AUC 0.891, BA 78.5%
+  42 defects approved with margin >= 2; a seeded sample of 12:
+  - [needs_other_file] src/parser/transform/statement/transform_select.cpp (+5 lines, margin 6.1): The PIVOT check was added only in TransformSelect, so pivots reached through TransformSelectNode directly (set operations, COPY, SHOW) are transformed as ordinary selects and the pivot is ignored.
+  - [diff] src/function/scalar/date/current.cpp (+11 lines, margin 4.2): The rewrite of CurrentTimeFun::RegisterFunction constructs the ScalarFunction without the name "get_current_time" and registers it via AddFunction(current_time), so the function is registered with an empty name.
+  - [needs_other_file] tools/odbc/api_info.cpp (+20 lines, margin 3.7): Setting NUM_PREC_RADIX from -1 to 0 for non-numeric types in the type table changes the values SQLGetTypeInfo returns, not only the descriptor field it was meant for.
+  - [diff] src/common/vector_operations/comparison_operators.cpp (+3 lines, margin 2.6): The new INT128 case instantiates TemplatedExecute with int128_t, a type not defined in DuckDB (the storage type is hugeint_t), so it fails to compile or compares the wrong type.
+  - [diff] benchmark/tpcds/sf1.cpp (+4 lines, margin 5.0): The benchmark caches the generated database under the fixed name tpcds, ignoring SF, so after the scale factor changes a stale database of the wrong scale is loaded silently.
+  - [needs_other_file] tools/shell/linenoise.cpp (+1 lines, margin 6.5): Setting l.old_cursor_rows = 0 on Ctrl+L makes refreshMultiLine move down old_rows lines but clear back up only old_rows-1, so after the screen clear the prompt is redrawn one row below the top.
+  - [diff] test/api/test_prepare_and_execute.cpp (+1 lines, margin 5.0): REQUIRE(a && b) with an unparenthesized && is rejected by Catch's expression decomposer (static_assert), so the test file fails to compile.
+  - [diff] test/helpers/test_helpers.cpp (+1 lines, margin 7.2): "Could not parse CSV: " + ex.what() adds a string literal to a const char *, which does not compile.
+  - [diff] src/planner/binder.cpp (+3 lines, margin 5.7): Adds the internal header as #include <duckdb/optimizer/optimizer.hpp> with angle brackets, which the amalgamation script (which only inlines quoted includes) leaves as an unresolved include.
+  - [needs_other_file] src/planner/binder/expression/bind_function_expression.cpp (+1 lines, margin 2.0): BindFunction now returns a BindResult error instead of throwing when the scalar function fails to bind, after the children expressions were already moved out, so a caller that retries binding (correlated subquery at another depth)
+  - [needs_other_file] src/common/enum_util.cpp (+23 lines, margin 3.6): The regenerated enum util adds ToChars/FromString for DictionaryAppendState as duckdb::DictionaryAppendState, but the enum lives in duckdb::dict_fsst, so DictionaryAppendState::REGULAR etc. do not compile.
+  - [diff] src/include/duckdb/storage/string_uncompressed.hpp (+74 lines, margin 2.1): The new header includes the internal header with angle brackets (#include <duckdb/storage/checkpoint/string_checkpoint_state.hpp>) and is not self-contained, which the amalgamation script (it only inlines quoted includes) cannot r
+  'X instead of Y' kind, visible from the diff: 71 defects, PANEL3 misses 9 (10% of its misses); catching all of them: +1.1 points
+
+=== PPSSPP
+  build-break wording in 42 of 400 defects; PANEL3 misses 13 of them (31%), and 102 of the other 358 (28%); build breaks are 11% of all misses
+  by added lines: added 1-10: AUC 0.777, BA 68.3% | added 10-27: AUC 0.753, BA 69.0% | added 27-580: AUC 0.860, BA 72.8%
+  49 defects approved with margin >= 2; a seeded sample of 12:
+  - [not_visible] GPU/GLES/TextureCache.cpp (+1 lines, margin 2.7): The added condition '|| entry->invalidHint == -1' re-attaches entries holding an invalid framebuffer on every exact match, making textures switch between framebuffers and causing map flickering in Tactics Ogre.
+  - [split] Common/File/VFS/AssetReader.cpp (+3 lines, margin 2.5): The change strips the leading dot from the extension (ext.substr(1)) while the filter set is built with a leading dot ('.' + tmp), so no file matches and ZIP asset listings (post shaders on Android) come back empty.
+  - [needs_other_file] UI/GamepadEmu.h (+1 lines, margin 3.5): The combo-key list names the renamed key 'FastForward' while the KeyMap name, touch-control label and translation key use 'Fast-forward', so the combo key label is not translated.
+  - [needs_other_file] Windows/Debugger/CtrlDisAsmView.h (+7 lines, margin 4.4): The new clearFunctions() clears the functions map but leaves visibleFunctionAddresses and strayLines, so onPaint later dereferences functions.end() for a stale address and crashes.
+  - [diff] GPU/GLES/VertexShaderGenerator.cpp (+6 lines, margin 3.2): The generated GLSL uses the float literal 1.0f, which is invalid in GLSL 1.10 / GLSL ES and makes the hardware-transform vertex shader fail to compile.
+  - [needs_other_file] Common/GPU/OpenGL/GLRenderManager.cpp (+10 lines, margin 4.5): ThreadFrame now returns didAnything, false whenever the render queue is momentarily empty, but callers (SDL, headless hosts, Android) treat false as a request to leave their render loop.
+  - [needs_other_file] Core/MIPS/JitCommon/JitBlockCache.h (+10 lines, margin 4.6): The new JitBlockCacheDebugInterface::GetBlockProfileStats is a non-pure virtual that returns empty stats, and the IR block cache, which reports SupportsProfiling(), never overrides it, so profiling always shows zero executions and
+  - [needs_other_file] Core/MIPS/MIPSTables.cpp (+2 lines, margin 2.6): vsge and vslt are routed to Jit::Comp_VecDo3, whose VFPU3 switch masks the sub-op with '& 3', so vsge and vslt compile as vmin and vmax (issue #3117).
+  - [needs_other_file] Core/HLE/sceKernel.cpp (+5 lines, margin 2.7): SignalSema, WaitSema and WaitSemaCB are registered with WrapI_* wrappers that write v0 after the function returns, by which time the call may have switched threads, so the result lands in another thread's registers.
+  - [needs_other_file] Common/GPU/Vulkan/VulkanFramebuffer.cpp (+33 lines, margin 2.6): The new rpTypeDebugNames table lists INPUT variants that the RenderPassType enum at this commit does not have (DEPTH=1, MULTIVIEW=2, MULTISAMPLE=4, BACKBUFFER=8), so most render passes get the wrong debug name.
+  - [diff] UI/DebugOverlay.cpp (+7 lines, margin 2.1): The in-game check is inverted: DEBUG_STATS and FRAME_GRAPH are drawn only when not in game, the opposite of the commit's intent.
+  - [needs_other_file] UI/CwCheatScreen.cpp (+2 lines, margin 3.1): The slider uses the translation key 'Refresh Interval' while the same commit renamed the lang ini keys to 'Refresh interval', so the label is never translated.
+  'X instead of Y' kind, visible from the diff: 90 defects, PANEL3 misses 21 (18% of its misses); catching all of them: +2.6 points

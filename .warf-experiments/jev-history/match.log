@@ -1,0 +1,38 @@
+
+=== RocksDB: 253 matched pairs of 400 defects (caliper 0.200 on the logit)
+  AUC of the history propensity: all changes 0.746, matched 0.505
+  n_all            AUC all 0.434  matched 0.464
+  n_fix            AUC all 0.472  matched 0.472
+  n_365            AUC all 0.550  matched 0.471
+  fix_365          AUC all 0.589  matched 0.467
+  n_authors        AUC all 0.408  matched 0.470
+  age_days         AUC all 0.309  matched 0.457
+  days_since_last  AUC all 0.349  matched 0.510
+  new_path         AUC all 0.541  matched 0.510
+  file types, matched defects {'source': 143, 'header': 51, 'test': 59}, matched clean {'source': 74, 'header': 93, 'test': 86}
+
+=== DuckDB: 303 matched pairs of 400 defects (caliper 0.125 on the logit)
+  AUC of the history propensity: all changes 0.666, matched 0.501
+  n_all            AUC all 0.551  matched 0.517
+  n_fix            AUC all 0.590  matched 0.524
+  n_365            AUC all 0.600  matched 0.513
+  fix_365          AUC all 0.613  matched 0.519
+  n_authors        AUC all 0.498  matched 0.516
+  age_days         AUC all 0.451  matched 0.516
+  days_since_last  AUC all 0.452  matched 0.505
+  new_path         AUC all 0.492  matched 0.500
+  file types, matched defects {'source': 253, 'header': 42, 'test': 8}, matched clean {'source': 145, 'header': 129, 'test': 29}
+
+=== PPSSPP: 251 matched pairs of 400 defects (caliper 0.237 on the logit)
+  AUC of the history propensity: all changes 0.767, matched 0.505
+  n_all            AUC all 0.591  matched 0.495
+  n_fix            AUC all 0.643  matched 0.518
+  n_365            AUC all 0.703  matched 0.501
+  fix_365          AUC all 0.727  matched 0.523
+  n_authors        AUC all 0.605  matched 0.522
+  age_days         AUC all 0.400  matched 0.486
+  days_since_last  AUC all 0.454  matched 0.527
+  new_path         AUC all 0.475  matched 0.492
+  file types, matched defects {'source': 221, 'header': 30}, matched clean {'source': 154, 'header': 91, 'test': 6}
+
+Feasibility rule (README): at least 150 matched pairs in every project -> step 2 runs

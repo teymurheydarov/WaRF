@@ -1,0 +1,100 @@
+
+=== RocksDB: 400 defective, 400 clean
+seat           AUC    d'   (d' = separation of r in pooled within-class sd)
+  SKEPTIC       0.766  1.012
+  ADVOCATE      0.757  0.966
+  AUDITOR       0.761  1.017
+  TEST-FOCUSED  0.757  1.000
+  BOUNDARY      0.770  1.045
+  DEFAULT       0.765  1.030
+  LOCATE        0.789  1.109
+  CHECKLIST     0.794  1.122
+PANEL3  within-class corr mean 0.80 (range 0.76-0.85), n_eff 1.15; best seat d' 1.122 (Gaussian BA 71.3%), Fisher d' 1.176 (Gaussian BA 72.2%), Fisher 10-fold BA 73.1%
+LO-ctx  within-class corr mean 0.88 (range 0.77-0.97), n_eff 1.11; best seat d' 1.045 (Gaussian BA 69.9%), Fisher d' 1.084 (Gaussian BA 70.6%), Fisher 10-fold BA 69.4%
+all 8   within-class corr mean 0.85 (range 0.72-0.98), n_eff 1.15; best seat d' 1.122 (Gaussian BA 71.3%), Fisher d' 1.223 (Gaussian BA 72.9%), Fisher 10-fold BA 72.2%
+WaRF logodds (cross.py rule, rep 0): PANEL3 73.6%, LO-ctx 70.2%
+PANEL3 errors 211 of 800 (98 missed defects, 113 false alarms)
+  |margin| < ln 2 (WaRF LOW)    137 changes,   56 wrong (41%)
+  ln 2 .. 2                     225 changes,   75 wrong (33%)
+  >= 2 (confident)              438 changes,   80 wrong (18%)
+  of PANEL3's errors, every one of the 8 seats (own Platt fit) is wrong on 94 (45%)
+  source  defects 227 caught  82%   clean 121 false alarms  44%
+  header  defects  64 caught  61%   clean 130 false alarms  17%
+  test    defects 109 caught  70%   clean 149 false alarms  26%
+  defects diff              250  caught  83%
+  defects needs_other_file  120  caught  63%
+  defects not_visible         3  caught  33%
+  defects split              27  caught  67%
+
+=== DuckDB: 400 defective, 400 clean
+seat           AUC    d'   (d' = separation of r in pooled within-class sd)
+  SKEPTIC       0.851  1.478
+  ADVOCATE      0.821  1.294
+  AUDITOR       0.816  1.305
+  TEST-FOCUSED  0.841  1.451
+  BOUNDARY      0.847  1.476
+  DEFAULT       0.835  1.405
+  LOCATE        0.837  1.399
+  CHECKLIST     0.830  1.342
+PANEL3  within-class corr mean 0.80 (range 0.77-0.81), n_eff 1.15; best seat d' 1.476 (Gaussian BA 77.0%), Fisher d' 1.523 (Gaussian BA 77.7%), Fisher 10-fold BA 76.2%
+LO-ctx  within-class corr mean 0.88 (range 0.77-0.96), n_eff 1.10; best seat d' 1.478 (Gaussian BA 77.0%), Fisher d' 1.539 (Gaussian BA 77.9%), Fisher 10-fold BA 76.5%
+all 8   within-class corr mean 0.85 (range 0.76-0.98), n_eff 1.15; best seat d' 1.478 (Gaussian BA 77.0%), Fisher d' 1.591 (Gaussian BA 78.7%), Fisher 10-fold BA 77.8%
+WaRF logodds (cross.py rule, rep 0): PANEL3 76.5%, LO-ctx 75.0%
+PANEL3 errors 188 of 800 (91 missed defects, 97 false alarms)
+  |margin| < ln 2 (WaRF LOW)     87 changes,   46 wrong (53%)
+  ln 2 .. 2                     148 changes,   53 wrong (36%)
+  >= 2 (confident)              565 changes,   89 wrong (16%)
+  of PANEL3's errors, every one of the 8 seats (own Platt fit) is wrong on 96 (51%)
+  source  defects 339 caught  81%   clean 189 false alarms  31%
+  header  defects  51 caught  59%   clean 170 false alarms  15%
+  test    defects  10 caught  50%   clean  41 false alarms  32%
+  defects diff              243  caught  84%
+  defects needs_other_file  132  caught  64%
+  defects split              25  caught  80%
+
+=== PPSSPP: 400 defective, 400 clean
+seat           AUC    d'   (d' = separation of r in pooled within-class sd)
+  SKEPTIC       0.772  1.096
+  ADVOCATE      0.734  0.904
+  AUDITOR       0.715  0.847
+  TEST-FOCUSED  0.778  1.085
+  BOUNDARY      0.777  1.119
+  DEFAULT       0.723  0.884
+  LOCATE        0.766  1.058
+  CHECKLIST     0.769  1.069
+PANEL3  within-class corr mean 0.81 (range 0.75-0.87), n_eff 1.14; best seat d' 1.119 (Gaussian BA 71.2%), Fisher d' 1.162 (Gaussian BA 71.9%), Fisher 10-fold BA 70.0%
+LO-ctx  within-class corr mean 0.81 (range 0.59-0.96), n_eff 1.18; best seat d' 1.119 (Gaussian BA 71.2%), Fisher d' 1.206 (Gaussian BA 72.7%), Fisher 10-fold BA 70.9%
+all 8   within-class corr mean 0.80 (range 0.59-0.98), n_eff 1.21; best seat d' 1.119 (Gaussian BA 71.2%), Fisher d' 1.236 (Gaussian BA 73.2%), Fisher 10-fold BA 71.1%
+WaRF logodds (cross.py rule, rep 0): PANEL3 70.8%, LO-ctx 69.0%
+PANEL3 errors 234 of 800 (115 missed defects, 119 false alarms)
+  |margin| < ln 2 (WaRF LOW)    146 changes,   60 wrong (41%)
+  ln 2 .. 2                     231 changes,   90 wrong (39%)
+  >= 2 (confident)              423 changes,   84 wrong (20%)
+  of PANEL3's errors, every one of the 8 seats (own Platt fit) is wrong on 100 (43%)
+  source  defects 370 caught  72%   clean 244 false alarms  36%
+  header  defects  30 caught  57%   clean 148 false alarms  21%
+  defects diff              253  caught  77%
+  defects needs_other_file  111  caught  57%
+  defects not_visible        13  caught  77%
+  defects split              23  caught  74%
+
+=== What a new view adds to the current score (Gaussian, equal variances; d1 = current d', rho = within-class
+correlation of the new view with the current score): d'^2 = (d1^2 + d2^2 - 2 rho d1 d2) / (1 - rho^2)
+RocksDB: PANEL3 Fisher d' 1.176, BA 72.2%
+  new view d' 0.0: BA gain at rho 0 / 0.3 / 0.5 / 0.7 / 0.9:   +0.0   +0.9   +3.0   +7.3  +19.0
+  new view d' 0.3: BA gain at rho 0 / 0.3 / 0.5 / 0.7 / 0.9:   +0.6   +0.0   +0.8   +3.4  +13.1
+  new view d' 0.6: BA gain at rho 0 / 0.3 / 0.5 / 0.7 / 0.9:   +2.4   +0.5   +0.0   +0.7   +6.3
+  new view d' 0.9: BA gain at rho 0 / 0.3 / 0.5 / 0.7 / 0.9:   +4.9   +2.2   +0.9   +0.1   +0.9
+  new view d' 1.2: BA gain at rho 0 / 0.3 / 0.5 / 0.7 / 0.9:   +7.8   +4.8   +3.2   +1.9   +0.7
+DuckDB: PANEL3 Fisher d' 1.523, BA 77.7%
+  new view d' 0.0: BA gain at rho 0 / 0.3 / 0.5 / 0.7 / 0.9:   +0.0   +1.1   +3.4   +8.0  +18.3
+  new view d' 0.3: BA gain at rho 0 / 0.3 / 0.5 / 0.7 / 0.9:   +0.4   +0.1   +1.3   +4.7  +14.9
+  new view d' 0.6: BA gain at rho 0 / 0.3 / 0.5 / 0.7 / 0.9:   +1.7   +0.1   +0.2   +1.9  +10.2
+  new view d' 0.9: BA gain at rho 0 / 0.3 / 0.5 / 0.7 / 0.9:   +3.5   +1.0   +0.1   +0.3   +4.8
+  new view d' 1.2: BA gain at rho 0 / 0.3 / 0.5 / 0.7 / 0.9:   +5.7   +2.7   +1.2   +0.2   +0.7
+PPSSPP: PANEL3 Fisher d' 1.162, BA 71.9%
+  new view d' 0.0: BA gain at rho 0 / 0.3 / 0.5 / 0.7 / 0.9:   +0.0   +0.9   +2.9   +7.3  +18.9
+  new view d' 0.3: BA gain at rho 0 / 0.3 / 0.5 / 0.7 / 0.9:   +0.6   +0.0   +0.7   +3.3  +13.0
+  new view d' 0.6: BA gain at rho 0 / 0.3 / 0.5 / 0.7 / 0.9:   +2.4   +0.5   +0.0   +0.6   +6.1
+  new view d' 0.9: BA gain at rho 0 / 0.3 / 0.5 / 0.7 / 0.9:   +4.9   +2.2   +1.0   +0.1   +0.8
+  new view d' 1.2: BA gain at rho 0 / 0.3 / 0.5 / 0.7 / 0.9:   +7.9   +4.9   +3.3   +2.0   +0.9
