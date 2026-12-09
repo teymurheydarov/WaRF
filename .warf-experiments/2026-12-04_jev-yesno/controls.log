@@ -1,0 +1,9 @@
+cataclysm: reproduction OK (decisions equal on 5 repetitions: True; balanced accuracy 72.0%, stored 72.0%)
+  planted gain on this project: 80 vs 1, p = 0.0000
+blender: reproduction OK (decisions equal on 5 repetitions: True; balanced accuracy 74.3%, stored 74.3%)
+  planted gain on this project: 61 vs 4, p = 0.0000
+krita: reproduction OK (decisions equal on 5 repetitions: True; balanced accuracy 69.9%, stored 69.9%)
+  planted gain on this project: 90 vs 7, p = 0.0000
+identity: 0 vs 0 summed -> OK
+planted gain: 231 vs 12 summed, p = 1.00e-53 -> OK
+CONTROLS PASS

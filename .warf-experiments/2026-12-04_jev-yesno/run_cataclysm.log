@@ -1,0 +1,11 @@
+== first pass: cataclysm, 2026-12-04 23:29:21
+cataclysm: 2000 calls (0 of 2000 answered before)
+  token check on 20 answers: yes/no minus Choice input tokens = [-20]
+  500 of 2000 answered, input tokens 1628563
+  1000 of 2000 answered, input tokens 3137801
+  1500 of 2000 answered, input tokens 4640451
+  2000 of 2000 answered, input tokens 6148650
+done: 2000 new answers, 2000 of 2000 answered, 0 left, input tokens 6148650 (about $0.26), errors 0
+== resume pass: cataclysm, 2026-12-04 23:31:03
+cataclysm: 0 calls (2000 of 2000 answered before)
+done: 0 new answers, 2000 of 2000 answered, 0 left, input tokens 0 (about $0.00), errors 0

@@ -1,0 +1,39 @@
+
+=== cataclysm: 1000 defective, 1000 clean
+  PANEL3        72.0%  (mean of 5: 72.0%)
+  PANEL3-YN     71.8%  (mean of 5: 71.8%)
+  BOUNDARY      72.7%  (mean of 5: 72.6%)
+  BOUNDARY-YN   72.4%  (mean of 5: 72.4%)
+  PANEL3-YN vs PANEL3 (rep 0): 15 vs 19, exact McNemar p = 0.6076
+  BOUNDARY-YN vs BOUNDARY (rep 0): 47 vs 53, exact McNemar p = 0.6173
+  secondary, AUC: BOUNDARY 0.801; BOUNDARY-YN 0.802; BOUNDARY-YN unrounded (exploratory) 0.802
+  secondary, within-class correlation of the two readings' log-odds: defective 0.971, clean 0.968
+  secondary, without calibration (reject at p(REJECT) > 0.5): BOUNDARY 72.6%, BOUNDARY-YN 73.5%
+  descriptive, share of answers at or beyond the clip (p <= 0.01 or >= 0.99): BOUNDARY 2.7%, BOUNDARY-YN 0.0%
+
+=== blender: 1000 defective, 1000 clean
+  PANEL3        74.3%  (mean of 5: 74.2%)
+  PANEL3-YN     74.2%  (mean of 5: 74.2%)
+  BOUNDARY      72.9%  (mean of 5: 72.8%)
+  BOUNDARY-YN   73.4%  (mean of 5: 73.4%)
+  PANEL3-YN vs PANEL3 (rep 0): 16 vs 17, exact McNemar p = 1.0000
+  BOUNDARY-YN vs BOUNDARY (rep 0): 60 vs 50, exact McNemar p = 0.3909
+  secondary, AUC: BOUNDARY 0.803; BOUNDARY-YN 0.810; BOUNDARY-YN unrounded (exploratory) 0.810
+  secondary, within-class correlation of the two readings' log-odds: defective 0.964, clean 0.951
+  secondary, without calibration (reject at p(REJECT) > 0.5): BOUNDARY 66.3%, BOUNDARY-YN 68.2%
+  descriptive, share of answers at or beyond the clip (p <= 0.01 or >= 0.99): BOUNDARY 7.1%, BOUNDARY-YN 0.0%
+
+=== krita: 1000 defective, 1000 clean
+  PANEL3        69.9%  (mean of 5: 69.9%)
+  PANEL3-YN     70.3%  (mean of 5: 70.3%)
+  BOUNDARY      69.6%  (mean of 5: 69.6%)
+  BOUNDARY-YN   69.4%  (mean of 5: 69.4%)
+  PANEL3-YN vs PANEL3 (rep 0): 15 vs 6, exact McNemar p = 0.0784
+  BOUNDARY-YN vs BOUNDARY (rep 0): 46 vs 51, exact McNemar p = 0.6849
+  secondary, AUC: BOUNDARY 0.763; BOUNDARY-YN 0.764; BOUNDARY-YN unrounded (exploratory) 0.764
+  secondary, within-class correlation of the two readings' log-odds: defective 0.975, clean 0.968
+  secondary, without calibration (reject at p(REJECT) > 0.5): BOUNDARY 69.1%, BOUNDARY-YN 69.5%
+  descriptive, share of answers at or beyond the clip (p <= 0.01 or >= 0.99): BOUNDARY 3.1%, BOUNDARY-YN 0.0%
+
+PRIMARY, summed over the projects (rep 0): PANEL3-YN right only 46, PANEL3 only 42, exact McNemar p = 0.7493  -> not shown
+Secondary, BOUNDARY-YN vs BOUNDARY summed (rep 0): 153 vs 154, p = 1.0000

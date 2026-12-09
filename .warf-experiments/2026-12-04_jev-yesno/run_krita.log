@@ -1,0 +1,13 @@
+krita: 1 calls (0 of 2000 answered before)
+  check c1e63c4:kis_view.cc:defective: noul=0.88 -> p_reject 0.88, typesafe/jev-1.13-20260917, input tokens 6849 (stored Choice call 6869), output tokens 21
+done: 1 new answers, 1 of 2000 answered, 1999 left, input tokens 6849 (about $0.00), errors 0
+== first pass: krita, 2026-12-04 23:25:50
+krita: 1999 calls (1 of 2000 answered before)
+  token check on 20 answers: yes/no minus Choice input tokens = [-20]
+  501 of 2000 answered, input tokens 1754188
+  1001 of 2000 answered, input tokens 3435156
+  1501 of 2000 answered, input tokens 5149060
+done: 1999 new answers, 2000 of 2000 answered, 0 left, input tokens 6803259 (about $0.29), errors 0
+== resume pass: krita, 2026-12-04 23:31:01
+krita: 0 calls (2000 of 2000 answered before)
+done: 0 new answers, 2000 of 2000 answered, 0 left, input tokens 0 (about $0.00), errors 0

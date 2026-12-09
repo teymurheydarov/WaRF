@@ -1,0 +1,11 @@
+== first pass: blender, 2026-12-04 23:27:38
+blender: 2000 calls (0 of 2000 answered before)
+  token check on 20 answers: yes/no minus Choice input tokens = [-20]
+  500 of 2000 answered, input tokens 1662156
+  1000 of 2000 answered, input tokens 3287529
+  1500 of 2000 answered, input tokens 4959254
+  2000 of 2000 answered, input tokens 6570164
+done: 2000 new answers, 2000 of 2000 answered, 0 left, input tokens 6570164 (about $0.28), errors 0
+== resume pass: blender, 2026-12-04 23:31:02
+blender: 0 calls (2000 of 2000 answered before)
+done: 0 new answers, 2000 of 2000 answered, 0 left, input tokens 0 (about $0.00), errors 0

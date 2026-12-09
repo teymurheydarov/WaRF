@@ -1,0 +1,140 @@
+{
+ "cataclysm": {
+  "missing": 0,
+  "PANEL3": {
+   "ba0": 0.72,
+   "ba5": 0.7201
+  },
+  "PANEL3-YN": {
+   "ba0": 0.718,
+   "ba5": 0.7183999999999999,
+   "n10": 15,
+   "n01": 19,
+   "p": 0.6075913612730801
+  },
+  "BOUNDARY": {
+   "ba0": 0.727,
+   "ba5": 0.7258
+  },
+  "BOUNDARY-YN": {
+   "ba0": 0.724,
+   "ba5": 0.724,
+   "n10": 47,
+   "n01": 53,
+   "p": 0.617299413589252
+  },
+  "auc": {
+   "BOUNDARY": 0.8011275,
+   "BOUNDARY-YN": 0.8019465,
+   "BOUNDARY-YN unrounded (exploratory)": 0.8019465
+  },
+  "within_class_r": {
+   "defective": 0.971293672897088,
+   "clean": 0.968109467946413
+  },
+  "uncalibrated_ba": {
+   "BOUNDARY": 0.726,
+   "BOUNDARY-YN": 0.735
+  },
+  "share_at_clip": {
+   "BOUNDARY": 0.027,
+   "BOUNDARY-YN": 0.0
+  }
+ },
+ "blender": {
+  "missing": 0,
+  "PANEL3": {
+   "ba0": 0.743,
+   "ba5": 0.7419
+  },
+  "PANEL3-YN": {
+   "ba0": 0.7424999999999999,
+   "ba5": 0.742,
+   "n10": 16,
+   "n01": 17,
+   "p": 1.0
+  },
+  "BOUNDARY": {
+   "ba0": 0.729,
+   "ba5": 0.7283999999999999
+  },
+  "BOUNDARY-YN": {
+   "ba0": 0.734,
+   "ba5": 0.734,
+   "n10": 60,
+   "n01": 50,
+   "p": 0.39092745669950485
+  },
+  "auc": {
+   "BOUNDARY": 0.8028625,
+   "BOUNDARY-YN": 0.8099215,
+   "BOUNDARY-YN unrounded (exploratory)": 0.8099215
+  },
+  "within_class_r": {
+   "defective": 0.9643918938224182,
+   "clean": 0.9509202545795638
+  },
+  "uncalibrated_ba": {
+   "BOUNDARY": 0.663,
+   "BOUNDARY-YN": 0.6825
+  },
+  "share_at_clip": {
+   "BOUNDARY": 0.0715,
+   "BOUNDARY-YN": 0.0
+  }
+ },
+ "krita": {
+  "missing": 0,
+  "PANEL3": {
+   "ba0": 0.699,
+   "ba5": 0.6990000000000001
+  },
+  "PANEL3-YN": {
+   "ba0": 0.7035,
+   "ba5": 0.703,
+   "n10": 15,
+   "n01": 6,
+   "p": 0.0783538818359375
+  },
+  "BOUNDARY": {
+   "ba0": 0.6964999999999999,
+   "ba5": 0.696
+  },
+  "BOUNDARY-YN": {
+   "ba0": 0.694,
+   "ba5": 0.6939,
+   "n10": 46,
+   "n01": 51,
+   "p": 0.6848587772144032
+  },
+  "auc": {
+   "BOUNDARY": 0.763073,
+   "BOUNDARY-YN": 0.7641515,
+   "BOUNDARY-YN unrounded (exploratory)": 0.7641515
+  },
+  "within_class_r": {
+   "defective": 0.9750741151581135,
+   "clean": 0.9680740975455673
+  },
+  "uncalibrated_ba": {
+   "BOUNDARY": 0.6910000000000001,
+   "BOUNDARY-YN": 0.6950000000000001
+  },
+  "share_at_clip": {
+   "BOUNDARY": 0.0315,
+   "BOUNDARY-YN": 0.0
+  }
+ },
+ "primary": {
+  "n10": 46,
+  "n01": 42,
+  "p": 0.7493290032022806,
+  "verdict": "not shown"
+ },
+ "secondary_single_seat": {
+  "n10": 153,
+  "n01": 154,
+  "p": 1.0
+ },
+ "missing_total": 0
+}
