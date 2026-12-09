@@ -1,0 +1,34 @@
+control 1, cataclysm: FROZEN.sha256 passes
+control 1, blender: FROZEN.sha256 passes
+control 1, krita: FROZEN.sha256 passes
+  cataclysm defective: PANEL3 wrong 285, ERR 173, REF 609 (README (285, 173, 609))
+  cataclysm clean: PANEL3 wrong 275, ERR 169, REF 587 (README (275, 169, 587))
+control 2, cataclysm: OK (PANEL3 72.0%, stored 72.0%; alone BOUNDARY 72.7%, LOCATE 70.3%, CHECKLIST 71.8%)
+  blender defective: PANEL3 wrong 236, ERR 146, REF 634 (README (236, 146, 634))
+  blender clean: PANEL3 wrong 278, ERR 162, REF 549 (README (278, 162, 549))
+control 2, blender: OK (PANEL3 74.3%, stored 74.3%; alone BOUNDARY 72.9%, LOCATE 73.2%, CHECKLIST 71.2%)
+  krita defective: PANEL3 wrong 305, ERR 214, REF 572 (README (305, 214, 572))
+  krita clean: PANEL3 wrong 297, ERR 176, REF 563 (README (297, 176, 563))
+control 2, krita: OK (PANEL3 69.9%, stored 69.9%; alone BOUNDARY 69.6%, LOCATE 68.9%, CHECKLIST 68.7%)
+control 3, cataclysm_fix: every block byte-identical to a block of the judges' batches: True
+control 4, cataclysm_fix: OK; 34 items (ERR 15, REF 15, known 4)
+control 4, cataclysm_change: OK; 44 items (ERR 20, REF 20, known 4)
+control 3, blender_fix: every block byte-identical to a block of the judges' batches: True
+control 4, blender_fix: OK; 32 items (ERR 14, REF 14, known 4)
+control 4, blender_change: OK; 34 items (ERR 15, REF 15, known 4)
+control 3, krita_fix: every block byte-identical to a block of the judges' batches: True
+control 4, krita_fix: OK; 46 items (ERR 21, REF 21, known 4)
+control 4, krita_change: OK; 34 items (ERR 15, REF 15, known 4)
+sha256 ccfdb423644a8c9571ad15b185f343a1eeda5213e0453ae9bbf60ab526cd6b39  inputs/blender_change.md
+sha256 ac968ed3b702d984dd1a487390bd13b49aaef142b0a131743d30c7ad1cce2071  inputs/blender_fix.md
+sha256 a66f3d6ab280e5a7300fef7a9c8f650fef085f3d1d69f8aab4b51fbde9188479  inputs/cataclysm_change.md
+sha256 175f494c5eafe1054d58751e1e125ed27f9300c0fedc9e4b70409b80722981dd  inputs/cataclysm_fix.md
+sha256 32820ab7f96a759ab94f3e7d6e9fd5f415501fcb0b62524754a2e521002333bd  inputs/krita_change.md
+sha256 369065bd7db574423c0f1c49a9e00856ffd2ee9941292d969eecd8a20052d861  inputs/krita_fix.md
+sha256 ea5e5074314046dbbf0495ce750bbeb2b8697f0c65ac09401089ca555e2c2123  prompts/blender_change.md
+sha256 bd88cea582c13c2274924972cad24106cb5e1f102bf31ce4526253bd45271031  prompts/blender_fix.md
+sha256 a1f33e1e0775c5b4772393c70ffd8d64a0307de2ee79eee28129c366c17dbc2e  prompts/cataclysm_change.md
+sha256 3ffef7a593beae9b628df6967b38066ac411b9fe111ffdebcdb897d784b5180a  prompts/cataclysm_fix.md
+sha256 fea2b089ce26517c07e1169ab23d84edc95e28e80a8828d0e9ee4f76da9d5994  prompts/krita_change.md
+sha256 cc16fe9c1b5e8e4feed686a69e866040f9daa1d2ee22566946b68372b1f54151  prompts/krita_fix.md
+CONTROLS PASS

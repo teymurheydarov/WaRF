@@ -1,0 +1,96 @@
+{
+ "control5": {
+  "usable": {
+   "defective": true,
+   "clean": true
+  }
+ },
+ "primary": {
+  "err": 11,
+  "n_err": 100,
+  "ref": 2,
+  "n_ref": 100,
+  "p": 0.018413926230746693,
+  "verdict": "WRONG LABELS CONCENTRATE IN THE COMMON ERRORS"
+ },
+ "shares": {
+  "defective ERR": {
+   "wrong": 0,
+   "n": 50,
+   "disputed": 0,
+   "ci": [
+    0.0,
+    0.07134760017861413
+   ]
+  },
+  "defective REF": {
+   "wrong": 0,
+   "n": 50,
+   "disputed": 3,
+   "ci": [
+    0.0,
+    0.07134760017861413
+   ]
+  },
+  "clean ERR": {
+   "wrong": 11,
+   "n": 50,
+   "disputed": 4,
+   "ci": [
+    0.1275391591451957,
+    0.35241549695482816
+   ]
+  },
+  "clean REF": {
+   "wrong": 2,
+   "n": 50,
+   "disputed": 0,
+   "ci": [
+    0.011038884228173514,
+    0.13460090793615148
+   ]
+  }
+ },
+ "estimate": {
+  "stored": 0.7206666666666667,
+  "a_err_only": 0.7394389356540214,
+  "b_err_and_ref": 0.7285087342828641,
+  "c_excess": 0.7359733508365598
+ },
+ "per_class": {
+  "defective": {
+   "err": 0,
+   "ref": 0,
+   "p": 1.0
+  },
+  "clean": {
+   "err": 11,
+   "ref": 2,
+   "p": 0.014677691077740872
+  }
+ },
+ "agreement": {
+  "defective": {
+   "raw": 0.97,
+   "kappa": 0.0
+  },
+  "clean": {
+   "raw": 0.96,
+   "kappa": 0.844115354637568
+  }
+ },
+ "visibility_stored": {
+  "ERR": {
+   "diff": 211,
+   "needs_other_file": 281,
+   "split": 35,
+   "not_visible": 6
+  },
+  "REF": {
+   "diff": 1191,
+   "needs_other_file": 526,
+   "split": 86,
+   "not_visible": 12
+  }
+ }
+}

@@ -1,0 +1,45 @@
+A_cataclysm_fix: OK (34 lines for 34 items; missing 0, extra 0, bad [])
+A_cataclysm_change: OK (44 lines for 44 items; missing 0, extra 0, bad [])
+A_blender_fix: OK (32 lines for 32 items; missing 0, extra 0, bad [])
+A_blender_change: OK (34 lines for 34 items; missing 0, extra 0, bad [])
+A_krita_fix: OK (46 lines for 46 items; missing 0, extra 0, bad [])
+A_krita_change: OK (34 lines for 34 items; missing 0, extra 0, bad [])
+B_cataclysm_fix: OK (34 lines for 34 items; missing 0, extra 0, bad [])
+B_cataclysm_change: OK (44 lines for 44 items; missing 0, extra 0, bad [])
+B_blender_fix: OK (32 lines for 32 items; missing 0, extra 0, bad [])
+B_blender_change: OK (34 lines for 34 items; missing 0, extra 0, bad [])
+B_krita_fix: OK (46 lines for 46 items; missing 0, extra 0, bad [])
+B_krita_change: OK (34 lines for 34 items; missing 0, extra 0, bad [])
+
+== Control 5: known-answer items (expected `introduced`: no for judge A's no candidates, yes for the history defects)
+  defective: both auditors as expected on 12 of 12 (A 12, B 12) -> the audit can detect
+  clean: both auditors as expected on 11 of 12 (A 11, B 11) -> the audit can detect
+
+== PRIMARY: WRONG (both auditors) in ERR 11 of 100, in REF 2 of 100; Fisher two-sided p = 0.0184  -> WRONG LABELS CONCENTRATE IN THE COMMON ERRORS
+
+== The estimate (descriptive)
+  defective ERR: WRONG 0 of 50 (0%, 95% 0-7%), DISPUTED 0, RIGHT 50
+  defective REF: WRONG 0 of 50 (0%, 95% 0-7%), DISPUTED 3, RIGHT 47
+  clean ERR: WRONG 11 of 50 (22%, 95% 13-35%), DISPUTED 4, RIGHT 35
+  clean REF: WRONG 2 of 50 (4%, 95% 1-13%), DISPUTED 0, RIGHT 48
+  PANEL3 pooled balanced accuracy: stored labels 72.1%; (a) ERR's WRONG share flipped in ERR 73.9%; (b) and REF's in REF 72.9%; (c) ERR's excess over REF flipped in ERR 73.6% (labels flipped: ERR defective 0, clean 112; REF defective 0, clean 68; excess defective 0, clean 91)
+
+== Secondary
+  defective: WRONG ERR 0 of 50 vs REF 0 of 50, Fisher p = 1.0000
+  clean: WRONG ERR 11 of 50 vs REF 2 of 50, Fisher p = 0.0147
+  lenient (at least one auditor wrong): defective 0/50 vs 3/50 (p 0.2424); clean 14/50 vs 2/50 (p 0.0019); pooled 14/100 vs 5/100 (p 0.0513)
+  auditor A alone: defective 0/50 vs 0/50 (p 1.0000); clean 12/50 vs 2/50 (p 0.0076); pooled 12/100 vs 2/100 (p 0.0101)
+  auditor B alone: defective 0/50 vs 3/50 (p 0.2424); clean 13/50 vs 2/50 (p 0.0038); pooled 13/100 vs 5/100 (p 0.0813)
+  agreement of A and B, defective (100 sampled items): raw 97%, Cohen's kappa 0.00
+  agreement of A and B, clean (100 sampled items): raw 96%, Cohen's kappa 0.84
+  defective ERR (all 533), judges' stored visibility: diff 211 (40%), needs_other_file 281 (53%), not_visible 6 (1%), split 35 (7%)
+  defective REF (all 1815), judges' stored visibility: diff 1191 (66%), needs_other_file 526 (29%), not_visible 12 (1%), split 86 (5%)
+  defective ERR, auditors' visibility (A and B, 100 verdicts): diff 57, needs_other_file 39, not_visible 4
+  defective REF, auditors' visibility (A and B, 100 verdicts): diff 71, needs_other_file 24, not_visible 5
+  clean ERR, auditors' visibility (A and B, 100 verdicts): diff 21, needs_other_file 5, not_visible 74
+  clean REF, auditors' visibility (A and B, 100 verdicts): diff 4, not_visible 96
+  clean ERR, WRONG items: 11; a later fix named by both 5, by at least one 5, by neither 6
+  clean REF, WRONG items: 2; a later fix named by both 1, by at least one 1, by neither 1
+  cataclysm: WRONG defective ERR 0/15, defective REF 0/15, clean ERR 2/20, clean REF 1/20
+  blender: WRONG defective ERR 0/14, defective REF 0/14, clean ERR 2/15, clean REF 0/15
+  krita: WRONG defective ERR 0/21, defective REF 0/21, clean ERR 7/15, clean REF 1/15
