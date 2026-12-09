@@ -1,0 +1,3 @@
+53669 fix commits on origin/main
+defective candidates 27 from 200 fixes visited
+blender: 48835 fix commits before the cutoff (53669 in all); 71116 non-merge commits touching C++ files before the cutoff; probe: 27 candidates from the first 200 fixes = 0.135 per fix; fixes x rate = 6593 -> QUALIFIES

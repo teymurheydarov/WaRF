@@ -1,0 +1,6 @@
+Moved here on 2026-11-22 when the judges went back to max effort (../../big-test/README.md):
+judgements/A_12.jsonl  (verdicts written at xhigh)
+judgements/A_13.jsonl  (verdicts written at xhigh)
+judgements/B_05.jsonl  (verdicts written at xhigh)
+judge_inputs/B_05.md  (judge-B batch that drew on xhigh judge-A verdicts; withdrawn)
+judge_inputs/B_06.md  (judge-B batch that drew on xhigh judge-A verdicts; withdrawn)

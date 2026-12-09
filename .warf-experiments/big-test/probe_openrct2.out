@@ -1,0 +1,4 @@
+6033 fix commits on origin/develop
+  50 candidates after 168 fixes
+defective candidates 58 from 200 fixes visited
+openrct2: 5756 fix commits before the cutoff (6033 in all); 16558 non-merge commits touching C++ files before the cutoff; probe: 58 candidates from the first 200 fixes = 0.290 per fix; fixes x rate = 1669 -> does not qualify

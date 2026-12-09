@@ -1,0 +1,3 @@
+5299 fix commits on origin/main
+defective candidates 36 from 200 fixes visited
+freecad: 4937 fix commits before the cutoff (5299 in all); 22623 non-merge commits touching C++ files before the cutoff; probe: 36 candidates from the first 200 fixes = 0.180 per fix; fixes x rate = 889 -> does not qualify

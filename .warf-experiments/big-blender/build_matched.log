@@ -1,0 +1,24 @@
+test defects per cell: header/1+:28, header/2+:17, header/61+:10, header/91+:11, header/136+:6, header/201+:5, header/3+:18, header/4+:18, header/6+:22, header/9+:15, header/13+:13, header/19+:12, header/28+:11, header/41+:6, source/1+:25, source/2+:28, source/61+:78, source/91+:56, source/136+:37, source/201+:52, source/3+:33, source/4+:56, source/6+:62, source/9+:61, source/13+:77, source/19+:83, source/28+:85, source/41+:69, test/61+:1, test/91+:2, test/3+:2, test/41+:1
+104169 (commit, C++ file) pairs to draw from (file still present at origin/main)
+  screened 1024 of 1457 drawn; kept 207 of 2000
+  screened 2048 of 3440 drawn; kept 357 of 2000
+  screened 3072 of 5560 drawn; kept 482 of 2000
+  screened 4096 of 8385 drawn; kept 585 of 2000
+  screened 5120 of 11922 drawn; kept 670 of 2000
+  screened 6144 of 15679 drawn; kept 735 of 2000
+  screened 7168 of 19708 drawn; kept 800 of 2000
+  screened 8192 of 24300 drawn; kept 856 of 2000
+  screened 9216 of 29443 drawn; kept 905 of 2000
+  screened 10240 of 34455 drawn; kept 961 of 2000
+  screened 11264 of 40743 drawn; kept 999 of 2000
+  screened 12288 of 47391 drawn; kept 1041 of 2000
+  screened 13312 of 54570 drawn; kept 1082 of 2000
+  screened 14336 of 61743 drawn; kept 1114 of 2000
+  screened 15360 of 69670 drawn; kept 1146 of 2000
+  screened 16384 of 78578 drawn; kept 1175 of 2000
+  screened 17408 of 87336 drawn; kept 1203 of 2000
+  screened 18432 of 96163 drawn; kept 1231 of 2000
+done: screened 19343 of 104169 drawn, kept 1255
+  source: 1+:50/50 2+:56/56 3+:66/66 4+:112/112 6+:124/124 9+:122/122 13+:154/154 19+:156/166 28+:66/170 41+:36/138 61+:10/156 91+:5/112 136+:0/74 201+:0/104
+  header: 1+:56/56 2+:34/34 3+:36/36 4+:36/36 6+:44/44 9+:30/30 13+:26/26 19+:14/24 28+:7/22 41+:3/12 61+:0/20 91+:0/22 136+:0/12 201+:0/10
+  test: 3+:4/4 41+:2/2 61+:2/2 91+:4/4

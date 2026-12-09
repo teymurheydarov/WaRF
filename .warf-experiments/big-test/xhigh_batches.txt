@@ -1,0 +1,16 @@
+# Judge batches started at effort xhigh (README.md, 2026-11-21); every other batch ran at max.
+cataclysm A_12
+cataclysm B_04
+krita B_05
+blender A_12
+cataclysm A_13
+blender A_13
+krita A_16
+blender A_14
+cataclysm B_05
+blender B_05
+cataclysm A_14
+krita A_17
+cataclysm A_15
+blender B_06
+# 2026-11-22: all set aside under ../big-<name>/xhigh/ and judged again at max (README.md, "back to max").

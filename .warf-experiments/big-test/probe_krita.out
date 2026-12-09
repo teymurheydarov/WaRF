@@ -1,0 +1,4 @@
+15713 fix commits on origin/master
+  50 candidates after 190 fixes
+defective candidates 53 from 200 fixes visited
+krita: 15298 fix commits before the cutoff (15713 in all); 50509 non-merge commits touching C++ files before the cutoff; probe: 53 candidates from the first 200 fixes = 0.265 per fix; fixes x rate = 4054 -> QUALIFIES

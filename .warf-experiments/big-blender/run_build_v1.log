@@ -1,0 +1,33 @@
+53669 fix commits on origin/main
+  50 candidates after 452 fixes
+  100 candidates after 938 fixes
+  150 candidates after 1385 fixes
+  200 candidates after 1810 fixes
+  250 candidates after 2180 fixes
+  300 candidates after 2767 fixes
+  350 candidates after 3242 fixes
+Traceback (most recent call last):
+  File "C:\workdir\warf\WaRF\.warf-experiments\big-test\mine.py", line 220, in <module>
+    "code": code}))
+  File "C:\workdir\warf\WaRF\.warf-experiments\big-test\mine.py", line 211, in candidates
+    except Exception:                     # noqa: BLE001  (the file is not in that commit's diff)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\workdir\warf\WaRF\.warf-experiments\big-test\mine.py", line 160, in defects_parallel
+    """blamed_batched must return the original blamed()'s result on every C++ path of the first n fixes."""
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\workdir\claudeVersuch\gs\cf\Lib\concurrent\futures\_base.py", line 454, in result
+    return self.__get_result()
+           ~~~~~~~~~~~~~~~~~^^
+  File "C:\workdir\claudeVersuch\gs\cf\Lib\concurrent\futures\_base.py", line 396, in __get_result
+    raise self._exception
+  File "C:\workdir\claudeVersuch\gs\cf\Lib\concurrent\futures\thread.py", line 86, in run
+    result = ctx.run(self.task)
+  File "C:\workdir\claudeVersuch\gs\cf\Lib\concurrent\futures\thread.py", line 73, in run
+    return fn(*args, **kwargs)
+  File "C:\workdir\warf\WaRF\.warf-experiments\big-test\mine.py", line 124, in _fix_options
+    if old is None or ln.startswith(("---", "+++")):
+                       ^^^^^^^^^^^
+  File "C:\workdir\warf\WaRF\.warf-experiments\rdb-set\build_rdb.py", line 57, in info
+    d, s = git(GD, "show", "-s", "--format=%ad%x09%s", "--date=short", sha).strip().split("\t", 1)
+    ^^^^
+ValueError: not enough values to unpack (expected 2, got 1)

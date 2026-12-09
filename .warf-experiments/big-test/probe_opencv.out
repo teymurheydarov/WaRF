@@ -1,0 +1,4 @@
+5845 fix commits on origin/5.x
+  50 candidates after 200 fixes
+defective candidates 50 from 200 fixes visited
+opencv: 5708 fix commits before the cutoff (5845 in all); 18297 non-merge commits touching C++ files before the cutoff; probe: 50 candidates from the first 200 fixes = 0.250 per fix; fixes x rate = 1427 -> does not qualify

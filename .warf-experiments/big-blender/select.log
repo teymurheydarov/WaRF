@@ -1,0 +1,4 @@
+1000 defects matched: own cell 544, same type, other bin 456, other type 0; date gap median 658 days, max 7043
+  defective added lines median 21; types {'source': 802, 'header': 192, 'test': 6}
+  clean     added lines median 12; types {'source': 802, 'header': 192, 'test': 6}
+  AUC of added lines (defective vs clean): 0.633

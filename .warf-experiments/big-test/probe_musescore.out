@@ -1,0 +1,4 @@
+14301 fix commits on origin/main
+  50 candidates after 171 fixes
+defective candidates 55 from 200 fixes visited
+musescore: 13367 fix commits before the cutoff (14301 in all); 27619 non-merge commits touching C++ files before the cutoff; probe: 55 candidates from the first 200 fixes = 0.275 per fix; fixes x rate = 3676 -> does not qualify

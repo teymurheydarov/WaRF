@@ -1,0 +1,4 @@
+12478 fix commits on origin/master
+  50 candidates after 160 fixes
+defective candidates 64 from 200 fixes visited
+cataclysm: 11900 fix commits before the cutoff (12478 in all); 52220 non-merge commits touching C++ files before the cutoff; probe: 64 candidates from the first 200 fixes = 0.320 per fix; fixes x rate = 3808 -> QUALIFIES

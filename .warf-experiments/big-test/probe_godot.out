@@ -1,0 +1,3 @@
+12864 fix commits on origin/master
+defective candidates 37 from 200 fixes visited
+godot: 11561 fix commits before the cutoff (12864 in all); 35103 non-merge commits touching C++ files before the cutoff; probe: 37 candidates from the first 200 fixes = 0.185 per fix; fixes x rate = 2139 -> does not qualify

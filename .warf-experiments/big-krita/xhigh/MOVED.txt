@@ -1,0 +1,3 @@
+Moved here on 2026-11-22 when the judges went back to max effort (../../big-test/README.md):
+judgements/B_05.jsonl  (verdicts written at xhigh)
+judgements/A_16.jsonl  (verdicts written at xhigh)

@@ -1,0 +1,4 @@
+9984 fix commits on origin/master
+  50 candidates after 164 fixes
+defective candidates 67 from 200 fixes visited
+kicad: 8728 fix commits before the cutoff (9984 in all); 39360 non-merge commits touching C++ files before the cutoff; probe: 67 candidates from the first 200 fixes = 0.335 per fix; fixes x rate = 2924 -> does not qualify

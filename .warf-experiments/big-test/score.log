@@ -1,0 +1,33 @@
+
+=== cataclysm: 1000 defective, 1000 clean
+  PANEL3       72.0%  (mean of 5: 72.0%)
+  PANEL3+REV   73.0%  (mean of 5: 73.0%)
+  MULTI        73.2%  (mean of 5: 73.0%)
+  PANEL3+REV vs PANEL3 (rep 0): 85 vs 64, exact McNemar p = 0.1010
+  MULTI vs PANEL3 (rep 0): 96 vs 73, exact McNemar p = 0.0903
+  secondary, the 707 pairs matched in their own cell: PANEL3 70.6%, MULTI 72.8%; 78 vs 46, p = 0.005
+  secondary, within file types (MULTI vs PANEL3): source 91 vs 66; header 4 vs 5
+  secondary, AUC: BOUNDARY 0.801; LOCATE 0.781; CHECKLIST 0.795; r_rev 0.721; r_old 0.676
+
+=== blender: 1000 defective, 1000 clean
+  PANEL3       74.3%  (mean of 5: 74.2%)
+  PANEL3+REV   74.8%  (mean of 5: 74.7%)
+  MULTI        74.8%  (mean of 5: 75.0%)
+  PANEL3+REV vs PANEL3 (rep 0): 67 vs 57, exact McNemar p = 0.4191
+  MULTI vs PANEL3 (rep 0): 94 vs 84, exact McNemar p = 0.5001
+  secondary, the 544 pairs matched in their own cell: PANEL3 71.0%, MULTI 72.3%; 53 vs 39, p = 0.175
+  secondary, within file types (MULTI vs PANEL3): source 71 vs 73; header 23 vs 11
+  secondary, AUC: BOUNDARY 0.803; LOCATE 0.811; CHECKLIST 0.793; r_rev 0.742; r_old 0.588
+
+=== krita: 1000 defective, 1000 clean
+  PANEL3       69.9%  (mean of 5: 69.9%)
+  PANEL3+REV   69.8%  (mean of 5: 70.0%)
+  MULTI        69.8%  (mean of 5: 69.9%)
+  PANEL3+REV vs PANEL3 (rep 0): 27 vs 29, exact McNemar p = 0.8939
+  MULTI vs PANEL3 (rep 0): 26 vs 27, exact McNemar p = 1.0000
+  secondary, the 722 pairs matched in their own cell: PANEL3 68.6%, MULTI 68.7%; 18 vs 17, p = 1.000
+  secondary, within file types (MULTI vs PANEL3): source 26 vs 26; header 0 vs 1
+  secondary, AUC: BOUNDARY 0.763; LOCATE 0.752; CHECKLIST 0.755; r_rev 0.659; r_old 0.622
+
+PRIMARY, summed over the projects (rep 0): MULTI right only 216, PANEL3 only 184, exact McNemar p = 0.1210  -> not shown
+Secondary, PANEL3+REV summed: 179 vs 150, p = 0.1225
