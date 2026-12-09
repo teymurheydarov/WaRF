@@ -1,0 +1,12 @@
+control 1, cataclysm: FROZEN.sha256 passes
+control 1, blender: FROZEN.sha256 passes
+control 1, krita: FROZEN.sha256 passes
+control 2, B: caught 2187, false alarms 882 (README (2187, 882), data.json (2187, 882)) -> OK
+control 2, PANEL3: caught 2174, false alarms 850 (README (2174, 850), data.json (2174, 850)) -> OK
+control 2, BOUNDARY plain: caught 1748, false alarms 588 (README (1748, 588), data.json (1748, 588)) -> OK
+control 2, cataclysm: PANEL3 balanced accuracy equals score.json: True
+control 2, blender: PANEL3 balanced accuracy equals score.json: True
+control 2, krita: PANEL3 balanced accuracy equals score.json: True
+control 3, identity (H := B): 0 vs 0, 'no difference shown' -> OK
+control 3, planted gain: 180 vs 60 (computed here 180 vs 60), p = 4.10e-15, 'HAIKU BETTER' -> OK
+CONTROLS PASS

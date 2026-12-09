@@ -1,0 +1,103 @@
+{
+ "n_answered": 6000,
+ "missing": 0,
+ "arms": {
+  "H": {
+   "caught": 1830,
+   "false_alarms": 561,
+   "defects": 3000,
+   "clean": 3000,
+   "precision": 0.7653701380175659,
+   "recall": 0.61,
+   "ba": 0.7115,
+   "price": 0.001267078
+  },
+  "B": {
+   "caught": 2187,
+   "false_alarms": 882,
+   "defects": 3000,
+   "clean": 3000,
+   "precision": 0.7126099706744868,
+   "recall": 0.729,
+   "ba": 0.7175,
+   "price": 0.000137542454
+  },
+  "PANEL3": {
+   "caught": 2174,
+   "false_alarms": 850,
+   "defects": 3000,
+   "clean": 3000,
+   "precision": 0.718915343915344,
+   "recall": 0.7246666666666667,
+   "ba": 0.7206666666666667,
+   "price": 0.0005608771
+  },
+  "BOUNDARY plain": {
+   "caught": 1748,
+   "false_alarms": 588,
+   "defects": 3000,
+   "clean": 3000,
+   "precision": 0.7482876712328768,
+   "recall": 0.5826666666666667,
+   "ba": 0.6933333333333334,
+   "price": 0.000137542454
+  }
+ },
+ "primary": {
+  "h_only": 825,
+  "b_only": 861,
+  "p": 0.39400308526177735,
+  "verdict": "no difference shown",
+  "per_project": {
+   "cataclysm": {
+    "h_only": 286,
+    "b_only": 266,
+    "p": 0.41871583668602813
+   },
+   "blender": {
+    "h_only": 265,
+    "b_only": 340,
+    "p": 0.0025963345411134098
+   },
+   "krita": {
+    "h_only": 274,
+    "b_only": 255,
+    "p": 0.4338851943334765
+   }
+  }
+ },
+ "secondary_panel3": {
+  "h_only": 802,
+  "p3_only": 857,
+  "p": 0.18489677804430613,
+  "verdict": "no difference shown",
+  "per_project": {
+   "cataclysm": {
+    "h_only": 288,
+    "p3_only": 254,
+    "p": 0.15628095776886486
+   },
+   "blender": {
+    "h_only": 245,
+    "p3_only": 348,
+    "p": 2.6871003416775432e-05
+   },
+   "krita": {
+    "h_only": 269,
+    "p3_only": 255,
+    "p": 0.570139407753727
+   }
+  }
+ },
+ "price_h": {
+  "review_list_price": 0.001267078,
+  "own_input_tokens": 4486.505833333334,
+  "output_tokens": 1636.8548333333333,
+  "thinking_tokens": 1102.1148333333333,
+  "cli_fixed_input_tokens": 606,
+  "cli_fixed_list_price": 6.0599999999999996e-05,
+  "cli_reported_cost": 0.0018354613466666668,
+  "total_review_list_6000": 7.602468,
+  "total_cli_reported": 11.01276808
+ }
+}

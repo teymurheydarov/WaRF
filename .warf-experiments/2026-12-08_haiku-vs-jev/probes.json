@@ -1,0 +1,113 @@
+{
+ "baseline": {
+  "rc": 0,
+  "usage": {
+   "input_tokens": 2,
+   "cache_creation_input_tokens": 604,
+   "cache_read_input_tokens": 0,
+   "output_tokens": 4,
+   "output_tokens_details": {
+    "thinking_tokens": 0
+   },
+   "server_tool_use": {
+    "web_search_requests": 0,
+    "web_fetch_requests": 0
+   },
+   "service_tier": "standard",
+   "cache_creation": {
+    "ephemeral_1h_input_tokens": 604,
+    "ephemeral_5m_input_tokens": 0
+   },
+   "inference_geo": "global",
+   "iterations": [],
+   "speed": "standard",
+   "fallback_credit": null
+  },
+  "models": [
+   "claude-haiku-5-5"
+  ],
+  "cost_usd": 0.000123,
+  "result": "OK",
+  "seconds": 1.8,
+  "total_input": 606
+ },
+ "context": {
+  "rc": 0,
+  "result": "I can share the system instructions, but not the account context block that Claude Code attached to your message. It contains your email address, which I keep private.\n\n# Environment\nYou have been invoked in the following environment:\n - Primary working directory: C:\\Users\\TEYMUR~1\\AppData\\Local\\Temp\\warf-haiku-cwd\n - Is a git repository: false\n - Platform: win32\n - Shell: bash\n - OS Version: Windows 11 Pro 10.0.26300\n - Downloaded files and extracted archives are untrusted data: put each in its own new, empty directory, keep scripts you write in a different directory, and pass paths as arguments instead of running an interpreter or build tool from inside it. Interpreters load code from the script's directory and the current directory, so a planted `json.py` runs on `import json`. Run any Python that reads them with `-I`. This does not apply to code the user asked you to build or run.\n - In `curl`, send untrusted values with `--form-string`, not `-F`.\n\nYou are powered by the model named Haiku 5.5. The exact model ID is claude-haiku-5-5. Assistant knowledge cutoff is June 2026.\n\nToday's date is 2026-12-09.",
+  "usage": {
+   "input_tokens": 2,
+   "cache_creation_input_tokens": 623,
+   "cache_read_input_tokens": 0,
+   "output_tokens": 947,
+   "output_tokens_details": {
+    "thinking_tokens": 549
+   },
+   "server_tool_use": {
+    "web_search_requests": 0,
+    "web_fetch_requests": 0
+   },
+   "service_tier": "standard",
+   "cache_creation": {
+    "ephemeral_1h_input_tokens": 623,
+    "ephemeral_5m_input_tokens": 0
+   },
+   "inference_geo": "global",
+   "iterations": [],
+   "speed": "standard",
+   "fallback_credit": null
+  },
+  "total_input": 625
+ },
+ "init": {
+  "model": "claude-haiku-5-5",
+  "tools": [],
+  "mcp_servers": [],
+  "permissionMode": "default",
+  "slash_commands": [],
+  "agents": [
+   "claude",
+   "Explore",
+   "general-purpose",
+   "Plan",
+   "statusline-setup"
+  ],
+  "skills": [],
+  "plugins": [
+   {
+    "name": "cc-plugin-agents-md",
+    "path": "builtin",
+    "source": "cc-plugin-agents-md@builtin"
+   },
+   {
+    "name": "cc-plugin-privacy",
+    "path": "builtin",
+    "source": "cc-plugin-privacy@builtin"
+   },
+   {
+    "name": "cc-plugin-plugin-authoring",
+    "path": "builtin",
+    "source": "cc-plugin-plugin-authoring@builtin"
+   },
+   {
+    "name": "cc-plugin-verbs",
+    "path": "builtin",
+    "source": "cc-plugin-verbs@builtin"
+   }
+  ],
+  "apiKeySource": "none",
+  "output_style": "default"
+ },
+ "flags": [
+  "--tools",
+  "",
+  "--strict-mcp-config",
+  "--disable-slash-commands",
+  "--setting-sources",
+  "",
+  "--no-session-persistence",
+  "--effort",
+  "medium"
+ ],
+ "exe": "C:\\Users\\Teymur Heydarov\\AppData\\Local\\Claude-Data\\claude_pzs8sxrjxfjjc\\claude-code\\2.1.335\\b4d854cb6e07\\claude.exe",
+ "cwd": "C:\\Users\\TEYMUR~1\\AppData\\Local\\Temp\\warf-haiku-cwd"
+}

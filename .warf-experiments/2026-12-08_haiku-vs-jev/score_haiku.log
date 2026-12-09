@@ -1,0 +1,15 @@
+H answers: 6000 of 6,000; without an answer 0
+
+arm                   BA  precision  recall  caught  false al.  price/change
+H                  71.2%      0.765   0.610    1830        561     $0.001267
+B                  71.8%      0.713   0.729    2187        882     $0.000138
+PANEL3             72.1%      0.719   0.725    2174        850     $0.000561
+BOUNDARY plain     69.3%      0.748   0.583    1748        588     $0.000138
+
+PRIMARY, H against B (pooled, 6000 changes): H right alone 825, B right alone 861, exact McNemar p = 0.394 -> no difference shown
+Secondary, H against PANEL3: H right alone 802, PANEL3 right alone 857, p = 0.1849 -> no difference shown
+  cataclysm: H vs B 286 vs 266 (p 0.419); H vs PANEL3 288 vs 254 (p 0.156)
+  blender: H vs B 265 vs 340 (p 0.003); H vs PANEL3 245 vs 348 (p 0.000)
+  krita: H vs B 274 vs 255 (p 0.434); H vs PANEL3 269 vs 255 (p 0.570)
+H and B decide alike on 4314 of 6000 (71.9%); H replies needing a second ask 0
+H price: review's own tokens at list price $0.001267 per change (input 4487, output 1637 of which thinking 1102); the binary adds 606 input tokens ($0.000061 per call at list price); the binary's reported cost $0.001835 per change (with its cache writes); totals: review $7.60, binary-reported $11.01
