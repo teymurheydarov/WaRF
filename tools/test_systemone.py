@@ -181,8 +181,9 @@ states = [r["body"]["state"] for r in FakeSystemOne.seen]
 check(all(REPLY_FORMAT not in s for s in states), "no reply-format instruction in a decision model's state")
 check(all(s.startswith("Domain: LOGIC") and "return a / b" in s for s in states),
       "the state carries the domain and the code")
-check(all(v.provider == "jev" and v.model == "jev-latest" for v in result.votes),
-      "votes attributed to jev / jev-latest")
+check(all(r["body"]["model"] == "jev-latest" for r in FakeSystemOne.seen)
+      and all(v.provider == "jev" and v.model == "jev-1.13.0" for v in result.votes),
+      "jev-latest asked, votes attributed to jev / the version that answered")
 check(all("decision model, no reasoning" in v.reasoning for v in result.votes),
       "votes carry the readout as their reasoning")
 

@@ -87,6 +87,8 @@ def session_dict(
             rec["evidence_source"] = v.evidence_source
         if v.question:                 # ADR 0003; verdict seats keep their shape
             rec["question"] = v.question
+        if v.asked_model and v.asked_model != v.model:   # a moving alias: docs/spec/logodds-aggregation.md §5
+            rec["asked_model"] = v.asked_model
 
     if result.aggregate != "vote":
         # docs/spec/logodds-aggregation.md §6; vote-mode records keep their shape

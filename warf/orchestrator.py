@@ -29,7 +29,7 @@ from .paths import debug_log_path, sessions_path
 AGGREGATE_MODES = ("vote", "logodds", "learned")
 from .providers import (
     ProviderError, get_provider, resolve_model, detect_default_provider, provider_kind,
-    DEFAULT_TIMEOUT,
+    is_moving_alias, DEFAULT_TIMEOUT,
 )
 
 # Which model answers by default. Per-agent overrides live on the profile
@@ -74,6 +74,9 @@ class VoteRecord:
     # separated from the historical corpus.
     provider: str = ""
     model: str = ""
+    # The model name the seat asked for: for a moving alias (jev-latest) `model` is the version that
+    # answered instead. "" on debate votes and votes read back from the log.
+    asked_model: str = ""
     # Fingerprint of the persona text that cast this vote (state.persona_hash).
     # apply_oracle refuses feedback for a vote whose persona version has since
     # been retired — otherwise `warf label` on an old session would train the
@@ -99,7 +102,8 @@ def _group_key(provider: str, model: str, source: str | None, question: str | No
 
 def _evidence_group(v: VoteRecord) -> str:
     """The pooling group of a vote; a vote without a provider (SAST) is its own."""
-    return _group_key(v.provider, v.model, v.evidence_source, v.question) if v.provider else v.agent_name
+    return (_group_key(v.provider, v.asked_model or v.model, v.evidence_source, v.question)
+            if v.provider else v.agent_name)
 
 
 def _pooled(votes: list[VoteRecord]) -> tuple[float, dict[str, float]]:
@@ -178,7 +182,8 @@ def _call_agent(
 
     Returns (vote, reasoning, tokens_in, tokens_out, provider_used, model_used).
     The last two are returned rather than stashed on the module because agents
-    are dispatched concurrently.
+    are dispatched concurrently. model_used is the requested name, or for a moving
+    alias (jev-latest) the version the service says answered.
     """
     lines = None
     if question == "locate":
@@ -236,8 +241,9 @@ def _call_agent(
         vote, reasoning = _parse_vote(completion.text)
     except ValueError as exc:      # a reply that is no vote fails like a provider error, not as a silent REJECT
         raise RuntimeError(f"[{provider_name}/{model_name}] {exc}") from exc
+    model_used = completion.model if is_moving_alias(model_name) and completion.model else model_name
     return (vote, reasoning, completion.tokens_in, completion.tokens_out,
-            provider_name, model_name)
+            provider_name, model_used)
 
 
 def _effective_omega(profile: AgentProfile, domain: str) -> float:
@@ -512,7 +518,7 @@ def run_review(
         reviewers = []
         for p in profiles:
             prov = p.provider or detect_default_provider()
-            reviewers.append((p, prov, resolve_model(prov, p.model)))
+            reviewers.append((p, prov, labelled.expected_model(prov, resolve_model(prov, p.model))))
         learned_fit = labelled.learned(reviewers)
         if learned_fit is None:
             if verbose:
@@ -524,20 +530,31 @@ def run_review(
         lam = learned_fit.bias + sum(v.evidence for v in votes_so_far if v.evidence is not None)
         return SPRTState(lambda_=lam, k=len(votes_so_far)), None
 
+    def _weigh(seat: AgentProfile, v: VoteRecord) -> None:
+        """A seat's vote as evidence: by the learned weights, or in log-odds mode by its own calibration."""
+        v.p_reject = p_reject_from_text(v.reasoning)
+        if learned_fit is not None:
+            v.evidence = learned_fit.weight(seat, v.provider, v.model) * seat_logodds(v.vote, v.p_reject)
+            v.calibration = "learned"
+        else:
+            v.evidence, v.calibration = calibrator.evidence(seat, v.vote, v.p_reject, v.omega, v.provider, v.model)
+
     # Log-odds mode tests the boundary on whole models only: a model's evidence is
     # the mean over its seats, which later seats can pull back. Seats of one model
     # are asked together (models in order of their heaviest seat), and `unasked`
-    # counts the seats each model still has to answer.
+    # counts the seats each model still has to answer. Learned mode counts them too: it
+    # becomes log-odds mode when an alias has moved to a version with too few labels.
     unasked: dict[str, int] = {}
-    if calibrator is not None:
+    if labelled is not None:
         group_of = {}
         for p in profiles:
             prov = p.provider or detect_default_provider()
             group_of[p.name] = _group_key(prov, resolve_model(prov, p.model), p.evidence, p.question)
-        first_seat = {}
-        for i, p in enumerate(profiles):
-            first_seat.setdefault(group_of[p.name], i)
-        profiles.sort(key=lambda p: first_seat[group_of[p.name]])
+        if calibrator is not None:
+            first_seat = {}
+            for i, p in enumerate(profiles):
+                first_seat.setdefault(group_of[p.name], i)
+            profiles.sort(key=lambda p: first_seat[group_of[p.name]])
         for p in profiles:
             unasked[group_of[p.name]] = unasked.get(group_of[p.name], 0) + 1
 
@@ -615,7 +632,7 @@ def run_review(
         if early_decision is not None and not no_early_stop:
             break
         omega = _effective_omega(profile, domain)
-        if calibrator is not None:
+        if labelled is not None:
             unasked[group_of[profile.name]] -= 1   # asked now, whether it answers or times out
         seat_input = seat_inputs[profile.evidence] if profile.evidence else code
         if profile.question == "locate" and not mark_added_lines(seat_input)[1]:
@@ -657,22 +674,37 @@ def run_review(
             tokens_out=tok_out,
             provider=prov_used,
             model=model_used,
+            asked_model=resolve_model(prov_used, profile.model),
             persona_hash=profile.persona_hash or "",
             evidence_source=profile.evidence or "",
             question=profile.question or "",
         )
 
+        if learned_fit is not None and not learned_fit.covers(profile, prov_used, model_used):
+            # The alias has moved to another version. Start over as if its seats had been on the version that
+            # answered, those still to be asked included (docs/spec/logodds-aggregation.md §5).
+            answered = {v.agent_name: v.model for v in votes + [record]}
+            moved = (prov_used, record.asked_model)
+            reviewers = [(p, prov, answered.get(p.name)
+                          or (model_used if (prov, resolve_model(prov, p.model)) == moved else model))
+                         for p, prov, model in reviewers]
+            learned_fit = labelled.learned(reviewers)
+            if verbose:
+                print(f"  [learned] {record.asked_model} was answered by {model_used}: {labelled.learned_status}"
+                      + ("" if learned_fit is not None else ", pooling as logodds"))
+            if learned_fit is None:
+                aggregate, calibrator = "logodds", labelled
+            seat_of = {p.name: p for p in profiles}
+            for v in votes:
+                if v.agent_name in seat_of:        # not the SAST vote: its evidence is fixed
+                    _weigh(seat_of[v.agent_name], v)
+
         lambda_before = sprt_state.lambda_
         if learned_fit is not None:
-            record.p_reject = p_reject_from_text(reasoning)
-            record.evidence = (learned_fit.weight(profile, prov_used, model_used)
-                               * seat_logodds(vote, record.p_reject))
-            record.calibration = "learned"
+            _weigh(profile, record)
             sprt_state, boundary = _learned_step(votes + [record])
         elif calibrator is not None:
-            record.p_reject = p_reject_from_text(reasoning)
-            record.evidence, record.calibration = calibrator.evidence(
-                profile, vote, record.p_reject, omega, prov_used, model_used)
+            _weigh(profile, record)
             sprt_state, boundary = _logodds_step(votes + [record])
         else:
             sprt_state, boundary = sprt_update(sprt_state, vote, omega)

@@ -23,7 +23,8 @@ Status: implemented on branch `probability-pooling`, revised after an independen
 - A **reviewer** is one agent name, persona text (`persona_hash`), model (`provider/model`),
   evidence source (`AgentProfile.evidence`, empty for the common input) and question
   (`AgentProfile.question`, empty for WaRF's verdict; ADR 0003). The same persona text on another
-  model, shown other evidence or asked another question, is another reviewer.
+  model, shown other evidence or asked another question, is another reviewer. For a moving alias
+  (`jev-latest`) the model is the version that answered (§5).
 
 ## 3. Evidence per vote
 
@@ -60,9 +61,9 @@ Each vote `i` contributes evidence `e_i` in natural log-likelihood-ratio units:
 
 ## 4. Pooling, stopping, decision and confidence
 
-- **Groups:** a vote's group is its `provider/model`, or the agent's name when it has no provider
-  (SAST). A model's evidence is the mean of its seats' evidence. Different models' evidence is
-  summed: `Λ = Σ_g mean_{i ∈ g} e_i`, logged as `sprt_lambda`.
+- **Groups:** a vote's group is its `provider/model`, with the model name the seat asked for, or the
+  agent's name when it has no provider (SAST). A model's evidence is the mean of its seats' evidence.
+  Different models' evidence is summed: `Λ = Σ_g mean_{i ∈ g} e_i`, logged as `sprt_lambda`.
 - **Evidence sources (ADR 0002):** a seat whose profile sets `evidence` (for example
   `"whole-commit"`) forms its own group, `provider/model#evidence`.
   - Seats of one model shown the same input still count once; a seat shown other evidence counts
@@ -127,6 +128,32 @@ Each vote `i` contributes evidence `e_i` in natural log-likelihood-ratio units:
 - **Votes:** a vote counts for a reviewer when its agent name, persona fingerprint, `provider`,
   `model`, evidence source and question all equal the reviewer's (§2). The provider and model are the
   ones the vote was actually cast with.
+  - **Moving aliases:** the service points a name ending in `-latest` to another version over time
+    (`jev-latest`: from Jev 1.14 to 1.16 on 2026-12-16). **A seat on such an alias is treated as a seat
+    on the version that answered.** Its vote's `model` is the version the service reports
+    (`typesafe/jev-1.14-20261014`), and the alias is kept in `asked_model` (§6). The answers of two
+    versions are therefore never fitted as one history. If the service names no version, the alias
+    itself is logged. Any other name is logged as requested: a seat on `jev-1.14` keeps matching its
+    votes logged as `jev-1.14`, although the service reports a longer name for them too.
+  - **The fit of an alias seat in `logodds` mode:** the one of the version that answered. A vote's
+    evidence is computed after the answer, when the version is known, so nothing has to be guessed.
+  - **The fit of an alias seat in `learned` mode:** the weights are fitted before the review, because
+    whether there is a fit decides whether every seat is asked. The version is not known then, so the
+    fit assumes the one that last answered the alias in the log, by any seat and labelled or not:
+    which version an alias points to does not depend on the seat.
+    - When another version answers, the weights are fitted again as if the alias's seats had been on
+      that version, those not asked yet included, and the votes already cast are weighed again. With
+      too few labels for that panel the review is pooled as `logodds` from there on.
+    - So the alias has no rule of its own: the review is the one a panel pinned to the answering
+      versions gets, with weight 0 for a seat whose version has no labels yet
+      ([`learned-aggregation.md`](learned-aggregation.md) §9). The one exception: if the assumed version
+      has too few labels, the review runs as `logodds`, even when a version with enough then answers.
+  - **Early stop:** the seats of an alias are one group under the alias (§4). The groups are counted
+    before any seat has answered, and a version change within a review must not turn one alias into two
+    models whose evidence is summed.
+  - **Older logs:** votes logged as `jev-latest` without `asked_model` (before 2026-12-25) calibrate no
+    answer that names its version. Their readout (§7) still names the version that cast them, so the
+    history can be recovered by rewriting `model`; WaRF does not do that itself.
   - A vote with no `evidence_source` belongs to a seat on the common input, so a seat shown other
     evidence never calibrates from such votes. Likewise a vote with no `question` belongs to a verdict
     seat, so votes logged before question seats existed calibrate verdict seats only.
@@ -151,6 +178,9 @@ In `logodds` mode the session record gains:
   - `"calibration"` (the §3 tag).
 
 `vote`-mode records are unchanged.
+
+In every mode, a vote cast through a moving alias (§5) carries `"asked_model"`, the alias, next to
+`"model"`, the version that answered. The groups of §4 use `asked_model` where it is present.
 
 In both modes, a vote cast by a seat shown other evidence carries `"evidence_source"`. Votes of
 seats on the common input omit it. The calibration of §5 reads it from the log.
@@ -181,7 +211,7 @@ p(APPROVE)=0.12  p(REJECT)=0.88  confidence=0.76  [jev-1.13.0: decision model, n
 - **Timeouts:** a timed-out agent contributes nothing, and its seat counts as answered for the
   early-stop test.
 - **Retired personas and changed models:** a reviewer whose persona text or model changed starts
-  uncalibrated.
+  uncalibrated. That includes an alias seat when its alias moves to a version without labelled votes.
 
 ## 9. Properties the tests check (`tools/test_logodds.py`)
 
@@ -222,6 +252,18 @@ p(APPROVE)=0.12  p(REJECT)=0.88  confidence=0.76  [jev-1.13.0: decision model, n
     - the log records the source of tagged seats only;
     - calibration keeps sources apart;
     - a file seat beyond B ends the review before the whole-commit seat is asked.
+14. **Moving aliases** (§5; `tools/test_alias.py`, through the real provider with only its network
+    method replaced):
+    - answers of two versions are logged under two names, with the alias next to them, and neither
+      calibrates the other; an answer that names no version is logged under the alias;
+    - a seat that names its version matches votes logged under that short name;
+    - two seats on an alias are one group for the early stop and the mean, also when two versions
+      answer in one review;
+    - a `learned` review on the alias equals the review of the same panel pinned to the versions that
+      answer: after the alias has moved, when it moves between two seats, with a seat without labels,
+      an abstaining seat or a SAST vote, and when the panel falls back to `logodds`;
+    - the assumed version comes from the last logged answer through the alias, not from a vote of the
+      same seat while it was pinned.
 
 `.warf-experiments/logodds-replay/mutants.py` breaks the code eleven ways, one at a time, in a copy
 of the package (calibration scope, the early-stop test, disagreement, readout check, contradiction
@@ -232,6 +274,10 @@ untagged votes, calibration); the tests catch all ten.
 
 ## 10. Known limitations
 
+- **An alias and the version behind it are two names:** in one panel, a seat on `jev-latest` and one on
+  `jev-1.16` count as two models, and neither calibrates from the other's votes.
+- **Only `jev` and `laya` report the version that answered.** A moving alias of a text provider
+  (`claude-...-latest`) is still logged as requested.
 - **Dashboards:** `dashboard.html` and `slide06` draw every session as a `vote`-mode ω·LLR trace,
   so a `logodds` session's detail trace does not match its logged Λ. Its verdict, confidence and
   `sprt_lambda` are right.

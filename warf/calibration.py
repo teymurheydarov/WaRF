@@ -219,6 +219,10 @@ class LearnedFit:
         """The fitted intercept minus the training base rate: evidence at prior odds 1:1, as τ expects."""
         return self.intercept - self.prior_logodds
 
+    def covers(self, profile: AgentProfile, provider: str, model: str) -> bool:
+        """Whether this reviewer is one the fit was made for."""
+        return Calibrator._key(profile, provider, model) in self.weights
+
     def weight(self, profile: AgentProfile, provider: str = "", model: str = "") -> float:
         return self.weights.get(Calibrator._key(profile, provider, model), 0.0)
 
@@ -242,6 +246,7 @@ class Calibrator:
 
     def __init__(self, log_path: Path):
         self._sessions: list[dict] = []
+        self._alias_version: dict[tuple, str] = {}   # (provider, moving alias) -> the version that last answered
         try:
             raw = Path(log_path).read_bytes().decode("utf-8", errors="replace")
         except OSError:
@@ -251,8 +256,12 @@ class Calibrator:
                 s = json.loads(line)
             except json.JSONDecodeError:
                 continue
-            if not isinstance(s, dict) or not isinstance(s.get("oracle"), dict) \
-                    or not isinstance(s.get("votes"), list):
+            if not isinstance(s, dict) or not isinstance(s.get("votes"), list):
+                continue
+            for v in s["votes"]:
+                if isinstance(v, dict) and v.get("asked_model"):
+                    self._alias_version[v.get("provider"), v["asked_model"]] = v.get("model") or ""
+            if not isinstance(s.get("oracle"), dict):
                 continue
             if s["oracle"].get("type") == "DEVELOPER" and s["oracle"].get("x_star") in (1, -1):
                 self._sessions.append(s)
@@ -274,6 +283,13 @@ class Calibrator:
     def _vote_p(v: dict) -> float | None:
         p = v.get("p_reject")
         return _clamp(p) if isinstance(p, (int, float)) else p_reject_from_text(v.get("reasoning") or "")
+
+    def expected_model(self, provider: str, model: str) -> str:
+        """
+        The model a seat on this name will be answered by, as far as the log tells: the name itself, or for a
+        moving alias the version that last answered it (docs/spec/logodds-aggregation.md §5).
+        """
+        return self._alias_version.get((provider, model), model)
 
     def learned(self, reviewers: list[tuple[AgentProfile, str, str]]) -> "LearnedFit | None":
         """

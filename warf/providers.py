@@ -79,6 +79,7 @@ class Completion:
     text: str
     tokens_in: int = 0
     tokens_out: int = 0
+    model: str = ""      # the version the service says answered; "" when the provider does not pass it on
 
 
 class Provider(Protocol):
@@ -354,6 +355,7 @@ class SystemOneProvider:
             text=text,
             tokens_in=int(usage.get("input_tokens") or 0),
             tokens_out=int(usage.get("output_tokens") or 0),
+            model=body.get("model") or "",
         )
 
     def _ask(self, model: str, state: str, instructions: str | list[str], criteria: dict,
@@ -414,6 +416,7 @@ class SystemOneProvider:
             text=self._rendered(1.0 - p_no, detail, body.get("model") or model),
             tokens_in=int(usage.get("input_tokens") or 0),
             tokens_out=int(usage.get("output_tokens") or 0),
+            model=body.get("model") or "",
         )
 
     def _locate(self, system: str, user: str, model: str, timeout: float, lines: list[str]) -> Completion:
@@ -448,7 +451,7 @@ class SystemOneProvider:
             tokens_out += int(usage.get("output_tokens") or 0)
             reported = body.get("model") or reported
         text = self._rendered(1.0 - p_none, f"line=L{best + 1}", reported) + f"\n[L{best + 1}] {lines[best][:120]}"
-        return Completion(text=text, tokens_in=tokens_in, tokens_out=tokens_out)
+        return Completion(text=text, tokens_in=tokens_in, tokens_out=tokens_out, model=reported)
 
     def _post(self, request: urllib.request.Request, timeout: float) -> dict:
         """Send once; on 429/503/529 back off and retry, as the API asks clients to."""
@@ -584,6 +587,11 @@ def resolve_model(provider_name: str, model: str | None = None) -> str:
         or alias_default
         or DEFAULT_MODELS.get(name, DEFAULT_MODELS["anthropic"])
     )
+
+
+def is_moving_alias(model: str) -> bool:
+    """A name such as `jev-latest`, which the service points to another version over time."""
+    return model.endswith("-latest")
 
 
 def describe() -> dict:

@@ -104,6 +104,10 @@ Without a fit (§3), the review runs exactly as `--aggregate logodds` and its re
 `"aggregate": "logodds"`. With `verbose`, WaRF prints why, from `Calibrator.learned_status`: too few
 labelled sessions (with the counts), or a fit that did not converge.
 
+When a seat's model is a moving alias (`jev-latest`) and another version answers than the fit assumed, the
+weights are fitted again for that version during the review, and the same fallback applies from there on:
+log-odds §5 gives the rule and the reason.
+
 ## 6. Logging
 
 A `learned` session record has the log-odds fields (`aggregate`, `tau`, and per vote `p_reject`,
