@@ -1,0 +1,97 @@
+control: PANEL3, MOS and NO LABELS give the known counts on both versions
+control: the recorded table of 24 December comes out again, largest difference 0.0000 points
+control: so do its four cases of wrong labels (75.94, 77.19, 73.82, 72.62)
+control: permuted labels 50.6% (48.6 to 53.3)
+control: wrong labels on clean changes with known answers; accuracy with true and with predicted answers
+  old   A PANEL3         true 74.85, predicted 74.77, difference -0.08
+  old   A size and type  true 74.16, predicted 74.22, difference +0.06
+  old   A MOS            true 74.06, predicted 74.15, difference +0.09
+  old   B PANEL3         true 74.85, predicted 74.59, difference -0.27
+  old   B size and type  true 74.16, predicted 73.98, difference -0.19
+  old   B MOS            true 74.06, predicted 73.93, difference -0.13
+  1.16  A PANEL3         true 76.21, predicted 76.19, difference -0.02
+  1.16  A size and type  true 75.19, predicted 75.29, difference +0.10
+  1.16  A MOS            true 74.97, predicted 75.14, difference +0.17
+  1.16  B PANEL3         true 76.21, predicted 75.97, difference -0.24
+  1.16  B size and type  true 75.19, predicted 75.01, difference -0.17
+  1.16  B MOS            true 74.97, predicted 74.90, difference -0.06
+
+Changed lines of the wrong labels, 10 / 50 / 90% (blender / krita / cataclysm / rdb / ddb / pp)
+  A, size-matched clean        4-18-50 / 3-19-56 / 4-15-43 / 5-35-94 / 4-19-44 / 4-21-64
+  B, rejected, best-scored 50% 2-23-159 / 4-32-167 / 5-29-126 / 4-51-146 / 4-29-125 / 5-36-180
+
+old: no labels 74.06, PANEL3 with judged labels 75.88
+mean of the draws (lowest to highest); the draw in the middle against no labels and against PANEL3 with judged labels
+  judged         -               PANEL3         75.88 (75.88 to 75.88)  mean +1.82 / +0.00  [+1.82, 379:226, p 5e-10; +0.00, 0:0, p 1]  per project +2.6 / +2.2 / +1.1 / +1.0 / +2.6 / +0.6
+  judged         -               size and type  77.95 (77.95 to 77.95)  mean +3.89 / +2.07  [+3.89, 745:418, p 6e-22; +2.07, 540:366, p 8.2e-09]  per project +5.0 / +3.7 / +4.4 / +1.2 / +4.4 / +2.5
+  judged         -               MOS            78.08 (78.08 to 78.08)  mean +4.02 / +2.20  [+4.02, 802:464, p 2e-21; +2.20, 595:410, p 5.9e-09]  per project +5.8 / +4.2 / +3.5 / +2.4 / +3.0 / +3.0
+  git            A               PANEL3         74.56 (74.54 to 74.58)  mean +0.50 / -1.32  [+0.50, 388:346, p 0.1; -1.32, 369:480, p 0.00016]  per project +0.6 / +1.6 / +0.9 / -2.1 / +0.4 / -0.9
+  git            A               size and type  75.14 (75.08 to 75.25)  mean +1.08 / -0.75  [+1.05, 1007:919, p 0.05; -0.77, 857:922, p 0.13]  per project +2.1 / +1.1 / +1.9 / +0.1 / -1.4 / -0.6
+  git            A               MOS            75.14 (75.04 to 75.21)  mean +1.08 / -0.74  [+1.07, 1019:929, p 0.04; -0.75, 874:937, p 0.15]  per project +2.2 / +1.2 / +1.9 / +0.6 / -2.4 / -0.2
+  git            B               PANEL3         75.02 (75.00 to 75.04)  mean +0.96 / -0.86  [+0.96, 356:275, p 0.001; -0.86, 312:384, p 0.0071]  per project +0.9 / +1.8 / +1.4 / -1.8 / +1.8 / +0.0
+  git            B               size and type  76.01 (75.89 to 76.08)  mean +1.95 / +0.13  [+1.98, 933:767, p 6e-05; +0.15, 772:759, p 0.76]  per project +3.0 / +1.3 / +3.2 / +0.9 / +1.8 / -0.5
+  git            B               MOS            76.06 (76.00 to 76.12)  mean +2.00 / +0.18  [+2.00, 960:792, p 7e-05; +0.18, 804:789, p 0.73]  per project +3.0 / +1.4 / +2.8 / +0.1 / +1.4 / +1.5
+  git            right ones only PANEL3         75.90 (75.87 to 75.92)  mean +1.84 / +0.02  [+1.85, 384:229, p 4e-10; +0.02, 10:8, p 0.81]  per project +2.6 / +2.2 / +1.1 / +1.0 / +2.8 / +0.9
+  git            right ones only size and type  77.87 (77.85 to 77.94)  mean +3.81 / +1.99  [+3.80, 747:428, p 1e-20; +1.98, 542:376, p 4.8e-08]  per project +5.0 / +3.5 / +4.4 / +1.2 / +3.5 / +3.0
+  git            right ones only MOS            77.98 (77.87 to 78.07)  mean +3.92 / +2.10  [+3.93, 802:472, p 2e-20; +2.11, 598:421, p 3.3e-08]  per project +5.8 / +4.1 / +3.5 / +2.4 / +2.2 / +2.9
+  git, best 50%  A               PANEL3         75.13 (75.07 to 75.18)  mean +1.07 / -0.75  [+1.07, 359:269, p 0.0004; -0.75, 262:325, p 0.01]  per project +1.2 / +1.5 / +1.4 / -0.9 / +1.4 / +0.2
+  git, best 50%  A               size and type  76.02 (75.92 to 76.15)  mean +1.96 / +0.14  [+1.96, 956:791, p 9e-05; +0.14, 797:785, p 0.78]  per project +3.5 / +1.2 / +2.8 / +1.2 / +0.0 / +0.6
+  git, best 50%  A               MOS            76.12 (75.98 to 76.26)  mean +2.06 / +0.24  [+2.02, 972:802, p 6e-05; +0.20, 809:792, p 0.69]  per project +3.4 / +1.2 / +2.9 / +2.4 / -0.5 / +0.5
+  git, best 50%  B               PANEL3         75.46 (75.43 to 75.49)  mean +1.40 / -0.42  [+1.39, 350:233, p 1e-06; -0.43, 163:199, p 0.066]  per project +1.6 / +2.1 / +1.4 / -0.5 / +1.8 / +0.5
+  git, best 50%  B               size and type  76.48 (76.43 to 76.58)  mean +2.42 / +0.60  [+2.39, 896:695, p 5e-07; +0.57, 725:677, p 0.21]  per project +3.9 / +1.4 / +3.0 / +1.1 / +2.5 / +0.6
+  git, best 50%  B               MOS            76.77 (76.63 to 76.96)  mean +2.71 / +0.89  [+2.71, 936:708, p 2e-08; +0.89, 754:679, p 0.051]  per project +4.3 / +2.0 / +3.4 / +1.2 / +1.9 / +1.1
+  git, best 50%  right ones only PANEL3         75.81 (75.81 to 75.81)  mean +1.75 / -0.07  [+1.75, 400:253, p 1e-08; -0.07, 32:38, p 0.55]  per project +2.5 / +2.0 / +1.1 / +1.1 / +2.5 / +0.6
+  git, best 50%  right ones only size and type  77.50 (77.50 to 77.50)  mean +3.44 / +1.62  [+3.44, 782:493, p 5e-16; +1.62, 575:439, p 2.2e-05]  per project +4.8 / +2.5 / +4.1 / +1.6 / +3.9 / +2.2
+  git, best 50%  right ones only MOS            77.56 (77.56 to 77.56)  mean +3.50 / +1.68  [+3.50, 815:521, p 8e-16; +1.68, 610:469, p 2e-05]  per project +5.8 / +2.6 / +3.5 / +2.4 / +2.0 / +2.5
+  git, best 25%  A               PANEL3         75.39 (75.32 to 75.48)  mean +1.33 / -0.50  [+1.31, 358:248, p 9e-06; -0.51, 191:234, p 0.041]  per project +1.4 / +2.0 / +1.4 / -0.5 / +1.5 / +0.4
+  git, best 25%  A               size and type  76.11 (75.85 to 76.36)  mean +2.05 / +0.23  [+2.08, 941:766, p 2e-05; +0.26, 776:754, p 0.59]  per project +3.5 / +1.4 / +3.5 / +1.1 / -0.5 / +0.4
+  git, best 25%  A               MOS            76.08 (75.88 to 76.26)  mean +2.02 / +0.20  [+2.05, 963:791, p 4e-05; +0.23, 797:778, p 0.65]  per project +3.8 / +1.8 / +2.3 / +1.8 / -0.2 / +0.4
+  git, best 25%  B               PANEL3         75.67 (75.58 to 75.74)  mean +1.61 / -0.21  [+1.60, 362:228, p 4e-08; -0.23, 105:124, p 0.23]  per project +2.2 / +2.1 / +1.4 / +0.0 / +1.8 / +0.6
+  git, best 25%  B               size and type  76.44 (76.26 to 76.63)  mean +2.38 / +0.56  [+2.36, 899:701, p 8e-07; +0.54, 715:670, p 0.24]  per project +3.9 / +1.2 / +3.2 / +1.5 / +1.5 / +0.9
+  git, best 25%  B               MOS            76.52 (76.49 to 76.55)  mean +2.46 / +0.64  [+2.46, 935:728, p 4e-07; +0.64, 750:696, p 0.16]  per project +4.3 / +1.7 / +2.6 / +2.0 / +1.2 / +1.0
+  git, best 25%  right ones only PANEL3         75.89 (75.89 to 75.89)  mean +1.83 / +0.01  [+1.83, 411:257, p 3e-09; +0.01, 64:63, p 1]  per project +2.8 / +2.1 / +0.8 / +1.4 / +2.4 / +1.0
+  git, best 25%  right ones only size and type  77.36 (77.36 to 77.36)  mean +3.30 / +1.48  [+3.30, 837:560, p 1e-13; +1.48, 634:510, p 0.00027]  per project +4.5 / +2.6 / +3.7 / +1.4 / +3.9 / +2.2
+  git, best 25%  right ones only MOS            77.18 (77.18 to 77.18)  mean +3.12 / +1.30  [+3.12, 859:597, p 7e-12; +1.30, 657:548, p 0.0019]  per project +5.8 / +2.0 / +3.0 / +1.8 / +2.6 / +1.5
+  wrong ones = any                        75.94 (75.74 to 76.11)  mean +1.88 / +0.05  [+1.89, p 0.0002; +0.07, p 0.9]
+  wrong ones = the more suspicious half   77.19 (77.11 to 77.26)  mean +3.13 / +1.31  [+3.12, p 6e-13; +1.30, p 0.001]
+  wrong ones = the less suspicious half   73.82 (73.73 to 73.89)  mean -0.24 / -2.06  [-0.21, p 0.7; -2.04, p 0.00012]
+  wrong ones = the least suspicious third 72.62 (72.51 to 72.69)  mean -1.44 / -3.26  [-1.42, p 0.01; -3.24, p 5.3e-09]
+
+1.16: no labels 76.12, PANEL3 with judged labels 76.65
+mean of the draws (lowest to highest); the draw in the middle against no labels and against PANEL3 with judged labels
+  judged         -               PANEL3         76.65 (76.65 to 76.65)  mean +0.54 / +0.00  [+0.54, 325:280, p 0.07; +0.00, 0:0, p 1]  per project -0.2 / +0.5 / +1.9 / -1.0 / +0.9 / +0.5
+  judged         -               size and type  79.25 (79.25 to 79.25)  mean +3.13 / +2.60  [+3.13, 610:347, p 2e-17; +2.60, 547:329, p 1.7e-13]  per project +3.3 / +3.2 / +3.9 / +2.0 / +1.8 / +3.1
+  judged         -               MOS            78.99 (78.99 to 78.99)  mean +2.87 / +2.33  [+2.87, 642:401, p 8e-14; +2.33, 570:374, p 1.9e-10]  per project +3.4 / +3.1 / +3.1 / +3.0 / +0.4 / +2.6
+  git            A               PANEL3         75.93 (75.88 to 75.96)  mean -0.19 / -0.73  [-0.18, 275:290, p 0.6; -0.71, 424:484, p 0.05]  per project -1.9 / +0.2 / +1.2 / -0.9 / -0.9 / +1.1
+  git            A               size and type  76.42 (76.36 to 76.50)  mean +0.30 / -0.23  [+0.30, 836:811, p 0.6; -0.24, 843:863, p 0.65]  per project +0.2 / +0.0 / +1.7 / +0.4 / -2.6 / +0.6
+  git            A               MOS            76.29 (76.11 to 76.55)  mean +0.17 / -0.37  [+0.14, 839:827, p 0.8; -0.39, 838:871, p 0.44]  per project +0.2 / +0.2 / +1.5 / +0.4 / -3.4 / -0.4
+  git            B               PANEL3         76.16 (76.14 to 76.19)  mean +0.05 / -0.49  [+0.05, 250:246, p 0.9; -0.49, 374:415, p 0.15]  per project -2.0 / +0.1 / +1.7 / -1.2 / +0.6 / +1.8
+  git            B               size and type  76.98 (76.92 to 77.08)  mean +0.86 / +0.32  [+0.83, 786:716, p 0.07; +0.30, 791:766, p 0.54]  per project +0.6 / -0.2 / +2.9 / +0.2 / +0.1 / +0.2
+  git            B               MOS            77.35 (77.10 to 77.56)  mean +1.23 / +0.69  [+1.21, 831:729, p 0.01; +0.68, 831:774, p 0.16]  per project +1.1 / +0.7 / +2.5 / +0.0 / +0.2 / +1.8
+  git            right ones only PANEL3         76.69 (76.63 to 76.79)  mean +0.57 / +0.04  [+0.56, 328:281, p 0.06; +0.02, 7:5, p 0.77]  per project -0.2 / +0.5 / +1.9 / -1.0 / +1.1 / +0.5
+  git            right ones only size and type  79.18 (79.11 to 79.25)  mean +3.06 / +2.52  [+3.06, 617:360, p 2e-16; +2.52, 553:341, p 1.3e-12]  per project +3.3 / +3.0 / +3.9 / +2.0 / +1.5 / +3.1
+  git            right ones only MOS            79.00 (78.96 to 79.06)  mean +2.88 / +2.34  [+2.87, 651:410, p 1e-13; +2.33, 581:385, p 3.1e-10]  per project +3.4 / +3.0 / +3.1 / +3.0 / +0.9 / +2.5
+  git, best 50%  A               PANEL3         76.50 (76.48 to 76.55)  mean +0.38 / -0.15  [+0.36, 270:240, p 0.2; -0.18, 302:317, p 0.57]  per project -1.3 / +0.1 / +2.4 / -0.8 / +0.0 / +1.6
+  git, best 50%  A               size and type  77.33 (77.23 to 77.45)  mean +1.21 / +0.67  [+1.17, 790:692, p 0.01; +0.63, 768:715, p 0.18]  per project +1.1 / +0.6 / +3.0 / +1.2 / -1.2 / +0.6
+  git, best 50%  A               MOS            77.24 (77.00 to 77.37)  mean +1.12 / +0.59  [+1.23, 815:712, p 0.009; +0.69, 792:734, p 0.14]  per project +1.2 / +0.8 / +2.4 / +2.1 / -2.0 / +1.6
+  git, best 50%  B               PANEL3         76.75 (76.65 to 76.82)  mean +0.63 / +0.10  [+0.64, 287:233, p 0.02; +0.11, 208:199, p 0.69]  per project -0.8 / +0.8 / +2.0 / -0.6 / +0.5 / +1.8
+  git, best 50%  B               size and type  77.73 (77.64 to 77.88)  mean +1.61 / +1.08  [+1.57, 766:634, p 0.0005; +1.04, 716:629, p 0.019]  per project +1.9 / +0.2 / +2.7 / +2.6 / +0.9 / +1.0
+  git, best 50%  B               MOS            77.90 (77.79 to 78.02)  mean +1.78 / +1.24  [+1.81, 796:644, p 7e-05; +1.27, 751:644, p 0.0045]  per project +2.9 / +1.7 / +1.9 / +1.1 / +0.8 / +1.1
+  git, best 50%  right ones only PANEL3         76.68 (76.68 to 76.68)  mean +0.56 / +0.02  [+0.56, 371:324, p 0.08; +0.02, 48:46, p 0.92]  per project -0.5 / +0.5 / +2.0 / -0.9 / +1.0 / +0.5
+  git, best 50%  right ones only size and type  78.65 (78.65 to 78.65)  mean +2.54 / +2.00  [+2.54, 647:434, p 1e-10; +2.00, 541:373, p 3e-08]  per project +3.1 / +1.9 / +3.1 / +1.5 / +1.6 / +3.2
+  git, best 50%  right ones only MOS            78.82 (78.82 to 78.82)  mean +2.70 / +2.17  [+2.70, 684:457, p 2e-11; +2.17, 577:395, p 5.8e-09]  per project +3.8 / +1.9 / +3.4 / +2.1 / +1.1 / +2.5
+  git, best 25%  A               PANEL3         76.80 (76.75 to 76.87)  mean +0.68 / +0.14  [+0.65, 301:246, p 0.02; +0.12, 220:210, p 0.66]  per project -0.8 / +0.5 / +2.2 / -0.6 / +0.9 / +1.9
+  git, best 25%  A               size and type  77.39 (77.23 to 77.61)  mean +1.27 / +0.74  [+1.24, 788:684, p 0.007; +0.70, 748:689, p 0.13]  per project +1.4 / +1.1 / +2.6 / +1.1 / -1.1 / +0.1
+  git, best 25%  A               MOS            77.33 (77.13 to 77.62)  mean +1.21 / +0.68  [+1.19, 797:697, p 0.01; +0.65, 757:702, p 0.16]  per project +1.9 / +1.0 / +2.1 / +0.6 / -0.8 / +0.0
+  git, best 25%  B               PANEL3         76.84 (76.81 to 76.89)  mean +0.72 / +0.19  [+0.71, 316:256, p 0.01; +0.18, 125:110, p 0.36]  per project -0.3 / +0.8 / +2.0 / -1.0 / +1.2 / +1.0
+  git, best 25%  B               size and type  77.50 (77.33 to 77.67)  mean +1.39 / +0.85  [+1.40, 766:648, p 0.002; +0.87, 697:624, p 0.048]  per project +2.5 / +0.7 / +1.6 / +1.9 / -0.5 / +1.4
+  git, best 25%  B               MOS            77.68 (77.58 to 77.76)  mean +1.56 / +1.03  [+1.57, 785:653, p 0.0005; +1.04, 723:636, p 0.02]  per project +3.1 / +1.2 / +1.4 / +0.6 / -0.4 / +2.0
+  git, best 25%  right ones only PANEL3         76.67 (76.67 to 76.67)  mean +0.55 / +0.01  [+0.55, 396:350, p 0.1; +0.01, 82:81, p 1]  per project -0.3 / +0.5 / +1.9 / -1.0 / +1.0 / +0.5
+  git, best 25%  right ones only size and type  78.45 (78.45 to 78.45)  mean +2.33 / +1.80  [+2.33, 705:509, p 2e-08; +1.80, 572:421, p 1.9e-06]  per project +2.9 / +1.9 / +2.7 / +0.8 / +2.2 / +2.8
+  git, best 25%  right ones only MOS            78.02 (78.02 to 78.02)  mean +1.90 / +1.37  [+1.90, 703:543, p 6e-06; +1.37, 587:472, p 0.00045]  per project +3.4 / +1.2 / +2.2 / +0.2 / +0.5 / +2.2
+  wrong ones = any                        77.31 (77.11 to 77.51)  mean +1.19 / +0.65  [+1.19, p 0.01; +0.65, p 0.16]
+  wrong ones = the more suspicious half   78.79 (78.74 to 78.86)  mean +2.67 / +2.13  [+2.68, p 2e-11; +2.14, p 2.4e-08]
+  wrong ones = the less suspicious half   75.36 (75.25 to 75.51)  mean -0.75 / -1.29  [-0.75, p 0.1; -1.29, p 0.013]
+  wrong ones = the least suspicious third 74.18 (74.11 to 74.25)  mean -1.94 / -2.48  [-1.94, p 0.0003; -2.48, p 4.4e-06]
+
+RULE (stand-ins A, git, best 50%, size and type, 1.16): +1.21 points over no labels (needs +1.5), +0.67 against PANEL3 (needs 0): NOT useful enough

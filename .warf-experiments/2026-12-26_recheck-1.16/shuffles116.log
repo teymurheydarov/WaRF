@@ -1,0 +1,3 @@
+the first five shuffles against the recorded ones: largest difference 0.0000 points
+200 shuffles: mean 49.92%, standard error 0.09; one shuffle scatters with a standard deviation of 1.22 points (46.1 to 53.3)
+mean of five shuffles: expected 50 +- 0.55, recorded 50.58; single shuffles outside 50 +- 1.6: 20%

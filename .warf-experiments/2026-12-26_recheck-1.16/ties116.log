@@ -1,0 +1,8 @@
+old: WaRF without labels
+  Lambda - tau         largest group at -1.879 (lowest value -2.285): 5.7% of the changes with 30.4% of the defects; 0.6% of the changes are riskier
+  mean log-odds - tau  largest group at +4.361 (lowest value -5.001): 0.8% of the changes with 0.0% of the defects; 98.8% of the changes are riskier
+  REJECT on 30.8% of the changes finds 78.0% of the defects; the first 30.8% of the list (mean log-odds) hold 80.2%
+1.16: WaRF without labels
+  Lambda - tau         largest group at -1.879 (lowest value -2.285): 7.2% of the changes with 38.6% of the defects; 0.8% of the changes are riskier
+  mean log-odds - tau  largest group at +4.595 (lowest value -5.001): 4.3% of the changes with 0.1% of the defects; 95.4% of the changes are riskier
+  REJECT on 30.2% of the changes finds 81.4% of the defects; the first 30.2% of the list (mean log-odds) hold 81.5%
