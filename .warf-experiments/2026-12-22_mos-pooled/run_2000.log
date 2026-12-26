@@ -1,0 +1,57 @@
+queue: first 2000 of 2000 (1000 defects)
+panel3.json identical to ../big-cataclysm/panel3.json
+1303 PANEL3 reviews to run (697 done)
+  25 reviews, input tokens 299451
+  50 reviews, input tokens 736096
+  75 reviews, input tokens 996243
+  100 reviews, input tokens 1360701
+  125 reviews, input tokens 1613960
+  150 reviews, input tokens 1878612
+  175 reviews, input tokens 2155980
+  200 reviews, input tokens 2446590
+  225 reviews, input tokens 2692710
+  250 reviews, input tokens 2936496
+  275 reviews, input tokens 3229752
+  300 reviews, input tokens 3592285
+  325 reviews, input tokens 3886297
+  350 reviews, input tokens 4152434
+  375 reviews, input tokens 4443149
+  400 reviews, input tokens 4834424
+  425 reviews, input tokens 5152538
+  450 reviews, input tokens 5420861
+  475 reviews, input tokens 5713177
+  500 reviews, input tokens 5992939
+  525 reviews, input tokens 6328389
+  550 reviews, input tokens 6596416
+  575 reviews, input tokens 6870354
+  600 reviews, input tokens 7138302
+  625 reviews, input tokens 7415516
+  650 reviews, input tokens 7745526
+  675 reviews, input tokens 8030447
+  700 reviews, input tokens 8380702
+  725 reviews, input tokens 8674750
+  750 reviews, input tokens 8981296
+  775 reviews, input tokens 9253510
+  800 reviews, input tokens 9557951
+  825 reviews, input tokens 9885320
+  850 reviews, input tokens 10133210
+  875 reviews, input tokens 10385827
+  900 reviews, input tokens 10656385
+  925 reviews, input tokens 10955275
+  950 reviews, input tokens 11222453
+  975 reviews, input tokens 11500000
+  1000 reviews, input tokens 11736558
+  1025 reviews, input tokens 12002612
+  1050 reviews, input tokens 12247658
+  1075 reviews, input tokens 12552062
+  1100 reviews, input tokens 12804965
+  1125 reviews, input tokens 13083783
+  1150 reviews, input tokens 13383466
+  1175 reviews, input tokens 13684719
+  1200 reviews, input tokens 14006091
+  1225 reviews, input tokens 14252579
+  1250 reviews, input tokens 14506922
+  1275 reviews, input tokens 14782931
+  1300 reviews, input tokens 15081354
+done: 1303 reviews, input tokens 15147549 (about $0.636), errors 0
+Jev builds per seat: {'BOUNDARY': {'typesafe/jev-1.13-20260917': 2000}, 'LOCATE': {'typesafe/jev-1.14-20261014': 2000}, 'CHECKLIST': {'typesafe/jev-1.14-20261014': 2000}}

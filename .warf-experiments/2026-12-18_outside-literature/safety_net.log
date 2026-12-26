@@ -1,0 +1,28 @@
+== big: 6000 changes, PANEL3 accuracy 72.1%, floor 1042
+  A. safety net. APPROVE side: flip the top q of PANEL3's APPROVE by the signal; REJECT side: flip the lowest q of its REJECT
+    Haiku (positive control)  APPROVE all Haiku REJECT     slice  513 of 2976: flip right on  275 (54%), one-sided p 0.0559, accuracy +0.62 pt, floor changes in slice 148
+    Haiku (positive control)  REJECT  all Haiku APPROVE    slice 1146 of 3024: flip right on  527 (46%), one-sided p 0.997, accuracy -1.53 pt, floor changes in slice 276
+    Jev REV view              APPROVE q 1.5%               slice   44 of 2976: flip right on   22 (50%), one-sided p 0.56, accuracy +0.00 pt, floor changes in slice 10
+    Jev REV view              APPROVE q 5.0%               slice  148 of 2976: flip right on   73 (49%), one-sided p 0.597, accuracy -0.03 pt, floor changes in slice 34
+    Jev REV view              APPROVE q 10.0%              slice  298 of 2976: flip right on  135 (45%), one-sided p 0.954, accuracy -0.47 pt, floor changes in slice 75
+    Jev REV view              REJECT  q 1.5%               slice   46 of 3024: flip right on   26 (57%), one-sided p 0.231, accuracy +0.10 pt, floor changes in slice 9
+    Jev REV view              REJECT  q 5.0%               slice  152 of 3024: flip right on   70 (46%), one-sided p 0.854, accuracy -0.20 pt, floor changes in slice 22
+    Jev REV view              REJECT  q 10.0%              slice  302 of 3024: flip right on  128 (42%), one-sided p 0.997, accuracy -0.77 pt, floor changes in slice 50
+    Jev OLD view              APPROVE q 1.5%               slice   43 of 2875: flip right on   15 (35%), one-sided p 0.984, accuracy -0.22 pt, floor changes in slice 6
+    Jev OLD view              APPROVE q 5.0%               slice  144 of 2875: flip right on   48 (33%), one-sided p 1, accuracy -0.80 pt, floor changes in slice 22
+    Jev OLD view              APPROVE q 10.0%              slice  287 of 2875: flip right on   90 (31%), one-sided p 1, accuracy -1.78 pt, floor changes in slice 45
+    Jev OLD view              REJECT  q 1.5%               slice   42 of 2810: flip right on   19 (45%), one-sided p 0.78, accuracy -0.07 pt, floor changes in slice 10
+    Jev OLD view              REJECT  q 5.0%               slice  140 of 2810: flip right on   54 (39%), one-sided p 0.997, accuracy -0.53 pt, floor changes in slice 31
+    Jev OLD view              REJECT  q 10.0%              slice  281 of 2810: flip right on  102 (36%), one-sided p 1, accuracy -1.28 pt, floor changes in slice 53
+  B. where the floor sits (changes ordered by |PANEL3 margin| per project; the surest part is automated)
+    coverage 40%: automated accuracy 86.5%; floor in the automated part 317 of 1042 (30%); PANEL3 errors automated 325 of 1676 (19%)
+    coverage 60%: automated accuracy 81.2%; floor in the automated part 643 of 1042 (62%); PANEL3 errors automated 676 of 1676 (40%)
+
+== dev: 2400 changes, PANEL3 accuracy 73.6%, floor 381
+  A. safety net. APPROVE side: flip the top q of PANEL3's APPROVE by the signal; REJECT side: flip the lowest q of its REJECT
+    Haiku (positive control)  APPROVE all Haiku REJECT     slice  192 of 1175: flip right on  122 (64%), one-sided p 0.000107, accuracy +2.17 pt, floor changes in slice 72
+    Haiku (positive control)  REJECT  all Haiku APPROVE    slice  481 of 1225: flip right on  242 (50%), one-sided p 0.464, accuracy +0.12 pt, floor changes in slice 128
+  B. where the floor sits (changes ordered by |PANEL3 margin| per project; the surest part is automated)
+    coverage 40%: automated accuracy 89.2%; floor in the automated part 102 of 381 (27%); PANEL3 errors automated 104 of 633 (16%)
+    coverage 60%: automated accuracy 81.5%; floor in the automated part 246 of 381 (65%); PANEL3 errors automated 267 of 633 (42%)
+

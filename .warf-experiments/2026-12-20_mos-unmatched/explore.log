@@ -1,0 +1,24 @@
+EXPLORATORY (after C5 failed; no verdict)
+  PANEL3    BA 76.4%  caught 784/1000  false alarms 255/1000
+  LIN3      BA 78.2%  caught 799/1000  false alarms 236/1000
+  MOS-SHUF  BA 77.8%  caught 796/1000  false alarms 239/1000
+  MOS       BA 79.7%  caught 776/1000  false alarms 182/1000
+  FEAT      BA 75.8%  caught 713/1000  false alarms 198/1000
+  LIN3 vs PANEL3: 78.2 vs 76.4 (+1.7 pt); right alone 104 vs 70, exact McNemar p 0.0121
+  MOS-SHUF vs LIN3: 77.8 vs 78.2 (-0.3 pt); right alone 18 vs 24, exact McNemar p 0.441
+  MOS vs LIN3: 79.7 vs 78.2 (+1.5 pt); right alone 120 vs 89, exact McNemar p 0.0377
+  MOS vs MOS-SHUF: 79.7 vs 77.8 (+1.8 pt); right alone 127 vs 90, exact McNemar p 0.0143
+  MOS vs FEAT: 79.7 vs 75.8 (+3.9 pt); right alone 158 vs 79, exact McNemar p 3.18e-07
+  LIN3 vs FEAT: 78.2 vs 75.8 (+2.4 pt); right alone 238 vs 190, exact McNemar p 0.023
+SECONDARY 2 (exploratory): MOS-M, MOS fitted once on the 2,000 matched rows, applied unchanged
+  MOS-M BA 70.2%  caught 765/1000  false alarms 360/1000
+  MOS-M vs PANEL3: 70.2 vs 76.4 (-6.2 pt); right alone 88 vs 212, exact McNemar p 5.79e-13
+SECONDARY 3 (exploratory): MOS fitted on fewer labelled changes (5 draws from the nine training folds)
+   100 labelled changes: BA mean 76.7% (draws 76.0-78.2); all 1,800: 79.7%; PANEL3 (calibrated on all 1,800) 76.4%
+   200 labelled changes: BA mean 78.0% (draws 77.5-78.2); all 1,800: 79.7%; PANEL3 (calibrated on all 1,800) 76.4%
+   400 labelled changes: BA mean 79.0% (draws 78.2-79.8); all 1,800: 79.7%; PANEL3 (calibrated on all 1,800) 76.4%
+SECONDARY 4 (exploratory): descriptive
+  AUC (defective scored more defect-like): added lines 0.814, BOUNDARY 0.833, LOCATE 0.838, CHECKLIST 0.777, PANEL3 evidence 0.837
+  source (802 defective, 556 clean):  PANEL3 657/418  LIN3 680/402  MOS 687/415  FEAT 640/397   (caught / clean right)
+  header (192 defective, 429 clean):  PANEL3 126/313  LIN3 115/350  MOS 88/391  FEAT 70/393   (caught / clean right)
+  test   (6 defective, 15 clean):  PANEL3 1/14  LIN3 4/12  MOS 1/12  FEAT 3/12   (caught / clean right)

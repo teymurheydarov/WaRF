@@ -1,0 +1,706 @@
+{
+ "C1 defects": [
+  {
+   "id": "bec15a5:pimpl.h:defective",
+   "blamed_by": "49358a99eaf9525d7f1b0d551d22577ae11a4fd5",
+   "recorded_fix": "49358a99eaf9525d7f1b0d551d22577ae11a4fd5",
+   "input_identical": true,
+   "why": null
+  },
+  {
+   "id": "62b311f:map.cpp:defective",
+   "blamed_by": "581bb991331a566f392f2ec2d6bdd295b3b454e7",
+   "recorded_fix": "581bb991331a566f392f2ec2d6bdd295b3b454e7",
+   "input_identical": true,
+   "why": null
+  },
+  {
+   "id": "2f9ed6d:weather_gen.cpp:defective",
+   "blamed_by": "cc7225064f1c132986cd126a896091ca8adb810d",
+   "recorded_fix": "cc7225064f1c132986cd126a896091ca8adb810d",
+   "input_identical": true,
+   "why": null
+  },
+  {
+   "id": "00788c5:teleport.cpp:defective",
+   "blamed_by": "39d4dad40ec5f95cb5eb2eca6f88d527b4ffcdca",
+   "recorded_fix": "39d4dad40ec5f95cb5eb2eca6f88d527b4ffcdca",
+   "input_identical": true,
+   "why": null
+  },
+  {
+   "id": "9f94ff6:map.cpp:defective",
+   "blamed_by": "be52063100d602606319522d2c2192f363cfc783",
+   "recorded_fix": "be52063100d602606319522d2c2192f363cfc783",
+   "input_identical": true,
+   "why": null
+  },
+  {
+   "id": "69c1199:activity_item_handling.cpp:defective",
+   "blamed_by": "72cf68b8d04e1343827b61983c19124b593aa8cc",
+   "recorded_fix": "72cf68b8d04e1343827b61983c19124b593aa8cc",
+   "input_identical": true,
+   "why": null
+  },
+  {
+   "id": "134b859:advanced_inv.cpp:defective",
+   "blamed_by": "d21fe27831f803ba0371ab8ae7178c73a00b5420",
+   "recorded_fix": "d21fe27831f803ba0371ab8ae7178c73a00b5420",
+   "input_identical": true,
+   "why": null
+  },
+  {
+   "id": "b4874fb:melee.cpp:defective",
+   "blamed_by": "13ed8dd2138b35f2fadd5efbdfdd6c84996c10a0",
+   "recorded_fix": "13ed8dd2138b35f2fadd5efbdfdd6c84996c10a0",
+   "input_identical": true,
+   "why": null
+  },
+  {
+   "id": "0b1a4f6:disease.cpp:defective",
+   "blamed_by": "eb54a43d8fb949a5c5822795573c84ce1e63852c",
+   "recorded_fix": "eb54a43d8fb949a5c5822795573c84ce1e63852c",
+   "input_identical": true,
+   "why": null
+  },
+  {
+   "id": "6ecce55:disease.cpp:defective",
+   "blamed_by": "595f7ea103d46cb187a26fb74c72332ab01bf0e3",
+   "recorded_fix": "595f7ea103d46cb187a26fb74c72332ab01bf0e3",
+   "input_identical": true,
+   "why": null
+  },
+  {
+   "id": "bd38afd:item.cpp:defective",
+   "blamed_by": "d2f3da4b21c2f6fbce8e2646459c087b7f2b13ed",
+   "recorded_fix": "d2f3da4b21c2f6fbce8e2646459c087b7f2b13ed",
+   "input_identical": true,
+   "why": null
+  },
+  {
+   "id": "5fd020f:monster.cpp:defective",
+   "blamed_by": "2e59aeeeea609a1db2a1441a964519b6493685b5",
+   "recorded_fix": "2e59aeeeea609a1db2a1441a964519b6493685b5",
+   "input_identical": true,
+   "why": null
+  },
+  {
+   "id": "796c541:weather_gen.cpp:defective",
+   "blamed_by": "b97dad21c38c32977d35b5c696136fe76a5618e3",
+   "recorded_fix": "b97dad21c38c32977d35b5c696136fe76a5618e3",
+   "input_identical": true,
+   "why": null
+  },
+  {
+   "id": "ea17d8e:condition.cpp:defective",
+   "blamed_by": "b366fe0ba7cf82a4956051d120fcceb9a3208ffd",
+   "recorded_fix": "b366fe0ba7cf82a4956051d120fcceb9a3208ffd",
+   "input_identical": true,
+   "why": null
+  },
+  {
+   "id": "cae0c2b:map.cpp:defective",
+   "blamed_by": "c1188bfb51102b9d949c9dfb02dace4430df186f",
+   "recorded_fix": "c1188bfb51102b9d949c9dfb02dace4430df186f",
+   "input_identical": true,
+   "why": null
+  },
+  {
+   "id": "5da33c3:player.cpp:defective",
+   "blamed_by": "e073a058ea018381fd0deddb06197b7daae59e12",
+   "recorded_fix": "e073a058ea018381fd0deddb06197b7daae59e12",
+   "input_identical": true,
+   "why": null
+  },
+  {
+   "id": "7f6f7a6:crafting.cpp:defective",
+   "blamed_by": "4815111217e94b754c32dea7a22b96e13309ded6",
+   "recorded_fix": "4815111217e94b754c32dea7a22b96e13309ded6",
+   "input_identical": true,
+   "why": null
+  },
+  {
+   "id": "c5d3e12:game.cpp:defective",
+   "blamed_by": "c383c52e1f897482369bcb6e5477cb903143e8dc",
+   "recorded_fix": "c383c52e1f897482369bcb6e5477cb903143e8dc",
+   "input_identical": true,
+   "why": null
+  },
+  {
+   "id": "1416ad6:mapdata.h:defective",
+   "blamed_by": "222ffa0b19c3db56295f967e10438745d370df67",
+   "recorded_fix": "222ffa0b19c3db56295f967e10438745d370df67",
+   "input_identical": true,
+   "why": null
+  },
+  {
+   "id": "b914b50:turret.cpp:defective",
+   "blamed_by": "0f93de36efd410c507e4ec2b2bbecc557e6949cd",
+   "recorded_fix": "0f93de36efd410c507e4ec2b2bbecc557e6949cd",
+   "input_identical": true,
+   "why": null
+  },
+  {
+   "id": "8f21023:creature.cpp:defective",
+   "blamed_by": "cce19051cce74376d2b3ae180f3ae79f05cb450c",
+   "recorded_fix": "cce19051cce74376d2b3ae180f3ae79f05cb450c",
+   "input_identical": true,
+   "why": null
+  },
+  {
+   "id": "f0d103d:game.cpp:defective",
+   "blamed_by": "67bca6382ec403c949cb12a0fa333dd34f1fa8ab",
+   "recorded_fix": "67bca6382ec403c949cb12a0fa333dd34f1fa8ab",
+   "input_identical": true,
+   "why": null
+  },
+  {
+   "id": "5873b4e:player.h:defective",
+   "blamed_by": "02580c8a4ad06f3f5e3a0a56d33039ac01a72f6b",
+   "recorded_fix": "02580c8a4ad06f3f5e3a0a56d33039ac01a72f6b",
+   "input_identical": true,
+   "why": null
+  },
+  {
+   "id": "b5c9c6a:game.cpp:defective",
+   "blamed_by": "f292350fa47625b38492184c2618ad10e3f764ef",
+   "recorded_fix": "f292350fa47625b38492184c2618ad10e3f764ef",
+   "input_identical": true,
+   "why": null
+  },
+  {
+   "id": "1a36a92:zzip_main.cpp:defective",
+   "blamed_by": "f7f840aec70d2fd75a9e2874a9d877ee216a1e2f",
+   "recorded_fix": "f7f840aec70d2fd75a9e2874a9d877ee216a1e2f",
+   "input_identical": true,
+   "why": null
+  },
+  {
+   "id": "37cd51e:game.cpp:defective",
+   "blamed_by": "283e3c2490680d0e805980751780fc0856adb322",
+   "recorded_fix": "283e3c2490680d0e805980751780fc0856adb322",
+   "input_identical": true,
+   "why": null
+  },
+  {
+   "id": "eb39225:mattack_actors.cpp:defective",
+   "blamed_by": "351907ce0af8fdd37472f40476873f1f62f66906",
+   "recorded_fix": "351907ce0af8fdd37472f40476873f1f62f66906",
+   "input_identical": true,
+   "why": null
+  },
+  {
+   "id": "8539c66:melee.cpp:defective",
+   "blamed_by": "91fa539bcbd0e1479827f74f014019ab6d374866",
+   "recorded_fix": "91fa539bcbd0e1479827f74f014019ab6d374866",
+   "input_identical": true,
+   "why": null
+  },
+  {
+   "id": "00baf2b:player.cpp:defective",
+   "blamed_by": "dcb3aa445a051017fd527502b13723ebb34834cc",
+   "recorded_fix": "dcb3aa445a051017fd527502b13723ebb34834cc",
+   "input_identical": true,
+   "why": null
+  },
+  {
+   "id": "3f8ff64:item.h:defective",
+   "blamed_by": "a8862c53e7fe06b31b8482f516eff811851d6f33",
+   "recorded_fix": "a8862c53e7fe06b31b8482f516eff811851d6f33",
+   "input_identical": true,
+   "why": null
+  },
+  {
+   "id": "3dfb4cf:item.cpp:defective",
+   "blamed_by": "e16c1d4062acae4e10bee6d4dc021f755b344e32",
+   "recorded_fix": "e16c1d4062acae4e10bee6d4dc021f755b344e32",
+   "input_identical": true,
+   "why": null
+  },
+  {
+   "id": "dea89af:player.cpp:defective",
+   "blamed_by": "dd06e2a545f763811ff2bb2e12f37200c15595e1",
+   "recorded_fix": "ddf34055fd7141b47eed2239edfa55feb5d49058",
+   "input_identical": true,
+   "why": null
+  },
+  {
+   "id": "a55d8d0:vehicle.cpp:defective",
+   "blamed_by": "1b6b45c183aa1bc0789d996471d2313ecd3b4ca9",
+   "recorded_fix": "1b6b45c183aa1bc0789d996471d2313ecd3b4ca9",
+   "input_identical": true,
+   "why": null
+  },
+  {
+   "id": "748b526:game.cpp:defective",
+   "blamed_by": "54e125864b6de7365bc9130e5f44a01b8efe9a89",
+   "recorded_fix": "54e125864b6de7365bc9130e5f44a01b8efe9a89",
+   "input_identical": true,
+   "why": null
+  },
+  {
+   "id": "09fbb70:player.cpp:defective",
+   "blamed_by": "166dd840386f6857059abfdb4d884c368933dd1c",
+   "recorded_fix": "166dd840386f6857059abfdb4d884c368933dd1c",
+   "input_identical": true,
+   "why": null
+  },
+  {
+   "id": "929531f:disease.cpp:defective",
+   "blamed_by": "b6e679d71cfc476b4ea7f293e0f4f54c1d0b63c9",
+   "recorded_fix": "b6e679d71cfc476b4ea7f293e0f4f54c1d0b63c9",
+   "input_identical": true,
+   "why": null
+  },
+  {
+   "id": "47642d5:game.cpp:defective",
+   "blamed_by": "152ff64f06ef79c41ff01c593b97fc323f136517",
+   "recorded_fix": "152ff64f06ef79c41ff01c593b97fc323f136517",
+   "input_identical": true,
+   "why": null
+  },
+  {
+   "id": "1b63772:ranged.cpp:defective",
+   "blamed_by": "31bf5efa03f616f4705c223feb0cea135046f73d",
+   "recorded_fix": "31bf5efa03f616f4705c223feb0cea135046f73d",
+   "input_identical": true,
+   "why": null
+  },
+  {
+   "id": "6dc1cc3:overmap.cpp:defective",
+   "blamed_by": "4da904ee4711b1e3057cc8ba6603dbdd1a80f3b8",
+   "recorded_fix": "4da904ee4711b1e3057cc8ba6603dbdd1a80f3b8",
+   "input_identical": true,
+   "why": null
+  },
+  {
+   "id": "116dd3a:iuse.cpp:defective",
+   "blamed_by": "d88a3d63209097a4673301cc895ada7616c4d7e0",
+   "recorded_fix": "d88a3d63209097a4673301cc895ada7616c4d7e0",
+   "input_identical": true,
+   "why": null
+  },
+  {
+   "id": "704d8c9:ui.cpp:defective",
+   "blamed_by": "54f48978f01a32553200dbc921badfe40c7982a4",
+   "recorded_fix": "54f48978f01a32553200dbc921badfe40c7982a4",
+   "input_identical": true,
+   "why": null
+  },
+  {
+   "id": "5f086e8:character_inventory.cpp:defective",
+   "blamed_by": "1de57caf99678e4d820f437773cc126d2e181272",
+   "recorded_fix": "1de57caf99678e4d820f437773cc126d2e181272",
+   "input_identical": true,
+   "why": null
+  },
+  {
+   "id": "e6db6e2:item.cpp:defective",
+   "blamed_by": "097b5cdb23be806bc30d392a01a37451af4c6dc0",
+   "recorded_fix": "097b5cdb23be806bc30d392a01a37451af4c6dc0",
+   "input_identical": true,
+   "why": null
+  },
+  {
+   "id": "ee8ee65:advanced_inv.h:defective",
+   "blamed_by": "d46938c38071b5fd431bc1e142dea1a778992ae9",
+   "recorded_fix": "d46938c38071b5fd431bc1e142dea1a778992ae9",
+   "input_identical": true,
+   "why": null
+  },
+  {
+   "id": "676f3f1:itypedef.cpp:defective",
+   "blamed_by": "54b0129b9a61c1dde66d56cf34de3e732f80f347",
+   "recorded_fix": "54b0129b9a61c1dde66d56cf34de3e732f80f347",
+   "input_identical": true,
+   "why": null
+  },
+  {
+   "id": "006bf2c:map.cpp:defective",
+   "blamed_by": "c0cd01c76993af1cb07094fabfa4e699cfea7ce0",
+   "recorded_fix": "c0cd01c76993af1cb07094fabfa4e699cfea7ce0",
+   "input_identical": true,
+   "why": null
+  },
+  {
+   "id": "66c7bf3:trapdef.cpp:defective",
+   "blamed_by": "93c6fb046352a21531a952dc5c91f191b2c346c1",
+   "recorded_fix": "93c6fb046352a21531a952dc5c91f191b2c346c1",
+   "input_identical": true,
+   "why": null
+  },
+  {
+   "id": "763252f:game.cpp:defective",
+   "blamed_by": "545968ee2c4f4e755efe49f3e09eb0a2e9245301",
+   "recorded_fix": "545968ee2c4f4e755efe49f3e09eb0a2e9245301",
+   "input_identical": true,
+   "why": null
+  },
+  {
+   "id": "6a75336:map.cpp:defective",
+   "blamed_by": "cae16d32b114101f8848cbd29f0ff99261089f43",
+   "recorded_fix": "cae16d32b114101f8848cbd29f0ff99261089f43",
+   "input_identical": true,
+   "why": null
+  },
+  {
+   "id": "433f24c:mutation.cpp:defective",
+   "blamed_by": "21adf9ffc7f91d94e2103822fc6638fc74ee222e",
+   "recorded_fix": "21adf9ffc7f91d94e2103822fc6638fc74ee222e",
+   "input_identical": true,
+   "why": null
+  }
+ ],
+ "C2 matched clean": [
+  {
+   "id": "0434c76:debug.cpp:clean",
+   "blamed_by": null,
+   "recorded_fix": null,
+   "input_identical": true,
+   "why": null
+  },
+  {
+   "id": "4b7dc0c:monattack.cpp:clean",
+   "blamed_by": null,
+   "recorded_fix": null,
+   "input_identical": true,
+   "why": null
+  },
+  {
+   "id": "d5e39c5:json.cpp:clean",
+   "blamed_by": null,
+   "recorded_fix": null,
+   "input_identical": true,
+   "why": null
+  },
+  {
+   "id": "e95a4fc:mutation_data.cpp:clean",
+   "blamed_by": null,
+   "recorded_fix": null,
+   "input_identical": true,
+   "why": null
+  },
+  {
+   "id": "454cecd:creature.cpp:clean",
+   "blamed_by": null,
+   "recorded_fix": null,
+   "input_identical": true,
+   "why": null
+  },
+  {
+   "id": "64d3fef:game.cpp:clean",
+   "blamed_by": null,
+   "recorded_fix": null,
+   "input_identical": true,
+   "why": null
+  },
+  {
+   "id": "2e8803a:worldfactory.cpp:clean",
+   "blamed_by": null,
+   "recorded_fix": null,
+   "input_identical": true,
+   "why": null
+  },
+  {
+   "id": "008e0b3:inventory_ui.cpp:clean",
+   "blamed_by": null,
+   "recorded_fix": null,
+   "input_identical": true,
+   "why": null
+  },
+  {
+   "id": "738ffd4:worldfactory.cpp:clean",
+   "blamed_by": null,
+   "recorded_fix": null,
+   "input_identical": true,
+   "why": null
+  },
+  {
+   "id": "7c48859:avatar_action.cpp:clean",
+   "blamed_by": null,
+   "recorded_fix": null,
+   "input_identical": true,
+   "why": null
+  },
+  {
+   "id": "944710a:iexamine.cpp:clean",
+   "blamed_by": null,
+   "recorded_fix": null,
+   "input_identical": true,
+   "why": null
+  },
+  {
+   "id": "8661381:iexamine.cpp:clean",
+   "blamed_by": null,
+   "recorded_fix": null,
+   "input_identical": true,
+   "why": null
+  },
+  {
+   "id": "916db7e:action.h:clean",
+   "blamed_by": null,
+   "recorded_fix": null,
+   "input_identical": true,
+   "why": null
+  },
+  {
+   "id": "8981dd6:fungal_effects.cpp:clean",
+   "blamed_by": null,
+   "recorded_fix": null,
+   "input_identical": true,
+   "why": null
+  },
+  {
+   "id": "3c5939e:monster.cpp:clean",
+   "blamed_by": null,
+   "recorded_fix": null,
+   "input_identical": true,
+   "why": null
+  },
+  {
+   "id": "72c7d8b:try_parse_integer.cpp:clean",
+   "blamed_by": null,
+   "recorded_fix": null,
+   "input_identical": true,
+   "why": null
+  },
+  {
+   "id": "e4b10af:savegame_json.cpp:clean",
+   "blamed_by": null,
+   "recorded_fix": null,
+   "input_identical": true,
+   "why": null
+  },
+  {
+   "id": "ef14c96:character_attire.cpp:clean",
+   "blamed_by": null,
+   "recorded_fix": null,
+   "input_identical": true,
+   "why": null
+  },
+  {
+   "id": "438774d:morale.cpp:clean",
+   "blamed_by": null,
+   "recorded_fix": null,
+   "input_identical": true,
+   "why": null
+  },
+  {
+   "id": "ea0735e:diary_ui.cpp:clean",
+   "blamed_by": null,
+   "recorded_fix": null,
+   "input_identical": true,
+   "why": null
+  },
+  {
+   "id": "e64cd5b:creature.cpp:clean",
+   "blamed_by": null,
+   "recorded_fix": null,
+   "input_identical": true,
+   "why": null
+  },
+  {
+   "id": "41a354f:monster.cpp:clean",
+   "blamed_by": null,
+   "recorded_fix": null,
+   "input_identical": true,
+   "why": null
+  },
+  {
+   "id": "5df4524:mapbuffer.cpp:clean",
+   "blamed_by": null,
+   "recorded_fix": null,
+   "input_identical": true,
+   "why": null
+  },
+  {
+   "id": "8a6c430:recipe.cpp:clean",
+   "blamed_by": null,
+   "recorded_fix": null,
+   "input_identical": true,
+   "why": null
+  },
+  {
+   "id": "71cd072:coordinates.cpp:clean",
+   "blamed_by": null,
+   "recorded_fix": null,
+   "input_identical": true,
+   "why": null
+  },
+  {
+   "id": "b281423:iuse.cpp:clean",
+   "blamed_by": null,
+   "recorded_fix": null,
+   "input_identical": true,
+   "why": null
+  },
+  {
+   "id": "dc5cf04:string_id_null_ids.cpp:clean",
+   "blamed_by": null,
+   "recorded_fix": null,
+   "input_identical": true,
+   "why": null
+  },
+  {
+   "id": "fc1d2e5:map_extras.cpp:clean",
+   "blamed_by": null,
+   "recorded_fix": null,
+   "input_identical": true,
+   "why": null
+  },
+  {
+   "id": "2899a5f:npc_class.cpp:clean",
+   "blamed_by": null,
+   "recorded_fix": null,
+   "input_identical": true,
+   "why": null
+  },
+  {
+   "id": "b780a8e:relic.cpp:clean",
+   "blamed_by": null,
+   "recorded_fix": null,
+   "input_identical": true,
+   "why": null
+  },
+  {
+   "id": "32212dc:requirements.cpp:clean",
+   "blamed_by": null,
+   "recorded_fix": null,
+   "input_identical": true,
+   "why": null
+  },
+  {
+   "id": "98d544e:martialarts.cpp:clean",
+   "blamed_by": null,
+   "recorded_fix": null,
+   "input_identical": true,
+   "why": null
+  },
+  {
+   "id": "d3fa28a:suffer.cpp:clean",
+   "blamed_by": null,
+   "recorded_fix": null,
+   "input_identical": true,
+   "why": null
+  },
+  {
+   "id": "9d25ad7:recipe_groups.cpp:clean",
+   "blamed_by": null,
+   "recorded_fix": null,
+   "input_identical": true,
+   "why": null
+  },
+  {
+   "id": "b29562a:field_type.cpp:clean",
+   "blamed_by": null,
+   "recorded_fix": null,
+   "input_identical": true,
+   "why": null
+  },
+  {
+   "id": "4814255:game_inventory.cpp:clean",
+   "blamed_by": null,
+   "recorded_fix": null,
+   "input_identical": true,
+   "why": null
+  },
+  {
+   "id": "3ba695b:effect.cpp:clean",
+   "blamed_by": null,
+   "recorded_fix": null,
+   "input_identical": true,
+   "why": null
+  },
+  {
+   "id": "9bf0144:output.cpp:clean",
+   "blamed_by": null,
+   "recorded_fix": null,
+   "input_identical": true,
+   "why": null
+  },
+  {
+   "id": "192f702:calendar.cpp:clean",
+   "blamed_by": null,
+   "recorded_fix": null,
+   "input_identical": true,
+   "why": null
+  },
+  {
+   "id": "3101388:bodypart.cpp:clean",
+   "blamed_by": null,
+   "recorded_fix": null,
+   "input_identical": true,
+   "why": null
+  },
+  {
+   "id": "de6de5c:sdltiles.cpp:clean",
+   "blamed_by": null,
+   "recorded_fix": null,
+   "input_identical": true,
+   "why": null
+  },
+  {
+   "id": "4a51b2d:map.cpp:clean",
+   "blamed_by": null,
+   "recorded_fix": null,
+   "input_identical": true,
+   "why": null
+  },
+  {
+   "id": "a17dba9:iuse_software_kitten.cpp:clean",
+   "blamed_by": null,
+   "recorded_fix": null,
+   "input_identical": true,
+   "why": null
+  },
+  {
+   "id": "5ff129c:monexamine.cpp:clean",
+   "blamed_by": null,
+   "recorded_fix": null,
+   "input_identical": true,
+   "why": null
+  },
+  {
+   "id": "22d1346:mutation_data.cpp:clean",
+   "blamed_by": null,
+   "recorded_fix": null,
+   "input_identical": true,
+   "why": null
+  },
+  {
+   "id": "6df3288:iuse.cpp:clean",
+   "blamed_by": null,
+   "recorded_fix": null,
+   "input_identical": true,
+   "why": null
+  },
+  {
+   "id": "619075e:ranged.cpp:clean",
+   "blamed_by": null,
+   "recorded_fix": null,
+   "input_identical": true,
+   "why": null
+  },
+  {
+   "id": "e8a4821:npctrade.cpp:clean",
+   "blamed_by": null,
+   "recorded_fix": null,
+   "input_identical": true,
+   "why": null
+  },
+  {
+   "id": "542103e:anatomy.cpp:clean",
+   "blamed_by": null,
+   "recorded_fix": null,
+   "input_identical": true,
+   "why": null
+  },
+  {
+   "id": "33fee7c:advanced_inv.cpp:clean",
+   "blamed_by": null,
+   "recorded_fix": null,
+   "input_identical": true,
+   "why": null
+  }
+ ]
+}

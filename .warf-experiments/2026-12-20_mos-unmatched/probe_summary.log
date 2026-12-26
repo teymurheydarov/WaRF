@@ -1,0 +1,7 @@
+screened 109 pairs to reach 100 clean: clean 100, too long 7, no added line 2; pass rate 0.92
+seconds per pair (one thread): mean 1.5, median 0.7, max 11.6
+defective        n 1000: added lines median 21.0, share with at most 3 0.15; types source 0.80, header 0.19, test 0.01; year median 2022, quartiles 2017-2024
+matched clean    n 1000: added lines median 12.0, share with at most 3 0.15; types source 0.80, header 0.19, test 0.01; year median 2024, quartiles 2023-2025
+new clean (100)  n  100: added lines median  3.0, share with at most 3 0.62; types source 0.54, header 0.45, test 0.01; year median 2022, quartiles 2012-2023
+AUC of added lines, defective vs matched clean: 0.633
+AUC of added lines, defective vs new clean:     0.802

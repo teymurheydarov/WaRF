@@ -1,0 +1,71 @@
+K4 (stored krita): {'PANEL3': 1398, 'LIN3': 1389, 'MOS': 1482, 'FEAT': 1263, 'MOS-SHUF': 1389}: PASS
+K4 (stored cataclysm): {'PANEL3': 1440, 'LIN3': 1443, 'MOS': 1502, 'FEAT': 1305, 'MOS-SHUF': 1441}: PASS
+K4 (stored blender natural mix): {'PANEL3': 1529, 'LIN3': 1563, 'MOS': 1594, 'FEAT': 1515, 'MOS-SHUF': 1557}: PASS
+K5 (shuffled features against LIN3, pooled): right alone 73 vs 70, p 0.867: PASS
+K6 (permuted labels, krita): LIN3 49.0%, MOS 47.2%: PASS
+K6 (permuted labels, cataclysm): LIN3 49.5%, MOS 49.0%: PASS
+ARMS, both projects
+  PANEL3    BA 75.33%  caught 1501/2000  false alarms 488/2000
+  LIN3      BA 75.80%  caught 1531/2000  false alarms 499/2000
+  MOS       BA 77.50%  caught 1574/2000  false alarms 474/2000
+  FEAT      BA 73.65%  caught 1456/2000  false alarms 510/2000
+  MOS-SHUF  BA 75.88%  caught 1527/2000  false alarms 492/2000
+PRIMARY (both projects)
+  MOS vs LIN3: 77.5 vs 75.8 (+1.7 pt); right alone 226 vs 158, exact McNemar p 0.00061
+  verdict: confirmed
+SECONDARY (both projects, Holm over the three)
+  LIN3 vs PANEL3: 75.8 vs 75.3 (+0.5 pt); right alone 108 vs 89, exact McNemar p 0.2
+  MOS vs PANEL3: 77.5 vs 75.3 (+2.2 pt); right alone 262 vs 175, exact McNemar p 3.68e-05
+  MOS vs FEAT: 77.5 vs 73.6 (+3.9 pt); right alone 353 vs 199, exact McNemar p 5.6e-11
+  LIN3 vs PANEL3: Holm p 0.2
+  MOS vs PANEL3: Holm p 7.36e-05, significant
+  MOS vs FEAT: Holm p 1.68e-10, significant
+DESCRIPTIVE
+ARMS, krita
+  PANEL3    BA 75.50%  caught 752/1000  false alarms 242/1000
+  LIN3      BA 75.75%  caught 767/1000  false alarms 252/1000
+  MOS       BA 77.40%  caught 784/1000  false alarms 236/1000
+  FEAT      BA 74.05%  caught 722/1000  false alarms 241/1000
+  MOS-SHUF  BA 75.65%  caught 761/1000  false alarms 248/1000
+  MOS vs LIN3: 77.4 vs 75.8 (+1.7 pt); right alone 116 vs 83, exact McNemar p 0.0231
+  LIN3 vs PANEL3: 75.8 vs 75.5 (+0.2 pt); right alone 50 vs 45, exact McNemar p 0.682
+  MOS vs PANEL3: 77.4 vs 75.5 (+1.9 pt); right alone 129 vs 91, exact McNemar p 0.0124
+  MOS vs FEAT: 77.4 vs 74.0 (+3.4 pt); right alone 154 vs 87, exact McNemar p 1.89e-05
+  AUC: added lines 0.755, PANEL3 evidence 0.825, BOUNDARY 0.815, LOCATE 0.824, CHECKLIST 0.793
+ARMS, cataclysm
+  PANEL3    BA 75.15%  caught 749/1000  false alarms 246/1000
+  LIN3      BA 75.85%  caught 764/1000  false alarms 247/1000
+  MOS       BA 77.60%  caught 790/1000  false alarms 238/1000
+  FEAT      BA 73.25%  caught 734/1000  false alarms 269/1000
+  MOS-SHUF  BA 76.10%  caught 766/1000  false alarms 244/1000
+  MOS vs LIN3: 77.6 vs 75.8 (+1.8 pt); right alone 110 vs 75, exact McNemar p 0.0122
+  LIN3 vs PANEL3: 75.8 vs 75.2 (+0.7 pt); right alone 58 vs 44, exact McNemar p 0.198
+  MOS vs PANEL3: 77.6 vs 75.2 (+2.5 pt); right alone 133 vs 84, exact McNemar p 0.00107
+  MOS vs FEAT: 77.6 vs 73.2 (+4.4 pt); right alone 199 vs 112, exact McNemar p 9.24e-07
+  AUC: added lines 0.769, PANEL3 evidence 0.835, BOUNDARY 0.829, LOCATE 0.828, CHECKLIST 0.801
+  MOS against LIN3, right alone minus wrong alone per project: {'krita': 33, 'cataclysm': 35}
+  both projects, 1-3 added lines (337 defective, 1080 clean), caught / false alarms: PANEL3 157/143; LIN3 160/132; MOS 125/69; FEAT 22/21
+  both projects, 4-10 added lines (449 defective, 491 clean), caught / false alarms: PANEL3 289/126; LIN3 296/126; MOS 318/121; FEAT 279/167
+  both projects, 11-30 added lines (575 defective, 261 clean), caught / false alarms: PANEL3 469/127; LIN3 482/145; MOS 522/170; FEAT 541/200
+  both projects, 31-100 added lines (498 defective, 145 clean), caught / false alarms: PANEL3 452/74; LIN3 457/79; MOS 469/94; FEAT 473/104
+  both projects, 101- added lines (141 defective, 23 clean), caught / false alarms: PANEL3 134/18; LIN3 136/17; MOS 140/20; FEAT 141/18
+  krita, 1-3 added lines (172 defective, 528 clean), caught / false alarms: PANEL3 71/68; LIN3 77/61; MOS 58/29; FEAT 18/13
+  krita, 4-10 added lines (200 defective, 228 clean), caught / false alarms: PANEL3 136/58; LIN3 136/60; MOS 147/57; FEAT 120/66
+  krita, 11-30 added lines (262 defective, 151 clean), caught / false alarms: PANEL3 217/74; LIN3 222/86; MOS 238/97; FEAT 240/105
+  krita, 31-100 added lines (270 defective, 77 clean), caught / false alarms: PANEL3 237/27; LIN3 239/31; MOS 246/40; FEAT 248/45
+  krita, 101- added lines (96 defective, 16 clean), caught / false alarms: PANEL3 91/15; LIN3 93/14; MOS 95/13; FEAT 96/12
+  cataclysm, 1-3 added lines (165 defective, 552 clean), caught / false alarms: PANEL3 86/75; LIN3 83/71; MOS 67/40; FEAT 4/8
+  cataclysm, 4-10 added lines (249 defective, 263 clean), caught / false alarms: PANEL3 153/68; LIN3 160/66; MOS 171/64; FEAT 159/101
+  cataclysm, 11-30 added lines (313 defective, 110 clean), caught / false alarms: PANEL3 252/53; LIN3 260/59; MOS 284/73; FEAT 301/95
+  cataclysm, 31-100 added lines (228 defective, 68 clean), caught / false alarms: PANEL3 215/47; LIN3 218/48; MOS 223/54; FEAT 225/59
+  cataclysm, 101- added lines (45 defective, 7 clean), caught / false alarms: PANEL3 43/3; LIN3 43/3; MOS 45/7; FEAT 45/6
+  source (1846 defective, 1314 clean), caught / false alarms: PANEL3 1432/411; LIN3 1454/414; MOS 1527/448; FEAT 1422/493
+  header (142 defective, 575 clean), caught / false alarms: PANEL3 63/64; LIN3 69/66; MOS 46/23; FEAT 33/16
+  test (12 defective, 111 clean), caught / false alarms: PANEL3 6/13; LIN3 8/19; MOS 1/3; FEAT 1/1
+  MOS-B (fitted on Blender) vs PANEL3: 76.7 vs 75.3 (+1.4 pt); right alone 290 vs 235, exact McNemar p 0.0184
+  krita: MOS on 100 labels: mean 74.4% (draws 74.2-74.6)
+  krita: MOS on 200 labels: mean 75.6% (draws 75.2-76.0)
+  krita: MOS on 400 labels: mean 76.2% (draws 75.5-77.0)
+  cataclysm: MOS on 100 labels: mean 75.3% (draws 74.2-77.0)
+  cataclysm: MOS on 200 labels: mean 76.1% (draws 74.8-76.7)
+  cataclysm: MOS on 400 labels: mean 77.2% (draws 77.0-77.3)

@@ -1,0 +1,9 @@
+target 15713 fixes; 125 first-parent commits 2026-11-08..30
+  6153a83405 2026-11-20T01:07:28Z: 15713 fixes, subset True
+  bab4800a80 2026-11-23T16:32:41+01:00: 15721 fixes, subset False
+  4d66f678ba 2026-11-20T17:15:37+01:00: 15715 fixes, subset False
+  aaf6b2d1ca 2026-11-20T16:24:05+03:00: 15713 fixes, subset True
+  e60decfb49 2026-11-20T16:27:32+03:00: 15714 fixes, subset False
+  21d261fed5 2026-11-20T16:24:05+03:00: 15713 fixes, subset True
+  38caaaa8b6 2026-11-20T16:24:05+03:00: 15713 fixes, subset True
+REF 38caaaa8b6a6a8c285ff93419c19363f2e5a0915: its fix list equals fix_commits.txt (15713)

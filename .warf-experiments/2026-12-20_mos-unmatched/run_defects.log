@@ -1,0 +1,43 @@
+panel3.json identical to ../big-blender/panel3.json
+1000 PANEL3 reviews to run (0 done)
+  25 reviews, input tokens 349770
+  50 reviews, input tokens 921421
+  75 reviews, input tokens 1564208
+  100 reviews, input tokens 1980221
+  125 reviews, input tokens 2339080
+  150 reviews, input tokens 2680349
+  175 reviews, input tokens 2970153
+  200 reviews, input tokens 3360687
+  225 reviews, input tokens 3713756
+  250 reviews, input tokens 4225724
+  275 reviews, input tokens 4627233
+  300 reviews, input tokens 5017692
+  325 reviews, input tokens 5387702
+  350 reviews, input tokens 5864853
+  375 reviews, input tokens 6623281
+  400 reviews, input tokens 7127615
+  425 reviews, input tokens 7692688
+  450 reviews, input tokens 8224427
+  475 reviews, input tokens 8719337
+  500 reviews, input tokens 9118040
+  525 reviews, input tokens 9637541
+  550 reviews, input tokens 10093846
+  575 reviews, input tokens 10586453
+  600 reviews, input tokens 10949489
+  625 reviews, input tokens 11367778
+  650 reviews, input tokens 11859724
+  675 reviews, input tokens 12309098
+  700 reviews, input tokens 12960130
+  725 reviews, input tokens 13286873
+  750 reviews, input tokens 13689473
+  775 reviews, input tokens 14097060
+  800 reviews, input tokens 14638662
+  825 reviews, input tokens 15310381
+  850 reviews, input tokens 15630099
+  875 reviews, input tokens 15991733
+  900 reviews, input tokens 16405272
+  925 reviews, input tokens 16765124
+  950 reviews, input tokens 17040749
+  975 reviews, input tokens 17396962
+  1000 reviews, input tokens 17875646
+done: 1000 reviews, input tokens 17875646 (about $0.751), errors 0

@@ -1,0 +1,29 @@
+queue: first 2000 of 2000 (1000 defects)
+panel3.json identical to ../big-cataclysm/panel3.json
+1900 PANEL3 reviews to run (100 done)
+  25 reviews, input tokens 232698
+  50 reviews, input tokens 511796
+  75 reviews, input tokens 778508
+  100 reviews, input tokens 1052106
+  125 reviews, input tokens 1300443
+  150 reviews, input tokens 1696355
+  175 reviews, input tokens 1972417
+  200 reviews, input tokens 2307484
+  225 reviews, input tokens 2600147
+  250 reviews, input tokens 2877870
+  275 reviews, input tokens 3153419
+  300 reviews, input tokens 3450319
+  325 reviews, input tokens 3714545
+  350 reviews, input tokens 3979125
+  375 reviews, input tokens 4377154
+  400 reviews, input tokens 4670279
+  425 reviews, input tokens 4997125
+  450 reviews, input tokens 5325498
+  475 reviews, input tokens 5628183
+  500 reviews, input tokens 5890270
+  525 reviews, input tokens 6135539
+  550 reviews, input tokens 6448097
+  575 reviews, input tokens 6714031
+  error fac9395:ranged.cpp:defective: [jev/jev-1.13] https://openrouter.ai/api returned HTTP 402: {"error":{"message":"Prompt tokens limit exceeded: 4565 > 4152. To increase, visit https://openroute
+STOPPED: HTTP 402 (no credit). done: 597 reviews, input tokens 6936739 (about $0.291), errors 1
+Jev builds per seat: {'BOUNDARY': {'typesafe/jev-1.13-20260917': 697}, 'LOCATE': {'typesafe/jev-1.14-20261014': 697}, 'CHECKLIST': {'typesafe/jev-1.14-20261014': 697}}

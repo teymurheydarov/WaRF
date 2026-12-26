@@ -1,0 +1,49 @@
+{
+ "screened": 1060,
+ "outcomes": {
+  "clean": 1000,
+  "too long": 35,
+  "no added line": 7,
+  "blamed": 14,
+  "no input": 4
+ },
+ "groups": [
+  {
+   "name": "defective",
+   "n": 1000,
+   "median": 17.5,
+   "share3": 0.172,
+   "header": 0.102,
+   "auc": null
+  },
+  {
+   "name": "clean, size-matched",
+   "n": 1000,
+   "median": 15.0,
+   "share3": 0.172,
+   "header": 0.102,
+   "auc": 0.5628905
+  },
+  {
+   "name": "clean, natural mix",
+   "n": 1000,
+   "median": 3.0,
+   "share3": 0.528,
+   "header": 0.347,
+   "auc": 0.755167
+  }
+ ],
+ "reviews": {
+  "n": 100,
+  "kind": {
+   "clean": 50,
+   "defective": 50
+  },
+  "tokens": {
+   "clean": 475566,
+   "defective": 754749
+  },
+  "usd": 0.05167323,
+  "full_usd": 1.0334646
+ }
+}

@@ -1,0 +1,35 @@
+REF 1697eab3ad6bc6e20e6fbf748396458248f709ce: 53669 fixes (776 reverted commits); fix index over 5285 C++ paths, checked on 200 fixes; 3371 C++ renames
+242213 (commit, C++ file) pairs in the pool, seeded order 20261220
+replayed 114 screened pairs, 104 clean
+  screened 146, clean 136 of 1000, 11 s
+  screened 178, clean 165 of 1000, 22 s
+  screened 210, clean 196 of 1000, 29 s
+  screened 242, clean 225 of 1000, 36 s
+  screened 274, clean 255 of 1000, 45 s
+  screened 306, clean 285 of 1000, 54 s
+  screened 338, clean 313 of 1000, 61 s
+  screened 370, clean 340 of 1000, 81 s
+  screened 402, clean 369 of 1000, 91 s
+  screened 434, clean 399 of 1000, 105 s
+  screened 466, clean 429 of 1000, 119 s
+  screened 498, clean 459 of 1000, 123 s
+  screened 530, clean 486 of 1000, 136 s
+  screened 562, clean 517 of 1000, 139 s
+  screened 594, clean 547 of 1000, 154 s
+  screened 626, clean 576 of 1000, 157 s
+  screened 658, clean 608 of 1000, 162 s
+  screened 690, clean 637 of 1000, 177 s
+  screened 722, clean 665 of 1000, 182 s
+  screened 754, clean 695 of 1000, 187 s
+  screened 786, clean 725 of 1000, 195 s
+  screened 818, clean 754 of 1000, 201 s
+  screened 850, clean 784 of 1000, 207 s
+  screened 882, clean 815 of 1000, 217 s
+  screened 914, clean 845 of 1000, 223 s
+  screened 946, clean 876 of 1000, 227 s
+  screened 978, clean 904 of 1000, 235 s
+  screened 1010, clean 934 of 1000, 244 s
+  screened 1042, clean 962 of 1000, 249 s
+  screened 1074, clean 993 of 1000, 259 s
+  screened 1106, clean 1000 of 1000, 273 s
+done: 1000 clean after 1106 screened pairs (992 in this run, 0.28 s per pair wall clock on 8 threads)

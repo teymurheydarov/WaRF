@@ -1,0 +1,706 @@
+{
+ "C1 defects": [
+  {
+   "id": "55ca690:KoPathShape.cpp:defective",
+   "blamed_by": "337ec8c2e8c7c5cc019b5a21f6ecc52df48e30a9",
+   "recorded_fix": "337ec8c2e8c7c5cc019b5a21f6ecc52df48e30a9",
+   "input_identical": true,
+   "why": null
+  },
+  {
+   "id": "ec605b8:kis_tool_fill.cc:defective",
+   "blamed_by": "794ceba64cc94dc50f13bc40cc83bc8d1d622a20",
+   "recorded_fix": "794ceba64cc94dc50f13bc40cc83bc8d1d622a20",
+   "input_identical": true,
+   "why": null
+  },
+  {
+   "id": "df841b0:kritasketchplugin.cpp:defective",
+   "blamed_by": "7b7f62993f1e224f558861c33396721329cfe36c",
+   "recorded_fix": "7b7f62993f1e224f558861c33396721329cfe36c",
+   "input_identical": true,
+   "why": null
+  },
+  {
+   "id": "04242ff:kis_mimedata.cpp:defective",
+   "blamed_by": "49f87cf38f910f5ce0ef3307fdc6abf629dede61",
+   "recorded_fix": "80a3f77ef37a43bd35716d88520f36e54a4cd35d",
+   "input_identical": true,
+   "why": null
+  },
+  {
+   "id": "f441959:KoCanvasController.cpp:defective",
+   "blamed_by": "5cbd9565ea5c3c50c0c09daf1a583fde8c8db07b",
+   "recorded_fix": "5cbd9565ea5c3c50c0c09daf1a583fde8c8db07b",
+   "input_identical": true,
+   "why": null
+  },
+  {
+   "id": "d6f807a:kis_tiled_data_manager.cc:defective",
+   "blamed_by": "124bb1f77f003b0a12d0bac14ba203c5e7e7314e",
+   "recorded_fix": "124bb1f77f003b0a12d0bac14ba203c5e7e7314e",
+   "input_identical": true,
+   "why": null
+  },
+  {
+   "id": "824bcc9:KoParagraphStyle.cpp:defective",
+   "blamed_by": "5b73f9d8e700f8b128fecbf6741430b87b403e89",
+   "recorded_fix": "5b73f9d8e700f8b128fecbf6741430b87b403e89",
+   "input_identical": true,
+   "why": null
+  },
+  {
+   "id": "7b58d2f:KoDocumentInfoDlg.cpp:defective",
+   "blamed_by": "544f90059da0675ffe1dd389c0403015aa4c5a20",
+   "recorded_fix": "544f90059da0675ffe1dd389c0403015aa4c5a20",
+   "input_identical": true,
+   "why": null
+  },
+  {
+   "id": "28eafea:kis_color_selector.h:defective",
+   "blamed_by": "83c2c5faeaaa8655938e4583842a2cbad846b030",
+   "recorded_fix": "83c2c5faeaaa8655938e4583842a2cbad846b030",
+   "input_identical": true,
+   "why": null
+  },
+  {
+   "id": "e7d28b0:KoShapePaste.cpp:defective",
+   "blamed_by": "ce0bcfb85a57d1e6a25b893da2949a961fa14368",
+   "recorded_fix": "ce0bcfb85a57d1e6a25b893da2949a961fa14368",
+   "input_identical": true,
+   "why": null
+  },
+  {
+   "id": "310d3b9:KoResourceTaggingManager.cpp:defective",
+   "blamed_by": "ab3a4986f17c1241caad69801a494cd4058636e6",
+   "recorded_fix": "ab3a4986f17c1241caad69801a494cd4058636e6",
+   "input_identical": true,
+   "why": null
+  },
+  {
+   "id": "0792555:KoTextEditor.cpp:defective",
+   "blamed_by": "3fb7471bdbd2d3b24c959f9f340a062693de4611",
+   "recorded_fix": "3fb7471bdbd2d3b24c959f9f340a062693de4611",
+   "input_identical": true,
+   "why": null
+  },
+  {
+   "id": "0129982:KisRemoteFileFetcher.cpp:defective",
+   "blamed_by": "8fc2ffd266efdef882707d62aca5903f42894841",
+   "recorded_fix": "8fc2ffd266efdef882707d62aca5903f42894841",
+   "input_identical": true,
+   "why": null
+  },
+  {
+   "id": "5620a37:KoColorSpaceRegistry.cpp:defective",
+   "blamed_by": "6d565136bce014968eabf5c4946a688c9aa07fc8",
+   "recorded_fix": "6d565136bce014968eabf5c4946a688c9aa07fc8",
+   "input_identical": true,
+   "why": null
+  },
+  {
+   "id": "aed9e3f:kis_scale_visitor.cc:defective",
+   "blamed_by": "8ffe300beda9716b5d12ab22ee0a5b4930fbfea3",
+   "recorded_fix": "8ffe300beda9716b5d12ab22ee0a5b4930fbfea3",
+   "input_identical": true,
+   "why": null
+  },
+  {
+   "id": "e98c88d:kis_hsv_adjustment_filter.cpp:defective",
+   "blamed_by": "4ca055879f94ec5ac72bb9cc8fcc5e6a175c2ead",
+   "recorded_fix": "8b7a11de6ac1a985048ba9f0bccb9a20cf66c007",
+   "input_identical": true,
+   "why": null
+  },
+  {
+   "id": "589be1d:kis_exposure_corrected_rgb_to_rgb.h:defective",
+   "blamed_by": "34cd9e551d18161d4c7a0c99bba47e6fe8455e98",
+   "recorded_fix": "34cd9e551d18161d4c7a0c99bba47e6fe8455e98",
+   "input_identical": true,
+   "why": null
+  },
+  {
+   "id": "888df0c:kis_dom_utils.cpp:defective",
+   "blamed_by": "b12995fa768793616eed670f1328c95e148cb093",
+   "recorded_fix": "c809832c763b1f6257a45ab856e75de56be7e7ba",
+   "input_identical": true,
+   "why": null
+  },
+  {
+   "id": "2e15ec2:kis_tool_select_rectangular.cc:defective",
+   "blamed_by": "80a637489dfc7d494dbfd6379e3d808d1d2d859b",
+   "recorded_fix": "80a637489dfc7d494dbfd6379e3d808d1d2d859b",
+   "input_identical": true,
+   "why": null
+  },
+  {
+   "id": "25a628e:KoSubpathJoinCommand.cpp:defective",
+   "blamed_by": "bea7dc5256a1ba3e97e856978e702c913d36b0d4",
+   "recorded_fix": "bea7dc5256a1ba3e97e856978e702c913d36b0d4",
+   "input_identical": true,
+   "why": null
+  },
+  {
+   "id": "52a3213:kis_deform_paintop.cpp:defective",
+   "blamed_by": "d38a79f63f8474e370d6eb03b1efa98c0b185eaa",
+   "recorded_fix": "d38a79f63f8474e370d6eb03b1efa98c0b185eaa",
+   "input_identical": true,
+   "why": null
+  },
+  {
+   "id": "401b324:kis_group_layer.cc:defective",
+   "blamed_by": "08b3db12c5aadfa9de9ecd9e154d862e9415482f",
+   "recorded_fix": "08b3db12c5aadfa9de9ecd9e154d862e9415482f",
+   "input_identical": true,
+   "why": null
+  },
+  {
+   "id": "ca1ec45:kis_paintop_box.cc:defective",
+   "blamed_by": "c670b1dc883a871499317cb6c7d33d1db38c6a44",
+   "recorded_fix": "c670b1dc883a871499317cb6c7d33d1db38c6a44",
+   "input_identical": true,
+   "why": null
+  },
+  {
+   "id": "b45f446:KoZoomActionState.cpp:defective",
+   "blamed_by": "ad8b5e173fdb67e28b49aa13fdfb086d5557fb5b",
+   "recorded_fix": "ad8b5e173fdb67e28b49aa13fdfb086d5557fb5b",
+   "input_identical": true,
+   "why": null
+  },
+  {
+   "id": "4e38c95:KoSvgTextShapeLayoutFunc_inShape.cpp:defective",
+   "blamed_by": "518e9f0d4c719ea26ee868996a84b33e31182f1b",
+   "recorded_fix": "518e9f0d4c719ea26ee868996a84b33e31182f1b",
+   "input_identical": true,
+   "why": null
+  },
+  {
+   "id": "76eca70:KisResourceCacheDb.cpp:defective",
+   "blamed_by": "155ae553effb9c5af0d0a8375d67064736fd0c89",
+   "recorded_fix": "155ae553effb9c5af0d0a8375d67064736fd0c89",
+   "input_identical": true,
+   "why": null
+  },
+  {
+   "id": "aab3946:kis_node_filter_interface.h:defective",
+   "blamed_by": "d30f3e051f18d50a146593782ea5b6e160c1bac8",
+   "recorded_fix": "d30f3e051f18d50a146593782ea5b6e160c1bac8",
+   "input_identical": true,
+   "why": null
+  },
+  {
+   "id": "92de019:KisApplication.cpp:defective",
+   "blamed_by": "99c9bcbe8345a1a806b06c77f45376915b400bd6",
+   "recorded_fix": "99c9bcbe8345a1a806b06c77f45376915b400bd6",
+   "input_identical": true,
+   "why": null
+  },
+  {
+   "id": "c30cec3:SvgTextEditor.cpp:defective",
+   "blamed_by": "3d625ec0fbe990eb3416fe46d0d684c49d6c80b5",
+   "recorded_fix": "3d625ec0fbe990eb3416fe46d0d684c49d6c80b5",
+   "input_identical": true,
+   "why": null
+  },
+  {
+   "id": "874fbca:gif_converter.cpp:defective",
+   "blamed_by": "d205503565693bd1381ca59d13a82464706edd33",
+   "recorded_fix": "d205503565693bd1381ca59d13a82464706edd33",
+   "input_identical": true,
+   "why": null
+  },
+  {
+   "id": "f740eff:KoCtlMixColorsOp.cpp:defective",
+   "blamed_by": "7d3297d58d6205d8cc0b48b3c8712e2f6c485450",
+   "recorded_fix": "7d3297d58d6205d8cc0b48b3c8712e2f6c485450",
+   "input_identical": true,
+   "why": null
+  },
+  {
+   "id": "b6d2431:testutil.h:defective",
+   "blamed_by": "e7f46a183da0a3d603c52a24e0f61e5c2465594b",
+   "recorded_fix": "e7f46a183da0a3d603c52a24e0f61e5c2465594b",
+   "input_identical": true,
+   "why": null
+  },
+  {
+   "id": "72a1dc8:kis_opengl_image_textures.cpp:defective",
+   "blamed_by": "5b388aed463fc8ee1821828b482df2e97c7925ba",
+   "recorded_fix": "5b388aed463fc8ee1821828b482df2e97c7925ba",
+   "input_identical": true,
+   "why": null
+  },
+  {
+   "id": "f8e2b86:KoShapeGeometry.h:defective",
+   "blamed_by": "76ffb891b7bf85eb48f03c031a04f1d6d8198c7f",
+   "recorded_fix": "76ffb891b7bf85eb48f03c031a04f1d6d8198c7f",
+   "input_identical": true,
+   "why": null
+  },
+  {
+   "id": "32c3a33:kis_prescaled_projection.cpp:defective",
+   "blamed_by": "a2e4bf2e04956a1c861f4149d76b7b82cc215d84",
+   "recorded_fix": "a2e4bf2e04956a1c861f4149d76b7b82cc215d84",
+   "input_identical": true,
+   "why": null
+  },
+  {
+   "id": "24d749e:KoMainWindow.cpp:defective",
+   "blamed_by": "e8875b47a8aacbe17463812315b75df273cefdb9",
+   "recorded_fix": "e8875b47a8aacbe17463812315b75df273cefdb9",
+   "input_identical": true,
+   "why": null
+  },
+  {
+   "id": "720abdf:KoResourceServer.h:defective",
+   "blamed_by": "e2f7a878a32194f0a290cc7fc60a94ea5ffd7457",
+   "recorded_fix": "e2f7a878a32194f0a290cc7fc60a94ea5ffd7457",
+   "input_identical": true,
+   "why": null
+  },
+  {
+   "id": "7aec138:KisViewManager.cpp:defective",
+   "blamed_by": "273ac70081c209bd2a6873ab7f94d88085ac587f",
+   "recorded_fix": "273ac70081c209bd2a6873ab7f94d88085ac587f",
+   "input_identical": true,
+   "why": null
+  },
+  {
+   "id": "cba1a58:patterngenerator.cpp:defective",
+   "blamed_by": "3e84ee2ecb0b9621a8cd31c00e791b29b1887614",
+   "recorded_fix": "4a6d3404b353d2e4551731c2a7f84bebc7c12672",
+   "input_identical": true,
+   "why": null
+  },
+  {
+   "id": "aa9855b:bracketing2hdr.h:defective",
+   "blamed_by": "2ede55c74837ea80133aaa95f1a88bd22c2bb12c",
+   "recorded_fix": "2ede55c74837ea80133aaa95f1a88bd22c2bb12c",
+   "input_identical": true,
+   "why": null
+  },
+  {
+   "id": "440d25a:KoPACanvas.cpp:defective",
+   "blamed_by": "ed3d0d78ff241dc2df1f96a7c971db52044d4c95",
+   "recorded_fix": "ed3d0d78ff241dc2df1f96a7c971db52044d4c95",
+   "input_identical": true,
+   "why": null
+  },
+  {
+   "id": "cec84b3:KisExperimentOpOptionData.h:defective",
+   "blamed_by": "50712e5e3cb339373758ba602384dbfc1165eea1",
+   "recorded_fix": "50712e5e3cb339373758ba602384dbfc1165eea1",
+   "input_identical": true,
+   "why": null
+  },
+  {
+   "id": "f2f791d:dlg_create_bundle.h:defective",
+   "blamed_by": "11422dd744e27b16adb8bd2ba93bc1dfb255de82",
+   "recorded_fix": "11422dd744e27b16adb8bd2ba93bc1dfb255de82",
+   "input_identical": true,
+   "why": null
+  },
+  {
+   "id": "4976443:KoTextLoader.cpp:defective",
+   "blamed_by": "81e2901df8dec4299b488ba4cc8a344075f56e5a",
+   "recorded_fix": "81e2901df8dec4299b488ba4cc8a344075f56e5a",
+   "input_identical": true,
+   "why": null
+  },
+  {
+   "id": "a8d25e6:defaultdockers.cc:defective",
+   "blamed_by": "af8c5f0904ead50341d3cb086a45b6673c41a613",
+   "recorded_fix": "af8c5f0904ead50341d3cb086a45b6673c41a613",
+   "input_identical": true,
+   "why": null
+  },
+  {
+   "id": "563aa38:kis_image.cc:defective",
+   "blamed_by": "890aa79b099f0ca456ab4883434eb1f6ab56ecd9",
+   "recorded_fix": "890aa79b099f0ca456ab4883434eb1f6ab56ecd9",
+   "input_identical": true,
+   "why": null
+  },
+  {
+   "id": "98c212b:VectorShape.cpp:defective",
+   "blamed_by": "577ab63f469c0cbad7914fd5992214e05a057a50",
+   "recorded_fix": "577ab63f469c0cbad7914fd5992214e05a057a50",
+   "input_identical": true,
+   "why": null
+  },
+  {
+   "id": "51237d9:kis_curve_option.cpp:defective",
+   "blamed_by": "f5522c36d9ed7d10084804c13293a106f32f62c6",
+   "recorded_fix": "f5522c36d9ed7d10084804c13293a106f32f62c6",
+   "input_identical": true,
+   "why": null
+  },
+  {
+   "id": "9408f17:kis_tiled_random_accessor.cc:defective",
+   "blamed_by": "156d82cfbc19b13014a8fb7e46f6063287d823b8",
+   "recorded_fix": "156d82cfbc19b13014a8fb7e46f6063287d823b8",
+   "input_identical": true,
+   "why": null
+  },
+  {
+   "id": "60d29cb:KoToolManager.cpp:defective",
+   "blamed_by": "47c47a26c81c1d9fef4378c40af63c4bed281bd9",
+   "recorded_fix": "47c47a26c81c1d9fef4378c40af63c4bed281bd9",
+   "input_identical": true,
+   "why": null
+  }
+ ],
+ "C2 matched clean": [
+  {
+   "id": "6fc84c8:KisDocument.cpp:clean",
+   "blamed_by": null,
+   "recorded_fix": null,
+   "input_identical": true,
+   "why": null
+  },
+  {
+   "id": "4e874ef:kis_action_shortcuts_model.cpp:clean",
+   "blamed_by": null,
+   "recorded_fix": null,
+   "input_identical": true,
+   "why": null
+  },
+  {
+   "id": "1019387:SvgStyleParser.cpp:clean",
+   "blamed_by": null,
+   "recorded_fix": null,
+   "input_identical": true,
+   "why": null
+  },
+  {
+   "id": "92235cf:NodeDelegate.cpp:clean",
+   "blamed_by": null,
+   "recorded_fix": null,
+   "input_identical": true,
+   "why": null
+  },
+  {
+   "id": "e0534a4:kis_meta_data_schema.cc:clean",
+   "blamed_by": null,
+   "recorded_fix": null,
+   "input_identical": true,
+   "why": null
+  },
+  {
+   "id": "ed322fe:KisTagToolButton.h:clean",
+   "blamed_by": null,
+   "recorded_fix": null,
+   "input_identical": true,
+   "why": null
+  },
+  {
+   "id": "ccfc723:KisAndroidLogHandler.cpp:clean",
+   "blamed_by": null,
+   "recorded_fix": null,
+   "input_identical": true,
+   "why": null
+  },
+  {
+   "id": "9c8e0cb:KoPathShape.h:clean",
+   "blamed_by": null,
+   "recorded_fix": null,
+   "input_identical": true,
+   "why": null
+  },
+  {
+   "id": "5f19267:recorder_export_config.cpp:clean",
+   "blamed_by": null,
+   "recorded_fix": null,
+   "input_identical": true,
+   "why": null
+  },
+  {
+   "id": "50dc1bf:kis_dlg_preferences.cc:clean",
+   "blamed_by": null,
+   "recorded_fix": null,
+   "input_identical": true,
+   "why": null
+  },
+  {
+   "id": "c083e1e:KisStabilizerDelayedPaintHelper.cpp:clean",
+   "blamed_by": null,
+   "recorded_fix": null,
+   "input_identical": true,
+   "why": null
+  },
+  {
+   "id": "1c283a9:KoColorSetWidget.cpp:clean",
+   "blamed_by": null,
+   "recorded_fix": null,
+   "input_identical": true,
+   "why": null
+  },
+  {
+   "id": "19bc03b:KoUnitDoubleSpinBox.cpp:clean",
+   "blamed_by": null,
+   "recorded_fix": null,
+   "input_identical": true,
+   "why": null
+  },
+  {
+   "id": "38bf4e2:SvgParser.cpp:clean",
+   "blamed_by": null,
+   "recorded_fix": null,
+   "input_identical": true,
+   "why": null
+  },
+  {
+   "id": "385c4c7:kis_node_graph_listener.cpp:clean",
+   "blamed_by": null,
+   "recorded_fix": null,
+   "input_identical": true,
+   "why": null
+  },
+  {
+   "id": "b1293f7:SvgWriter.cpp:clean",
+   "blamed_by": null,
+   "recorded_fix": null,
+   "input_identical": true,
+   "why": null
+  },
+  {
+   "id": "cd4d645:SvgTextTool.cpp:clean",
+   "blamed_by": null,
+   "recorded_fix": null,
+   "input_identical": true,
+   "why": null
+  },
+  {
+   "id": "c8d8695:kis_tiff_import.cc:clean",
+   "blamed_by": null,
+   "recorded_fix": null,
+   "input_identical": true,
+   "why": null
+  },
+  {
+   "id": "f1d078b:KoOptimizedCompositeOpAlphaDarken128.h:clean",
+   "blamed_by": null,
+   "recorded_fix": null,
+   "input_identical": true,
+   "why": null
+  },
+  {
+   "id": "b73fdfa:kis_wdg_lens_blur.cpp:clean",
+   "blamed_by": null,
+   "recorded_fix": null,
+   "input_identical": true,
+   "why": null
+  },
+  {
+   "id": "bfab45e:kxmlguiversionhandler.cpp:clean",
+   "blamed_by": null,
+   "recorded_fix": null,
+   "input_identical": true,
+   "why": null
+  },
+  {
+   "id": "6091c8c:KisPart.h:clean",
+   "blamed_by": null,
+   "recorded_fix": null,
+   "input_identical": true,
+   "why": null
+  },
+  {
+   "id": "5550fd5:kis_tool_pencil.cc:clean",
+   "blamed_by": null,
+   "recorded_fix": null,
+   "input_identical": true,
+   "why": null
+  },
+  {
+   "id": "bb2ece4:LcmsColorProfileContainer.cpp:clean",
+   "blamed_by": null,
+   "recorded_fix": null,
+   "input_identical": true,
+   "why": null
+  },
+  {
+   "id": "d446aea:DefaultTool.cpp:clean",
+   "blamed_by": null,
+   "recorded_fix": null,
+   "input_identical": true,
+   "why": null
+  },
+  {
+   "id": "2192398:kis_filter_manager.cc:clean",
+   "blamed_by": null,
+   "recorded_fix": null,
+   "input_identical": true,
+   "why": null
+  },
+  {
+   "id": "068e2ed:kis_transform_worker.cc:clean",
+   "blamed_by": null,
+   "recorded_fix": null,
+   "input_identical": true,
+   "why": null
+  },
+  {
+   "id": "7076786:DlgDbExplorer.cpp:clean",
+   "blamed_by": null,
+   "recorded_fix": null,
+   "input_identical": true,
+   "why": null
+  },
+  {
+   "id": "e5d01d0:KoSnapStrategy.cpp:clean",
+   "blamed_by": null,
+   "recorded_fix": null,
+   "input_identical": true,
+   "why": null
+  },
+  {
+   "id": "b2a69bf:KoFillConfigWidget.cpp:clean",
+   "blamed_by": null,
+   "recorded_fix": null,
+   "input_identical": true,
+   "why": null
+  },
+  {
+   "id": "96ee473:kis_tiff_import.cc:clean",
+   "blamed_by": null,
+   "recorded_fix": null,
+   "input_identical": true,
+   "why": null
+  },
+  {
+   "id": "cdc608d:arrangedocker_dock.cpp:clean",
+   "blamed_by": null,
+   "recorded_fix": null,
+   "input_identical": true,
+   "why": null
+  },
+  {
+   "id": "3cf5530:KisVisualColorSelectorShape.cpp:clean",
+   "blamed_by": null,
+   "recorded_fix": null,
+   "input_identical": true,
+   "why": null
+  },
+  {
+   "id": "b726f2d:kis_color_input.cpp:clean",
+   "blamed_by": null,
+   "recorded_fix": null,
+   "input_identical": true,
+   "why": null
+  },
+  {
+   "id": "c80482e:KoLabColorSpace.cpp:clean",
+   "blamed_by": null,
+   "recorded_fix": null,
+   "input_identical": true,
+   "why": null
+  },
+  {
+   "id": "b313ad9:KisParticleOpOptionModel.cpp:clean",
+   "blamed_by": null,
+   "recorded_fix": null,
+   "input_identical": true,
+   "why": null
+  },
+  {
+   "id": "c88e61e:kis_dlg_preferences.cc:clean",
+   "blamed_by": null,
+   "recorded_fix": null,
+   "input_identical": true,
+   "why": null
+  },
+  {
+   "id": "e967bfa:KisFrameDataSerializer.h:clean",
+   "blamed_by": null,
+   "recorded_fix": null,
+   "input_identical": true,
+   "why": null
+  },
+  {
+   "id": "1cfb64a:kis_dlg_file_layer.cpp:clean",
+   "blamed_by": null,
+   "recorded_fix": null,
+   "input_identical": true,
+   "why": null
+  },
+  {
+   "id": "af7abc3:dlg_imagesplit.cpp:clean",
+   "blamed_by": null,
+   "recorded_fix": null,
+   "input_identical": true,
+   "why": null
+  },
+  {
+   "id": "3205b18:kis_num_parser.cpp:clean",
+   "blamed_by": null,
+   "recorded_fix": null,
+   "input_identical": true,
+   "why": null
+  },
+  {
+   "id": "96e4956:kis_hatching_paintop_settings_widget.cpp:clean",
+   "blamed_by": null,
+   "recorded_fix": null,
+   "input_identical": true,
+   "why": null
+  },
+  {
+   "id": "9d1c967:KisPopupSelfActivatingLineEdit.cpp:clean",
+   "blamed_by": null,
+   "recorded_fix": null,
+   "input_identical": true,
+   "why": null
+  },
+  {
+   "id": "67892e4:kis_dlg_preferences.h:clean",
+   "blamed_by": null,
+   "recorded_fix": null,
+   "input_identical": true,
+   "why": null
+  },
+  {
+   "id": "12eb4d8:NodeToolTip.cpp:clean",
+   "blamed_by": null,
+   "recorded_fix": null,
+   "input_identical": true,
+   "why": null
+  },
+  {
+   "id": "eab7f26:kis_config.cc:clean",
+   "blamed_by": null,
+   "recorded_fix": null,
+   "input_identical": true,
+   "why": null
+  },
+  {
+   "id": "14904e8:kis_dlg_preferences.cc:clean",
+   "blamed_by": null,
+   "recorded_fix": null,
+   "input_identical": true,
+   "why": null
+  },
+  {
+   "id": "ff6a3d4:KisResourceCacheDb.cpp:clean",
+   "blamed_by": null,
+   "recorded_fix": null,
+   "input_identical": true,
+   "why": null
+  },
+  {
+   "id": "a741ec5:KisHalftoneFilterConfiguration.cpp:clean",
+   "blamed_by": null,
+   "recorded_fix": null,
+   "input_identical": true,
+   "why": null
+  },
+  {
+   "id": "2a141a1:KoCompositeOpFunctions.h:clean",
+   "blamed_by": null,
+   "recorded_fix": null,
+   "input_identical": true,
+   "why": null
+  }
+ ]
+}

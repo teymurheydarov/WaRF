@@ -1,0 +1,9 @@
+queue: first 100 of 2000 (50 defects)
+panel3.json identical to ../big-krita/panel3.json
+100 PANEL3 reviews to run (0 done)
+  25 reviews, input tokens 302460
+  50 reviews, input tokens 623066
+  75 reviews, input tokens 947520
+  100 reviews, input tokens 1230315
+done: 100 reviews, input tokens 1230315 (about $0.052), errors 0
+Jev builds per seat: {'BOUNDARY': {'typesafe/jev-1.13-20260917': 100}, 'LOCATE': {'typesafe/jev-1.14-20261014': 100}, 'CHECKLIST': {'typesafe/jev-1.14-20261014': 100}}

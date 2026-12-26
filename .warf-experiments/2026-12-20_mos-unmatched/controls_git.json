@@ -1,0 +1,706 @@
+{
+ "C1 defects": [
+  {
+   "id": "578d91b:node.cc:defective",
+   "blamed_by": "ee1714136e75fb2157a68fe36775a8c81d4dc7db",
+   "recorded_fix": "ee1714136e75fb2157a68fe36775a8c81d4dc7db",
+   "input_identical": true,
+   "why": null
+  },
+  {
+   "id": "341aa73:util_boundbox.h:defective",
+   "blamed_by": "6c6b0ecb27101770bf09758701022c874b0170f5",
+   "recorded_fix": "6c6b0ecb27101770bf09758701022c874b0170f5",
+   "input_identical": true,
+   "why": null
+  },
+  {
+   "id": "f63cfd8:curves_geometry.cc:defective",
+   "blamed_by": "4f3262a1287236aa6443f291a66387e31f4dc5be",
+   "recorded_fix": "4f3262a1287236aa6443f291a66387e31f4dc5be",
+   "input_identical": true,
+   "why": null
+  },
+  {
+   "id": "8de2e6f:view3d_buttons.cc:defective",
+   "blamed_by": "87f0d3c695e965f41427aebf67a8bb22dc7b6bb0",
+   "recorded_fix": "87f0d3c695e965f41427aebf67a8bb22dc7b6bb0",
+   "input_identical": true,
+   "why": null
+  },
+  {
+   "id": "22abc63:film.cpp:defective",
+   "blamed_by": "801aaf5cdc46fca052b76b80d02c4e82f04a1d90",
+   "recorded_fix": "801aaf5cdc46fca052b76b80d02c4e82f04a1d90",
+   "input_identical": true,
+   "why": null
+  },
+  {
+   "id": "322cf89:EffectExporter.cpp:defective",
+   "blamed_by": "5d822f4508755f90091ea474519bd6001ee8b3a6",
+   "recorded_fix": "e68ac2827dd4f8ad346011a8a408b342e2718707",
+   "input_identical": true,
+   "why": null
+  },
+  {
+   "id": "25aa943:DNA_node_types.h:defective",
+   "blamed_by": "c9e835fec1bcd8ae42b57feaefaa6f4d946f546f",
+   "recorded_fix": "c9e835fec1bcd8ae42b57feaefaa6f4d946f546f",
+   "input_identical": true,
+   "why": null
+  },
+  {
+   "id": "a1faf4d:draw_shader_shared.h:defective",
+   "blamed_by": "93d2a202b2f07b13717439f6f64ebc3c36fc9979",
+   "recorded_fix": "93d2a202b2f07b13717439f6f64ebc3c36fc9979",
+   "input_identical": true,
+   "why": null
+  },
+  {
+   "id": "001414f:device.cpp:defective",
+   "blamed_by": "3866161da855d2b35ac48ef55958bcb567d4a740",
+   "recorded_fix": "3866161da855d2b35ac48ef55958bcb567d4a740",
+   "input_identical": true,
+   "why": null
+  },
+  {
+   "id": "12c7150:GHOST_SystemX11.cpp:defective",
+   "blamed_by": "b80c07321ba9611b19557d245c67f6933b80ec95",
+   "recorded_fix": "b80c07321ba9611b19557d245c67f6933b80ec95",
+   "input_identical": true,
+   "why": null
+  },
+  {
+   "id": "98142f5:icons.cc:defective",
+   "blamed_by": "c73bdce8f840ceab761a3f586acdad1c2b8d3600",
+   "recorded_fix": "c73bdce8f840ceab761a3f586acdad1c2b8d3600",
+   "input_identical": true,
+   "why": null
+  },
+  {
+   "id": "f951aa0:string_search.cc:defective",
+   "blamed_by": "c0a4c8c3fa68a7343a8444aaf4948f309adec4d6",
+   "recorded_fix": "c0a4c8c3fa68a7343a8444aaf4948f309adec4d6",
+   "input_identical": true,
+   "why": null
+  },
+  {
+   "id": "89e3ba4:subdiv_modifier.cc:defective",
+   "blamed_by": "1111903416d6c0076e81e34a450f40a3697f09c2",
+   "recorded_fix": "1111903416d6c0076e81e34a450f40a3697f09c2",
+   "input_identical": true,
+   "why": null
+  },
+  {
+   "id": "87c011f:node_composite_rgb.cc:defective",
+   "blamed_by": "794cd8974b1fa56adf63b967c35f6dd7261a3ff3",
+   "recorded_fix": "794cd8974b1fa56adf63b967c35f6dd7261a3ff3",
+   "input_identical": true,
+   "why": null
+  },
+  {
+   "id": "abd8fba:BSP_CSGMesh_CFIterator.h:defective",
+   "blamed_by": "5c9530204334fc5a83bd80770755b4764fae22e7",
+   "recorded_fix": "5c9530204334fc5a83bd80770755b4764fae22e7",
+   "input_identical": true,
+   "why": null
+  },
+  {
+   "id": "f95ee3e:GHOST_WindowWayland.cc:defective",
+   "blamed_by": "3eda5a114f14d14e1a454d97c9e5496247fe6c21",
+   "recorded_fix": "3eda5a114f14d14e1a454d97c9e5496247fe6c21",
+   "input_identical": true,
+   "why": null
+  },
+  {
+   "id": "c53f80a:AUD_AnimateableProperty.cpp:defective",
+   "blamed_by": "447d2774989cd2df249e1d48cf44ef7e1a109a36",
+   "recorded_fix": "9351e872f5317a5690ecdaeaf9dd9db5e1558cfc",
+   "input_identical": true,
+   "why": null
+  },
+  {
+   "id": "c51467c:interface_handlers.cc:defective",
+   "blamed_by": "397a0a0e7eaef9289a075c88ff3d668f4937c8ff",
+   "recorded_fix": "397a0a0e7eaef9289a075c88ff3d668f4937c8ff",
+   "input_identical": true,
+   "why": null
+  },
+  {
+   "id": "d565e8a:RAS_2DFilterManager.cpp:defective",
+   "blamed_by": "6ffadbfb103f498b7400ae6d7d960c98404a9bdc",
+   "recorded_fix": "6ffadbfb103f498b7400ae6d7d960c98404a9bdc",
+   "input_identical": true,
+   "why": null
+  },
+  {
+   "id": "08df46d:blender.cc:defective",
+   "blamed_by": "76590ab626916ad520f90c101af053599ef276f5",
+   "recorded_fix": "76590ab626916ad520f90c101af053599ef276f5",
+   "input_identical": true,
+   "why": null
+  },
+  {
+   "id": "64f8f7d:draw_cache_impl.h:defective",
+   "blamed_by": "7bbdc6996a71612b719053e62a9f753a3852e215",
+   "recorded_fix": "7bbdc6996a71612b719053e62a9f753a3852e215",
+   "input_identical": true,
+   "why": null
+  },
+  {
+   "id": "52181a2:deg_builder_relations.cc:defective",
+   "blamed_by": "a90622ce935acfe769e3100c83a8bb1f5c0ecaec",
+   "recorded_fix": "a90622ce935acfe769e3100c83a8bb1f5c0ecaec",
+   "input_identical": true,
+   "why": null
+  },
+  {
+   "id": "99e20d7:kernel_path.h:defective",
+   "blamed_by": "bc4043e79781215ef4f583928cf60717039b178e",
+   "recorded_fix": "bc4043e79781215ef4f583928cf60717039b178e",
+   "input_identical": true,
+   "why": null
+  },
+  {
+   "id": "67752cc:usd_writer_hair.cc:defective",
+   "blamed_by": "4e593887461657f97dad5c48c0a406d0e2951f0b",
+   "recorded_fix": "4e593887461657f97dad5c48c0a406d0e2951f0b",
+   "input_identical": true,
+   "why": null
+  },
+  {
+   "id": "6d22e6b:attribute.cc:defective",
+   "blamed_by": "1dc24d3bd638bbd2f7edacf64a8ae8f8fb5085e2",
+   "recorded_fix": "1dc24d3bd638bbd2f7edacf64a8ae8f8fb5085e2",
+   "input_identical": true,
+   "why": null
+  },
+  {
+   "id": "03d3f2f:sculpt_ops.cc:defective",
+   "blamed_by": "e140f263d08c7d84174f7ccd664f8691eb3a2e90",
+   "recorded_fix": "e140f263d08c7d84174f7ccd664f8691eb3a2e90",
+   "input_identical": true,
+   "why": null
+  },
+  {
+   "id": "e3075f3:uvedit_islands.cc:defective",
+   "blamed_by": "0ce18561bc82f533d248f0f7268263abc0fc6fe1",
+   "recorded_fix": "0ce18561bc82f533d248f0f7268263abc0fc6fe1",
+   "input_identical": true,
+   "why": null
+  },
+  {
+   "id": "c38dd2d:geometry_nodes_execute.cc:defective",
+   "blamed_by": "4f1079c35bdd62ee8715aa1f710fb411300b12ce",
+   "recorded_fix": "4f1079c35bdd62ee8715aa1f710fb411300b12ce",
+   "input_identical": true,
+   "why": null
+  },
+  {
+   "id": "382244c:screen_draw.cc:defective",
+   "blamed_by": "ead7a881a5ac7cd198492e576d6adfe217f4c288",
+   "recorded_fix": "ead7a881a5ac7cd198492e576d6adfe217f4c288",
+   "input_identical": true,
+   "why": null
+  },
+  {
+   "id": "ddabe46:EffectExporter.h:defective",
+   "blamed_by": "1340c7bcdcf4cdbfc2ddcc6220ffa2b3d8d6fcba",
+   "recorded_fix": "1340c7bcdcf4cdbfc2ddcc6220ffa2b3d8d6fcba",
+   "input_identical": true,
+   "why": null
+  },
+  {
+   "id": "b62faa5:util_task.cpp:defective",
+   "blamed_by": "751573ce6fff547b6a53769245814bc2d3fed17f",
+   "recorded_fix": "751573ce6fff547b6a53769245814bc2d3fed17f",
+   "input_identical": true,
+   "why": null
+  },
+  {
+   "id": "889d77e:kernel_volume.h:defective",
+   "blamed_by": "d0c6f14c73473579885ed0658dca3e3b6559ad2f",
+   "recorded_fix": "f5ab699fe8e0ad191fcb64c4fc89f34f84ec7e46",
+   "input_identical": true,
+   "why": null
+  },
+  {
+   "id": "e378bd7:light.h:defective",
+   "blamed_by": "dd65e9901f93e47f8d3d16140b6f755b45d597ea",
+   "recorded_fix": "dd65e9901f93e47f8d3d16140b6f755b45d597ea",
+   "input_identical": true,
+   "why": null
+  },
+  {
+   "id": "c2a638a:DNA_ID.h:defective",
+   "blamed_by": "3d635c07331530d41f87e576896bbfbebdaf8c6c",
+   "recorded_fix": "3d635c07331530d41f87e576896bbfbebdaf8c6c",
+   "input_identical": true,
+   "why": null
+  },
+  {
+   "id": "4cf7fc3:COM_RenderLayersNode.cpp:defective",
+   "blamed_by": "04800ed43434d053359cb3035eb082902fe80e4b",
+   "recorded_fix": "04800ed43434d053359cb3035eb082902fe80e4b",
+   "input_identical": true,
+   "why": null
+  },
+  {
+   "id": "a17e394:BLI_endian_switch_inline.h:defective",
+   "blamed_by": "fb2543a85f5d9625e35010882445ecee2ddc37e8",
+   "recorded_fix": "fb2543a85f5d9625e35010882445ecee2ddc37e8",
+   "input_identical": true,
+   "why": null
+  },
+  {
+   "id": "1036d9b:versioning_400.cc:defective",
+   "blamed_by": "7438bf8e0fb6a15ac3594695da5be799d2e0ca1d",
+   "recorded_fix": "7438bf8e0fb6a15ac3594695da5be799d2e0ca1d",
+   "input_identical": true,
+   "why": null
+  },
+  {
+   "id": "597f9ab:transform_snap_object_mesh.cc:defective",
+   "blamed_by": "6bbad6c42803c284d329430872e0fa6095a441c7",
+   "recorded_fix": "7f89063161cfbc394db8807fa47db10f570a5908",
+   "input_identical": true,
+   "why": null
+  },
+  {
+   "id": "5d0d54c:vk_backend.cc:defective",
+   "blamed_by": "cd3bd7774fa9aadf7713daa28f569fcca9d546dc",
+   "recorded_fix": "cd3bd7774fa9aadf7713daa28f569fcca9d546dc",
+   "input_identical": true,
+   "why": null
+  },
+  {
+   "id": "61050f7:abc_camera.cc:defective",
+   "blamed_by": "d3b0977a354d91c363d7128f3e0ef2c5eea977e7",
+   "recorded_fix": "d3b0977a354d91c363d7128f3e0ef2c5eea977e7",
+   "input_identical": true,
+   "why": null
+  },
+  {
+   "id": "557544f:image.cpp:defective",
+   "blamed_by": "dc5a6a0aed682d7d11fdfd0a2616d2558b0c521d",
+   "recorded_fix": "dc5a6a0aed682d7d11fdfd0a2616d2558b0c521d",
+   "input_identical": true,
+   "why": null
+  },
+  {
+   "id": "1f47a51:vk_context.cc:defective",
+   "blamed_by": "cd00d8ca00e06d708fb19db3b23c8a8060ee4bd2",
+   "recorded_fix": "cd00d8ca00e06d708fb19db3b23c8a8060ee4bd2",
+   "input_identical": true,
+   "why": null
+  },
+  {
+   "id": "cb6ed12:animdata.cc:defective",
+   "blamed_by": "a80bd2744d68f2e18d429fc52686f1562b888d94",
+   "recorded_fix": "a80bd2744d68f2e18d429fc52686f1562b888d94",
+   "input_identical": true,
+   "why": null
+  },
+  {
+   "id": "ef67dde:ntl_world.cpp:defective",
+   "blamed_by": "e089c5a976eda6fadff6a8d4b5edb6e7460c8f90",
+   "recorded_fix": "e089c5a976eda6fadff6a8d4b5edb6e7460c8f90",
+   "input_identical": true,
+   "why": null
+  },
+  {
+   "id": "7afacb6:KX_Scene.cpp:defective",
+   "blamed_by": "7f170c18bbc3ef3cc8e3b459b8bcc8a789ba0438",
+   "recorded_fix": "7f170c18bbc3ef3cc8e3b459b8bcc8a789ba0438",
+   "input_identical": true,
+   "why": null
+  },
+  {
+   "id": "a068212:Functions0D.cpp:defective",
+   "blamed_by": "5926ad2db281aeb965d382533973393f0459315b",
+   "recorded_fix": "5926ad2db281aeb965d382533973393f0459315b",
+   "input_identical": true,
+   "why": null
+  },
+  {
+   "id": "eb1cde5:BLI_kdopbvh_test.cc:defective",
+   "blamed_by": "1fb30758034c2f83862bb7fc5f30a1a4d7b4510b",
+   "recorded_fix": "1fb30758034c2f83862bb7fc5f30a1a4d7b4510b",
+   "input_identical": true,
+   "why": null
+  },
+  {
+   "id": "fa67b84:nla_test.cc:defective",
+   "blamed_by": "d3ea9316475a605f250d28482a132fce40ce46d4",
+   "recorded_fix": "d3ea9316475a605f250d28482a132fce40ce46d4",
+   "input_identical": true,
+   "why": null
+  },
+  {
+   "id": "17bd906:DNA_brush_types.h:defective",
+   "blamed_by": "c94eefd52b4174be3b98b3e921546a7a8486d691",
+   "recorded_fix": "c94eefd52b4174be3b98b3e921546a7a8486d691",
+   "input_identical": true,
+   "why": null
+  },
+  {
+   "id": "946f291:util_math.h:defective",
+   "blamed_by": "03ce9882afa34873a8e3ea0e56d2a9ddc294e607",
+   "recorded_fix": "03ce9882afa34873a8e3ea0e56d2a9ddc294e607",
+   "input_identical": true,
+   "why": null
+  }
+ ],
+ "C2 matched clean": [
+  {
+   "id": "580b34e:atomic_ops.h:clean",
+   "blamed_by": null,
+   "recorded_fix": null,
+   "input_identical": true,
+   "why": null
+  },
+  {
+   "id": "798a48f:screen_ops.cc:clean",
+   "blamed_by": null,
+   "recorded_fix": null,
+   "input_identical": true,
+   "why": null
+  },
+  {
+   "id": "079fc65:deg_builder_relations.cc:clean",
+   "blamed_by": null,
+   "recorded_fix": null,
+   "input_identical": true,
+   "why": null
+  },
+  {
+   "id": "27eece6:object_relations.cc:clean",
+   "blamed_by": null,
+   "recorded_fix": null,
+   "input_identical": true,
+   "why": null
+  },
+  {
+   "id": "05243a4:blendfile.cc:clean",
+   "blamed_by": null,
+   "recorded_fix": null,
+   "input_identical": true,
+   "why": null
+  },
+  {
+   "id": "731d296:editmesh.cc:clean",
+   "blamed_by": null,
+   "recorded_fix": null,
+   "input_identical": true,
+   "why": null
+  },
+  {
+   "id": "cc541f2:unit.cc:clean",
+   "blamed_by": null,
+   "recorded_fix": null,
+   "input_identical": true,
+   "why": null
+  },
+  {
+   "id": "5810735:gl_context.cc:clean",
+   "blamed_by": null,
+   "recorded_fix": null,
+   "input_identical": true,
+   "why": null
+  },
+  {
+   "id": "f301dfb:node_tree_zones.cc:clean",
+   "blamed_by": null,
+   "recorded_fix": null,
+   "input_identical": true,
+   "why": null
+  },
+  {
+   "id": "534b5f1:DNA_theme_types.h:clean",
+   "blamed_by": null,
+   "recorded_fix": null,
+   "input_identical": true,
+   "why": null
+  },
+  {
+   "id": "40ad989:dot_export.cc:clean",
+   "blamed_by": null,
+   "recorded_fix": null,
+   "input_identical": true,
+   "why": null
+  },
+  {
+   "id": "d7cc940:wm_platform_support.cc:clean",
+   "blamed_by": null,
+   "recorded_fix": null,
+   "input_identical": true,
+   "why": null
+  },
+  {
+   "id": "59df50c:vk_common.cc:clean",
+   "blamed_by": null,
+   "recorded_fix": null,
+   "input_identical": true,
+   "why": null
+  },
+  {
+   "id": "8069bf8:versioning_defaults.cc:clean",
+   "blamed_by": null,
+   "recorded_fix": null,
+   "input_identical": true,
+   "why": null
+  },
+  {
+   "id": "a3c6304:BPy_Operators.cpp:clean",
+   "blamed_by": null,
+   "recorded_fix": null,
+   "input_identical": true,
+   "why": null
+  },
+  {
+   "id": "a82836b:particle_edit.cc:clean",
+   "blamed_by": null,
+   "recorded_fix": null,
+   "input_identical": true,
+   "why": null
+  },
+  {
+   "id": "e64d067:interface_region_popup.cc:clean",
+   "blamed_by": null,
+   "recorded_fix": null,
+   "input_identical": true,
+   "why": null
+  },
+  {
+   "id": "7436b57:BPy_Orientation3DF1D.cpp:clean",
+   "blamed_by": null,
+   "recorded_fix": null,
+   "input_identical": true,
+   "why": null
+  },
+  {
+   "id": "8b29a50:bpy_rna.cc:clean",
+   "blamed_by": null,
+   "recorded_fix": null,
+   "input_identical": true,
+   "why": null
+  },
+  {
+   "id": "322dab9:aligned_malloc.cc:clean",
+   "blamed_by": null,
+   "recorded_fix": null,
+   "input_identical": true,
+   "why": null
+  },
+  {
+   "id": "cb22938:versioning_userdef.cc:clean",
+   "blamed_by": null,
+   "recorded_fix": null,
+   "input_identical": true,
+   "why": null
+  },
+  {
+   "id": "78f28b5:leak_detector.cc:clean",
+   "blamed_by": null,
+   "recorded_fix": null,
+   "input_identical": true,
+   "why": null
+  },
+  {
+   "id": "acd3368:grease_pencil_edit.cc:clean",
+   "blamed_by": null,
+   "recorded_fix": null,
+   "input_identical": true,
+   "why": null
+  },
+  {
+   "id": "aba4e68:SceneHash.h:clean",
+   "blamed_by": null,
+   "recorded_fix": null,
+   "input_identical": true,
+   "why": null
+  },
+  {
+   "id": "a501a2d:device_impl.cpp:clean",
+   "blamed_by": null,
+   "recorded_fix": null,
+   "input_identical": true,
+   "why": null
+  },
+  {
+   "id": "beaaa42:interface_icons_event.cc:clean",
+   "blamed_by": null,
+   "recorded_fix": null,
+   "input_identical": true,
+   "why": null
+  },
+  {
+   "id": "7413a8a:view3d_navigate_view_dolly.cc:clean",
+   "blamed_by": null,
+   "recorded_fix": null,
+   "input_identical": true,
+   "why": null
+  },
+  {
+   "id": "e87082d:DNA_brush_types.h:clean",
+   "blamed_by": null,
+   "recorded_fix": null,
+   "input_identical": true,
+   "why": null
+  },
+  {
+   "id": "8f01b50:DNA_mask_types.h:clean",
+   "blamed_by": null,
+   "recorded_fix": null,
+   "input_identical": true,
+   "why": null
+  },
+  {
+   "id": "2e6223d:bake_items_serialize.cc:clean",
+   "blamed_by": null,
+   "recorded_fix": null,
+   "input_identical": true,
+   "why": null
+  },
+  {
+   "id": "ec8751f:grease_pencil_edit.cc:clean",
+   "blamed_by": null,
+   "recorded_fix": null,
+   "input_identical": true,
+   "why": null
+  },
+  {
+   "id": "43667b8:node_geo_extrude_mesh.cc:clean",
+   "blamed_by": null,
+   "recorded_fix": null,
+   "input_identical": true,
+   "why": null
+  },
+  {
+   "id": "3f8b482:uvedit_unwrap_ops.cc:clean",
+   "blamed_by": null,
+   "recorded_fix": null,
+   "input_identical": true,
+   "why": null
+  },
+  {
+   "id": "c3f5fca:abc_writer_mesh.cc:clean",
+   "blamed_by": null,
+   "recorded_fix": null,
+   "input_identical": true,
+   "why": null
+  },
+  {
+   "id": "d21f4ef:grease_pencil.cc:clean",
+   "blamed_by": null,
+   "recorded_fix": null,
+   "input_identical": true,
+   "why": null
+  },
+  {
+   "id": "f37215d:action.cc:clean",
+   "blamed_by": null,
+   "recorded_fix": null,
+   "input_identical": true,
+   "why": null
+  },
+  {
+   "id": "1ebefb8:movie_write_audio.cc:clean",
+   "blamed_by": null,
+   "recorded_fix": null,
+   "input_identical": true,
+   "why": null
+  },
+  {
+   "id": "351c923:atomic_ops.h:clean",
+   "blamed_by": null,
+   "recorded_fix": null,
+   "input_identical": true,
+   "why": null
+  },
+  {
+   "id": "a296b8f:gpu_platform.cc:clean",
+   "blamed_by": null,
+   "recorded_fix": null,
+   "input_identical": true,
+   "why": null
+  },
+  {
+   "id": "b27718a:keyframes_general.cc:clean",
+   "blamed_by": null,
+   "recorded_fix": null,
+   "input_identical": true,
+   "why": null
+  },
+  {
+   "id": "4e16c4b:split.h:clean",
+   "blamed_by": null,
+   "recorded_fix": null,
+   "input_identical": true,
+   "why": null
+  },
+  {
+   "id": "019eb5a:transform.cc:clean",
+   "blamed_by": null,
+   "recorded_fix": null,
+   "input_identical": true,
+   "why": null
+  },
+  {
+   "id": "f7e7a5d:CLG_log.h:clean",
+   "blamed_by": null,
+   "recorded_fix": null,
+   "input_identical": true,
+   "why": null
+  },
+  {
+   "id": "a2c6371:GHOST_ISystemPaths.cc:clean",
+   "blamed_by": null,
+   "recorded_fix": null,
+   "input_identical": true,
+   "why": null
+  },
+  {
+   "id": "ae1a133:curves_selection.cc:clean",
+   "blamed_by": null,
+   "recorded_fix": null,
+   "input_identical": true,
+   "why": null
+  },
+  {
+   "id": "5ba6928:rna_userdef.cc:clean",
+   "blamed_by": null,
+   "recorded_fix": null,
+   "input_identical": true,
+   "why": null
+  },
+  {
+   "id": "760dbd1:AdvancedStrokeShaders.h:clean",
+   "blamed_by": null,
+   "recorded_fix": null,
+   "input_identical": true,
+   "why": null
+  },
+  {
+   "id": "92cf9dd:serialize.cc:clean",
+   "blamed_by": null,
+   "recorded_fix": null,
+   "input_identical": true,
+   "why": null
+  },
+  {
+   "id": "f6a581e:transform_ops.cc:clean",
+   "blamed_by": null,
+   "recorded_fix": null,
+   "input_identical": true,
+   "why": null
+  },
+  {
+   "id": "fc07a4d:FrsMaterial.h:clean",
+   "blamed_by": null,
+   "recorded_fix": null,
+   "input_identical": true,
+   "why": null
+  }
+ ]
+}

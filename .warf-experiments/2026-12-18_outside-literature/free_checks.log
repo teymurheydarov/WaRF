@@ -1,0 +1,35 @@
+== big: 6000 changes; reproduction PANEL3 caught / false alarms 2174 / 850: PASS; floor (all three seats wrong) 1042 = 0.174
+  arm         acc   per project              vs PANEL3: right alone, p, diff      floor fixed / right-by-PANEL3 broken
+  PANEL3    72.1%   74.3 / 72.0 / 69.9                                               2 / 0
+  LIN3      71.7%   73.3 / 72.2 / 69.5          65 vs 90    p 0.0535   -0.4 pt       0 / 90
+  QUAD3     72.2%   74.2 / 72.3 / 70.0         144 vs 137   p 0.72     +0.1 pt       5 / 137
+  MOS       75.1%   76.2 / 75.1 / 74.1         508 vs 323   p 1.47e-10 +3.1 pt     189 / 323
+  oracle    82.6%   84.5 / 82.8 / 80.5         636 vs 2     p 3.57e-187+10.6 pt      0 / 2
+  FEAT      65.0%   66.5 / 65.2 / 63.1         813 vs 1238  p 5.68e-21 -7.1 pt     472 / 1238
+  MOS-ADD   74.6%   75.0 / 75.0 / 74.0         501 vs 347   p 1.38e-07 +2.6 pt     180 / 347
+  MOS-SHUF  71.6%   73.2 / 72.0 / 69.5         146 vs 175   p 0.118    -0.5 pt      15 / 175
+  SIZE-CORR  73.0%   74.2 / 73.5 / 71.0         268 vs 215   p 0.0179   +0.9 pt      49 / 215
+  TOKENS    73.1%   74.5 / 73.8 / 71.0         301 vs 237   p 0.00655  +1.1 pt      94 / 237
+  QUAD3 - LIN3: +0.53 pt
+  MOS mean standardised weights (log-odds of clean per sd): ln added +1.02, mean r x ln added +0.61, ln call -0.46, r LOCATE +0.42, r BOUNDARY +0.41, mean r x ln hunks +0.38, ln cond -0.33, header -0.33, ln mem -0.28, ln ret +0.22, ln cmp -0.20, ln loop -0.11, mean r x test +0.11, test -0.11, ln removed +0.10, r CHECKLIST -0.10, ln null -0.06, ln err -0.03, mean r x header -0.02, ln hunks +0.01
+
+== dev: 2400 changes; reproduction PANEL3 caught / false alarms 896 / 329: PASS; floor (all three seats wrong) 381 = 0.159
+  arm         acc   per project              vs PANEL3: right alone, p, diff      floor fixed / right-by-PANEL3 broken
+  PANEL3    73.6%   76.5 / 70.8 / 73.6                                               0 / 0
+  LIN3      72.8%   75.9 / 70.2 / 72.2          32 vs 52    p 0.0375   -0.8 pt       0 / 52
+  QUAD3     73.7%   77.1 / 70.5 / 73.5          55 vs 53    p 0.923    +0.1 pt       0 / 53
+  MOS       75.5%   80.2 / 72.9 / 73.5         195 vs 149   p 0.0151   +1.9 pt      82 / 149
+  oracle    84.1%   85.5 / 82.6 / 84.2         252 vs 0     p 2.76e-76 +10.5 pt      0 / 0
+  FEAT      68.5%   74.1 / 66.9 / 64.4         299 vs 423   p 4.47e-06 -5.2 pt     162 / 423
+  MOS-ADD   75.0%   80.1 / 72.8 / 72.0         190 vs 158   p 0.0964   +1.3 pt      77 / 158
+  MOS-SHUF  71.4%   75.6 / 68.0 / 70.6          57 vs 110   p 5e-05    -2.2 pt       8 / 110
+  SIZE-CORR  74.3%   77.8 / 70.4 / 74.8         114 vs 98    p 0.303    +0.7 pt      24 / 98
+  TOKENS    73.0%   76.9 / 68.9 / 73.1          88 vs 104   p 0.279    -0.7 pt      19 / 104
+  QUAD3 - LIN3: +0.92 pt
+  MOS mean standardised weights (log-odds of clean per sd): mean r x ln added +1.06, ln added +0.77, r LOCATE +0.50, test +0.40, header +0.40, ln call -0.37, r BOUNDARY +0.21, ln null -0.18, ln mem -0.15, mean r x ln hunks +0.11, ln err +0.09, ln hunks -0.09, ln loop -0.08, ln ret +0.07, ln cmp -0.06, ln cond +0.05, mean r x test +0.04, r CHECKLIST -0.02, mean r x header -0.02, ln removed -0.01
+
+TRANSFER (descriptive): MOS fitted on the 6,000 big-test changes, applied to the 2,400 development changes: 69.2% vs PANEL3 73.6%; right alone 157 vs 262, p 3.28e-07
+
+RULES (README.md)
+  worth a confirmation plan: MOS
+  seat aggregation closed (QUAD3 within 0.5 pt of LIN3 on both sets): no

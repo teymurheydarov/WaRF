@@ -1,0 +1,8 @@
+C4 (stored matched Blender set): {'PANEL3': '74.3 (1486)', 'MOS': '76.2 (1525)', 'FEAT': '66.5 (1331)'}, expected {'PANEL3': '74.3 (1486)', 'MOS': '76.2 (1525)', 'FEAT': '66.5 (1331)'}: PASS
+new set: 2000 changes (1000 defective, 1000 clean), Blender, 10 folds, repetition 0
+  PANEL3    BA 76.4%  caught 784/1000  false alarms 255/1000
+  MOS       BA 79.7%  caught 776/1000  false alarms 182/1000
+  FEAT      BA 75.8%  caught 713/1000  false alarms 198/1000
+  MOS-SHUF  BA 77.8%  caught 796/1000  false alarms 239/1000
+  C5, MOS-SHUF vs PANEL3: 77.8 vs 76.4 (+1.4 pt); right alone 106 vs 78, exact McNemar p 0.0462
+C5 FAIL

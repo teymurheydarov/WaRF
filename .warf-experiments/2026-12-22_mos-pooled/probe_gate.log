@@ -1,0 +1,2 @@
+reviews {('krita', 'clean'): 1000, ('krita', 'defective'): 1000, ('cataclysm', 'defective'): 50, ('cataclysm', 'clean'): 50}; projected cost of the whole test $2.04; builds {'BOUNDARY': {'typesafe/jev-1.13-20260917'}, 'LOCATE': {'typesafe/jev-1.14-20261014'}, 'CHECKLIST': {'typesafe/jev-1.14-20261014'}}
+probe gate PASS

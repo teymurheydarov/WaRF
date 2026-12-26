@@ -1,0 +1,9 @@
+queue: first 100 of 2000 (50 defects)
+panel3.json identical to ../big-cataclysm/panel3.json
+100 PANEL3 reviews to run (0 done)
+  25 reviews, input tokens 238238
+  50 reviews, input tokens 505233
+  75 reviews, input tokens 786631
+  100 reviews, input tokens 1130246
+done: 100 reviews, input tokens 1130246 (about $0.047), errors 0
+Jev builds per seat: {'BOUNDARY': {'typesafe/jev-1.13-20260917': 100}, 'LOCATE': {'typesafe/jev-1.14-20261014': 100}, 'CHECKLIST': {'typesafe/jev-1.14-20261014': 100}}

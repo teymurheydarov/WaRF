@@ -1,0 +1,6 @@
+screened 1060 pairs for 1000 clean: {'clean': 1000, 'too long': 35, 'no added line': 7, 'blamed': 14, 'no input': 4}
+defective: n 1000, added lines median 17.5, at most 3 0.172, headers 0.102, added-line AUC against the defects None, years 2009-2018 (quartiles)
+clean, size-matched: n 1000, added lines median 15.0, at most 3 0.172, headers 0.102, added-line AUC against the defects 0.563, years 2018-2022 (quartiles)
+clean, natural mix: n 1000, added lines median 3.0, at most 3 0.528, headers 0.347, added-line AUC against the defects 0.755, years 2008-2018 (quartiles)
+reviews 100 ({'clean': 50, 'defective': 50}), input tokens {'clean': 475566, 'defective': 754749}, $0.052; 2,000 reviews at these means: $1.03
+Jev builds: BOUNDARY ['typesafe/jev-1.13-20260917'], LOCATE ['typesafe/jev-1.14-20261014'], CHECKLIST ['typesafe/jev-1.14-20261014']
