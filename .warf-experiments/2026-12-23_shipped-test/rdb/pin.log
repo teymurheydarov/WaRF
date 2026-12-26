@@ -1,0 +1,9 @@
+rdb: target 3272 fixes (logged count); 127 first-parent commits
+  d0e6a4ca27 2026-11-03T15:59:08-08:00: 3257 fixes
+  e732049fed 2026-11-09T16:40:31-08:00: 3268 fixes
+  1ef7fd0f33 2026-11-11T16:41:53-08:00: 3271 fixes
+  71d8185d2a 2026-11-12T15:33:33-08:00: 3272 fixes
+  0d4d21bb39 2026-11-12T17:33:01-08:00: 3272 fixes
+  a830b02315 2026-11-13T06:33:34-08:00: 3273 fixes
+  5d150fae79 2026-11-13T00:32:38-08:00: 3272 fixes
+REF 5d150fae79fcbbd9768602a3c9112d5417e7231d: its fixes are the November fixes (3272)

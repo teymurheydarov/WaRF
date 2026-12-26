@@ -1,0 +1,44 @@
+queue: first 50 of 800 (20 defects)
+rdb: panel3.json identical to ../jev-history/panel3_rdb.json; context 1870 characters
+50 PANEL3 reviews to run (0 done)
+  25 reviews, input tokens 424526
+  50 reviews, input tokens 756948
+done: 50 reviews, input tokens 756948 (about $0.032), errors 0
+queue: first 800 of 800 (400 defects)
+rdb: panel3.json identical to ../jev-history/panel3_rdb.json; context 1870 characters
+750 PANEL3 reviews to run (50 done)
+  25 reviews, input tokens 280020
+  50 reviews, input tokens 653308
+  75 reviews, input tokens 1003871
+  100 reviews, input tokens 1257093
+  error f276c3a:db_compaction_test.cc:clean: [jev/jev-1.14] Cannot reach https://openrouter.ai/api: [WinError 10054] An existing connection was forcibly closed by the remote host. Check TYPESAFE_BASE_URL.
+  125 reviews, input tokens 1614299
+  150 reviews, input tokens 1992793
+  175 reviews, input tokens 2409328
+  200 reviews, input tokens 2781031
+  225 reviews, input tokens 3225690
+  250 reviews, input tokens 3613281
+  275 reviews, input tokens 3993747
+  300 reviews, input tokens 4295213
+  325 reviews, input tokens 4567041
+  350 reviews, input tokens 4958087
+  375 reviews, input tokens 5297120
+  400 reviews, input tokens 5610261
+  425 reviews, input tokens 6067262
+  450 reviews, input tokens 6394353
+  475 reviews, input tokens 6759699
+  500 reviews, input tokens 7175969
+  525 reviews, input tokens 7524380
+  550 reviews, input tokens 7936376
+  575 reviews, input tokens 8366347
+  600 reviews, input tokens 8699697
+  625 reviews, input tokens 9075174
+  650 reviews, input tokens 9387732
+  675 reviews, input tokens 9732479
+  700 reviews, input tokens 10037562
+  725 reviews, input tokens 10316291
+done: 749 reviews, input tokens 10786037 (about $0.453), errors 1
+queue: first 800 of 800 (400 defects)
+rdb: panel3.json identical to ../jev-history/panel3_rdb.json; context 1870 characters
+1 PANEL3 reviews to run (799 done)
+done: 1 reviews, input tokens 14322 (about $0.001), errors 0

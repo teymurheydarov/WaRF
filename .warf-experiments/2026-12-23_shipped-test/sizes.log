@@ -1,0 +1,12 @@
+rdb: screened 455 pairs for 400 clean: {'clean': 400, 'blamed': 11, 'too long': 43, 'no added line': 1}; 33 also in the matched set
+  defective: median added 33.5, at most 3 9%, headers 16%, tests 27%, AUC 0.500, years 2014-2019
+  clean, size-matched: median added 30, at most 3 9%, headers 32%, tests 37%, AUC 0.558, years 2019-2023
+  clean, natural mix: median added 4, at most 3 44%, headers 30%, tests 22%, AUC 0.811, years 2016-2022
+ddb: screened 436 pairs for 400 clean: {'clean': 400, 'too long': 22, 'blamed': 12, 'no added line': 2}; 18 also in the matched set
+  defective: median added 22, at most 3 10%, headers 13%, tests 2%, AUC 0.500, years 2021-2024
+  clean, size-matched: median added 15, at most 3 10%, headers 42%, tests 10%, AUC 0.610, years 2023-2025
+  clean, natural mix: median added 4, at most 3 50%, headers 34%, tests 5%, AUC 0.795, years 2021-2024
+pp: screened 426 pairs for 400 clean: {'clean': 400, 'too long': 16, 'blamed': 9, 'no added line': 1}; 11 also in the matched set
+  defective: median added 18.5, at most 3 14%, headers 8%, tests 0%, AUC 0.500, years 2013-2020
+  clean, size-matched: median added 18.5, at most 3 14%, headers 37%, tests 2%, AUC 0.549, years 2018-2023
+  clean, natural mix: median added 3, at most 3 54%, headers 28%, tests 1%, AUC 0.811, years 2014-2022

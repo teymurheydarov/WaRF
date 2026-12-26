@@ -1,0 +1,5 @@
+rdb: SHIPPED right 580/800; PANEL3 with other folds 621/800; right alone 46 : 87
+ddb: SHIPPED right 627/800; PANEL3 with other folds 607/800; right alone 51 : 31
+pp: SHIPPED right 625/800; PANEL3 with other folds 605/800; right alone 49 : 29
+together 146 : 147
+new against November answers on the 1,200 defects, correlation: rdb BOUNDARY 0.992 (mean shift +0.007); rdb LOCATE 0.983 (mean shift +0.013); rdb CHECKLIST 0.992 (mean shift -0.001); ddb BOUNDARY 0.994 (mean shift +0.007); ddb LOCATE 0.989 (mean shift -0.008); ddb CHECKLIST 0.992 (mean shift +0.016); pp BOUNDARY 0.995 (mean shift +0.008); pp LOCATE 0.983 (mean shift +0.005); pp CHECKLIST 0.991 (mean shift -0.001)

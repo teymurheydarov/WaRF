@@ -1,0 +1,19 @@
+REF 5d150fae79fcbbd9768602a3c9112d5417e7231d: 3272 fixes (82 reverted commits); fix index over 913 C++ paths, checked on 200 fixes; 643 C++ renames
+41796 (commit, C++ file) pairs in the pool, seeded order 20261220
+replayed 0 screened pairs, 0 clean
+  screened 30, clean 30 of 400, 7 s
+  screened 62, clean 53 of 400, 20 s
+  screened 94, clean 78 of 400, 40 s
+  screened 126, clean 107 of 400, 54 s
+  screened 143, clean 122 of 400, 60 s
+  screened 175, clean 152 of 400, 67 s
+  screened 207, clean 181 of 400, 79 s
+  screened 238, clean 206 of 400, 94 s
+  screened 270, clean 237 of 400, 101 s
+  screened 298, clean 261 of 400, 108 s
+  screened 330, clean 291 of 400, 117 s
+  screened 362, clean 319 of 400, 135 s
+  screened 394, clean 347 of 400, 150 s
+  screened 426, clean 375 of 400, 164 s
+  screened 458, clean 400 of 400, 167 s
+done: 400 clean after 458 screened pairs (458 in this run, 0.37 s per pair wall clock on 8 threads)

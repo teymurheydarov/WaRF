@@ -1,0 +1,9 @@
+builds of 2026-12-22_mos-krita/sessions.jsonl (training) equal
+builds of 2026-12-20_mos-unmatched/sessions_new.jsonl (training) equal
+builds of 2026-12-20_mos-unmatched/sessions_defects.jsonl (training) equal
+rdb: 800 reviews, builds as in training
+ddb: 800 reviews, builds as in training
+pp: 800 reviews, builds as in training
+training builds {'BOUNDARY': {'typesafe/jev-1.13-20260917'}, 'LOCATE': {'typesafe/jev-1.14-20261014'}, 'CHECKLIST': {'typesafe/jev-1.14-20261014'}}; tokens per review {'rdb/clean': 9537, 'rdb/defective': 19356, 'ddb/clean': 9658, 'ddb/defective': 15670, 'pp/clean': 9810, 'pp/defective': 19092}
+spent $1.396; whole test at these means $1.40
+gate PASS

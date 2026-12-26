@@ -1,0 +1,27 @@
+F. WaRF today without labels: each seat capped to [-0.626, 0.490] (omega 0.5), summed
+  NO LABELS  73.85 / 73.25 / 74.05   mean 73.72   defects found 2399, false alarms 976 of 3000
+  PANEL3     76.45 / 75.50 / 75.15   mean 75.70   defects found 2285, false alarms 743 of 3000
+  SHIPPED    78.85 / 76.00 / 78.05   mean 77.63   defects found 2350, false alarms 692 of 3000
+  SIZE+TYPE  78.85 / 76.95 / 78.45   mean 78.08   defects found 2358, false alarms 673 of 3000
+  SHIPPED against NO LABELS: 561:326 ([(237, 137), (150, 95), (174, 94)]), p 2.7e-15, +3.92 pt, discordant 14.8%
+  SHIPPED against PANEL3: 417:301 ([(166, 118), (103, 93), (148, 90)]), p 1.7e-05, +1.93 pt, discordant 12.0%
+
+G. Shipped weights as the starting point, then the repository's own judged labels (mean of 5 draws; prior N(shipped, sd^2))
+     0 own labels, sd 1: 77.63
+   100 own labels, sd 1: 76.46
+   400 own labels, sd 1: 77.56
+   400 own labels, sd 1, half of the defect labels wrong: 75.26
+  1800 own labels, sd 1: 78.12
+   100 own labels, sd 0.2: 77.66
+   400 own labels, sd 0.2: 77.88
+   400 own labels, sd 0.2, half of the defect labels wrong: 76.07
+  1800 own labels, sd 0.2: 78.00
+
+I. Power of a new test, SHIPPED against PANEL3 and against NO LABELS, exact McNemar, two-sided 0.05
+  against PANEL3, N 1200, discordant 12.0%: power 14% at +1, 30% at +1.5, 48% at +2, 84% at +3
+  against PANEL3, N 2400, discordant 12.0%: power 29% at +1, 56% at +1.5, 81% at +2, 99% at +3
+  against NO LABELS, N 1200, discordant 14.8%: power 13% at +1, 25% at +1.5, 42% at +2, 76% at +3
+  against NO LABELS, N 2400, discordant 14.8%: power 25% at +1, 47% at +1.5, 72% at +2, 97% at +3
+
+The weights fitted on all three projects (log-odds of clean per standard deviation)
+  BOUNDARY +0.33, LOCATE +0.73, CHECKLIST +0.11, ln added -0.65, ln removed +0.09, ln hunks -0.02, header +0.32, test +0.31, seats x ln added -0.17, seats x ln hunks +0.25, seats x header +0.02, seats x test -0.00

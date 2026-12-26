@@ -1,0 +1,53 @@
+K4 (plan's table, PANEL3): (1529, 1510, 1503): PASS
+K4 (plan's table, NO LABELS): (1477, 1465, 1481): PASS
+K4 (plan's table, SHIPPED): (1577, 1520, 1561): PASS
+K4 (PANEL3 fitted by a second program, rdb): same verdict on 800 of 800: PASS
+K4 (PANEL3 fitted by a second program, ddb): same verdict on 800 of 800: PASS
+K4 (PANEL3 fitted by a second program, pp): same verdict on 800 of 800: PASS
+K5 (sizes and file types shuffled, against the seats alone): right alone 152 vs 341, p 1e-17: PASS
+K6 (permuted labels, rdb): PANEL3 50.6%, SHIPPED 50.7% (50 +- 5.3): PASS
+K6 (permuted labels, ddb): PANEL3 51.7%, SHIPPED 49.4% (50 +- 5.3): PASS
+K6 (permuted labels, pp): PANEL3 50.1%, SHIPPED 49.9% (50 +- 5.3): PASS
+
+ARMS, 2400 changes
+  PANEL3     BA 76.33%  caught 926/1200  false alarms 294/1200
+  NO LABELS  BA 74.92%  caught 875/1200  false alarms 277/1200
+  SEATS      BA 75.38%  caught 918/1200  false alarms 309/1200
+  DIFF       BA 71.75%  caught 849/1200  false alarms 327/1200
+  SHUF       BA 67.50%  caught 799/1200  false alarms 379/1200
+  SHIPPED    BA 76.33%  caught 891/1200  false alarms 259/1200
+PRIMARY
+  SHIPPED vs PANEL3: +0.00 pt; right alone 148 vs 148, exact McNemar p 1
+  verdict: no case
+SECONDARY (Holm over the three)
+  SHIPPED vs NO LABELS: +1.42 pt; right alone 200 vs 166, exact McNemar p 0.0844
+  SHIPPED vs SEATS: +0.96 pt; right alone 147 vs 124, exact McNemar p 0.181
+  SHIPPED vs DIFF: +4.58 pt; right alone 211 vs 101, exact McNemar p 4.52e-10
+  SHIPPED vs NO LABELS: Holm p 0.169, not significant
+  SHIPPED vs SEATS: Holm p 0.181, not significant
+  SHIPPED vs DIFF: Holm p 1.36e-09, significant
+  row of the reading table: WaRF stays, line closes
+DESCRIPTIVE
+  rdb: PANEL3 77.62, NO LABELS 76.62, SEATS 76.25, DIFF 67.12, SHUF 65.75, SHIPPED 72.50
+  SHIPPED vs PANEL3: -5.12 pt; right alone 46 vs 87, exact McNemar p 0.000477
+  SHIPPED vs NO LABELS: -4.12 pt; right alone 63 vs 96, exact McNemar p 0.0109
+  SHIPPED vs SEATS: -3.75 pt; right alone 45 vs 75, exact McNemar p 0.00785
+  SHIPPED vs DIFF: +5.38 pt; right alone 71 vs 28, exact McNemar p 1.83e-05
+  ddb: PANEL3 75.75, NO LABELS 73.12, SEATS 75.25, DIFF 73.88, SHUF 67.75, SHIPPED 78.38
+  SHIPPED vs PANEL3: +2.62 pt; right alone 53 vs 32, exact McNemar p 0.0295
+  SHIPPED vs NO LABELS: +5.25 pt; right alone 72 vs 30, exact McNemar p 3.89e-05
+  SHIPPED vs SEATS: +3.12 pt; right alone 52 vs 27, exact McNemar p 0.00655
+  SHIPPED vs DIFF: +4.50 pt; right alone 67 vs 31, exact McNemar p 0.000355
+  pp: PANEL3 75.62, NO LABELS 75.00, SEATS 74.63, DIFF 74.25, SHUF 69.00, SHIPPED 78.12
+  SHIPPED vs PANEL3: +2.50 pt; right alone 49 vs 29, exact McNemar p 0.0308
+  SHIPPED vs NO LABELS: +3.12 pt; right alone 65 vs 40, exact McNemar p 0.0187
+  SHIPPED vs SEATS: +3.50 pt; right alone 50 vs 22, exact McNemar p 0.00129
+  SHIPPED vs DIFF: +3.88 pt; right alone 73 vs 42, exact McNemar p 0.00493
+  1-3 added lines (134 defective, 587 clean), caught / false alarms: PANEL3 62/64; NO LABELS 57/62; SEATS 53/61; DIFF 0/2; SHIPPED 33/20
+  4-10 added lines (230 defective, 334 clean), caught / false alarms: PANEL3 135/71; NO LABELS 128/64; SEATS 137/81; DIFF 125/122; SHIPPED 124/64
+  11-30 added lines (329 defective, 177 clean), caught / false alarms: PANEL3 257/88; NO LABELS 231/84; SEATS 257/95; DIFF 282/117; SHIPPED 275/99
+  31-100 added lines (333 defective, 85 clean), caught / false alarms: PANEL3 304/59; NO LABELS 295/57; SEATS 304/61; DIFF 283/71; SHIPPED 294/63
+  101- added lines (174 defective, 17 clean), caught / false alarms: PANEL3 168/12; NO LABELS 164/10; SEATS 167/11; DIFF 159/15; SHIPPED 165/13
+  source (936 defective, 724 clean), caught / false alarms: PANEL3 750/214; NO LABELS 704/196; SEATS 739/227; DIFF 779/296; SHIPPED 780/227
+  header (145 defective, 366 clean), caught / false alarms: PANEL3 87/56; NO LABELS 83/50; SEATS 90/54; DIFF 59/30; SHIPPED 76/31
+  test (119 defective, 110 clean), caught / false alarms: PANEL3 89/24; NO LABELS 88/31; SEATS 89/28; DIFF 11/1; SHIPPED 35/1

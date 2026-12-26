@@ -1,0 +1,40 @@
+queue: first 50 of 800 (20 defects)
+ddb: panel3.json identical to ../jev-history/panel3_ddb.json; context 2161 characters
+50 PANEL3 reviews to run (0 done)
+  25 reviews, input tokens 278641
+  50 reviews, input tokens 677938
+done: 50 reviews, input tokens 677938 (about $0.028), errors 0
+queue: first 800 of 800 (400 defects)
+ddb: panel3.json identical to ../jev-history/panel3_ddb.json; context 2161 characters
+750 PANEL3 reviews to run (50 done)
+  25 reviews, input tokens 284994
+  50 reviews, input tokens 708146
+  75 reviews, input tokens 1151095
+  100 reviews, input tokens 1526370
+  125 reviews, input tokens 1815022
+  150 reviews, input tokens 2124326
+  175 reviews, input tokens 2444898
+  200 reviews, input tokens 2727424
+  225 reviews, input tokens 3004724
+  250 reviews, input tokens 3296862
+  275 reviews, input tokens 3550592
+  300 reviews, input tokens 3826637
+  325 reviews, input tokens 4098108
+  350 reviews, input tokens 4413421
+  375 reviews, input tokens 4730766
+  400 reviews, input tokens 5072430
+  425 reviews, input tokens 5404771
+  450 reviews, input tokens 5651242
+  475 reviews, input tokens 5941828
+  500 reviews, input tokens 6257797
+  525 reviews, input tokens 6585404
+  550 reviews, input tokens 6924817
+  575 reviews, input tokens 7258237
+  600 reviews, input tokens 7600230
+  625 reviews, input tokens 7855503
+  650 reviews, input tokens 8198466
+  675 reviews, input tokens 8472523
+  700 reviews, input tokens 8801361
+  725 reviews, input tokens 9119416
+  750 reviews, input tokens 9453035
+done: 750 reviews, input tokens 9453035 (about $0.397), errors 0

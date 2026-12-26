@@ -1,0 +1,706 @@
+{
+ "C1 defects": [
+  {
+   "id": "a281795:pushdown_unnest.cpp:defective",
+   "blamed_by": "1697c95e92ef830efc6e1cf6101874981ca9fac9",
+   "recorded_fix": "1697c95e92ef830efc6e1cf6101874981ca9fac9",
+   "input_identical": true,
+   "why": null
+  },
+  {
+   "id": "f186273:benchmark_runner.cpp:defective",
+   "blamed_by": "5d4aa0017509915ef22bc8a2020c18f47f20c856",
+   "recorded_fix": "5d4aa0017509915ef22bc8a2020c18f47f20c856",
+   "input_identical": true,
+   "why": null
+  },
+  {
+   "id": "c5e4f10:buffer_pool.cpp:defective",
+   "blamed_by": "4b18406e209a864ff1e8f05441be45bd8bf699a9",
+   "recorded_fix": "4b18406e209a864ff1e8f05441be45bd8bf699a9",
+   "input_identical": true,
+   "why": null
+  },
+  {
+   "id": "54748cd:physical_export.cpp:defective",
+   "blamed_by": "6a2fdbcb5c1dd6be83dc18f6e7697df754592efa",
+   "recorded_fix": "6a2fdbcb5c1dd6be83dc18f6e7697df754592efa",
+   "input_identical": true,
+   "why": null
+  },
+  {
+   "id": "ff3ec03:join_hashtable.hpp:defective",
+   "blamed_by": "17e0b9895f8b9c0c707315904ad8a1e2e2c3e37d",
+   "recorded_fix": "17e0b9895f8b9c0c707315904ad8a1e2e2c3e37d",
+   "input_identical": true,
+   "why": null
+  },
+  {
+   "id": "3fa6df2:transform_pivot_stmt.cpp:defective",
+   "blamed_by": "5bf79fb40dc407b9e695c95b7be8e367d365a1e3",
+   "recorded_fix": "5bf79fb40dc407b9e695c95b7be8e367d365a1e3",
+   "input_identical": true,
+   "why": null
+  },
+  {
+   "id": "edd43a2:header_detection.cpp:defective",
+   "blamed_by": "98372166d7ed18a362f4f1665881fa5517f9a784",
+   "recorded_fix": "98372166d7ed18a362f4f1665881fa5517f9a784",
+   "input_identical": true,
+   "why": null
+  },
+  {
+   "id": "c3b9a09:cardinality_estimator.cpp:defective",
+   "blamed_by": "9aa3352061c112293c07235f292aa8b189de1006",
+   "recorded_fix": "9aa3352061c112293c07235f292aa8b189de1006",
+   "input_identical": true,
+   "why": null
+  },
+  {
+   "id": "0da04be:join_order_optimizer.cpp:defective",
+   "blamed_by": "aeb31b76db3c4b9ba75344143a5d48d0436dbbb1",
+   "recorded_fix": "aeb31b76db3c4b9ba75344143a5d48d0436dbbb1",
+   "input_identical": true,
+   "why": null
+  },
+  {
+   "id": "532f2a8:query_relation.cpp:defective",
+   "blamed_by": "c00242d0eef844eae9c4980c8d0ec0d39d01db82",
+   "recorded_fix": "c00242d0eef844eae9c4980c8d0ec0d39d01db82",
+   "input_identical": true,
+   "why": null
+  },
+  {
+   "id": "39448b8:buffered_csv_reader.cpp:defective",
+   "blamed_by": "5866dbc0e1e936a44d9b8b2be9c63d1394615459",
+   "recorded_fix": "5866dbc0e1e936a44d9b8b2be9c63d1394615459",
+   "input_identical": true,
+   "why": null
+  },
+  {
+   "id": "4338e8c:bind_columnref_expression.cpp:defective",
+   "blamed_by": "268c116d2d9b15d5d83441c71562ed8a40a1bceb",
+   "recorded_fix": "268c116d2d9b15d5d83441c71562ed8a40a1bceb",
+   "input_identical": true,
+   "why": null
+  },
+  {
+   "id": "3438ec0:tpce.cpp:defective",
+   "blamed_by": "ea9eb528a1b50cd5ea89dd07508b6d0f759bed7a",
+   "recorded_fix": "ea9eb528a1b50cd5ea89dd07508b6d0f759bed7a",
+   "input_identical": true,
+   "why": null
+  },
+  {
+   "id": "901dc67:column_reader.cpp:defective",
+   "blamed_by": "49214b44c8c4bbdc87bf21c72055540b8bf7291a",
+   "recorded_fix": "49214b44c8c4bbdc87bf21c72055540b8bf7291a",
+   "input_identical": true,
+   "why": null
+  },
+  {
+   "id": "cc467b8:vector_hash.cpp:defective",
+   "blamed_by": "6898f7c30d70b0489f89d0ad5fdfd82ab6d368e1",
+   "recorded_fix": "6898f7c30d70b0489f89d0ad5fdfd82ab6d368e1",
+   "input_identical": true,
+   "why": null
+  },
+  {
+   "id": "203cef6:tree_node_settings.cpp:defective",
+   "blamed_by": "5816a4df4d5938081921f5a4e6f7bc2bb12c1bce",
+   "recorded_fix": "5816a4df4d5938081921f5a4e6f7bc2bb12c1bce",
+   "input_identical": true,
+   "why": null
+  },
+  {
+   "id": "229c83e:arithmetic_simplification.cpp:defective",
+   "blamed_by": "12858973d216f237f76df6900f83bc379de637fc",
+   "recorded_fix": "12858973d216f237f76df6900f83bc379de637fc",
+   "input_identical": true,
+   "why": null
+  },
+  {
+   "id": "d559c92:wal_replay.cpp:defective",
+   "blamed_by": "3a5c148417a589eb4b2c92482980c2de51d51e43",
+   "recorded_fix": "3a5c148417a589eb4b2c92482980c2de51d51e43",
+   "input_identical": true,
+   "why": null
+  },
+  {
+   "id": "0843530:parquet-extension.cpp:defective",
+   "blamed_by": "b2aa53124ea634435e58a2797b8d35c66b04c89e",
+   "recorded_fix": "b2aa53124ea634435e58a2797b8d35c66b04c89e",
+   "input_identical": true,
+   "why": null
+  },
+  {
+   "id": "0b799d2:bind_lambda.cpp:defective",
+   "blamed_by": "d62d1f4ef3dee14d94e1d817534a0b23fa702c84",
+   "recorded_fix": "d62d1f4ef3dee14d94e1d817534a0b23fa702c84",
+   "input_identical": true,
+   "why": null
+  },
+  {
+   "id": "4036d31:physical_order.cpp:defective",
+   "blamed_by": "a998edb557d6ca749f5e366ca6d41a5511b70367",
+   "recorded_fix": "a998edb557d6ca749f5e366ca6d41a5511b70367",
+   "input_identical": true,
+   "why": null
+  },
+  {
+   "id": "1e0addd:late_materialization.cpp:defective",
+   "blamed_by": "36c1d4beb93f0be61d040d5afe7b28118c6bef9b",
+   "recorded_fix": "36c1d4beb93f0be61d040d5afe7b28118c6bef9b",
+   "input_identical": true,
+   "why": null
+  },
+  {
+   "id": "45fd82e:map.cpp:defective",
+   "blamed_by": "88d0a18b4af06e7fbaca0c191aeba732b15edbb1",
+   "recorded_fix": "88d0a18b4af06e7fbaca0c191aeba732b15edbb1",
+   "input_identical": true,
+   "why": null
+  },
+  {
+   "id": "d996c08:csv_buffer.cpp:defective",
+   "blamed_by": "3fdf469f191372f6932f41cb070532154ae32162",
+   "recorded_fix": "3fdf469f191372f6932f41cb070532154ae32162",
+   "input_identical": true,
+   "why": null
+  },
+  {
+   "id": "96b3614:write_overflow_strings_to_disk.cpp:defective",
+   "blamed_by": "f485b1aa59b7a5b81109ce12382537cf86f0056b",
+   "recorded_fix": "f485b1aa59b7a5b81109ce12382537cf86f0056b",
+   "input_identical": true,
+   "why": null
+  },
+  {
+   "id": "4b72550:map.hpp:defective",
+   "blamed_by": "1b95a7220b26fbb4ce8926edaf8425f7ce18ca5c",
+   "recorded_fix": "1b95a7220b26fbb4ce8926edaf8425f7ce18ca5c",
+   "input_identical": true,
+   "why": null
+  },
+  {
+   "id": "6031267:list_column_data.cpp:defective",
+   "blamed_by": "17e6a7da9065d20cb6f1208a9131d4625515e0a4",
+   "recorded_fix": "f4f196c04d6c4a2b192a2d8bfc667696bb3d6784",
+   "input_identical": true,
+   "why": null
+  },
+  {
+   "id": "190aefb:strftime_format.cpp:defective",
+   "blamed_by": "e7a84be39cfc2b8c953f4fe60dac431c874b8ce0",
+   "recorded_fix": "e7a84be39cfc2b8c953f4fe60dac431c874b8ce0",
+   "input_identical": true,
+   "why": null
+  },
+  {
+   "id": "2be6c06:data_chunk.cpp:defective",
+   "blamed_by": "d4bc1ae06c6b8cb4f1563f9eb5213272172242fe",
+   "recorded_fix": "d4bc1ae06c6b8cb4f1563f9eb5213272172242fe",
+   "input_identical": true,
+   "why": null
+  },
+  {
+   "id": "1d5a1b1:join_hashtable.cpp:defective",
+   "blamed_by": "860865a1ecd70513401a957f2046735ad43aaafa",
+   "recorded_fix": "860865a1ecd70513401a957f2046735ad43aaafa",
+   "input_identical": true,
+   "why": null
+  },
+  {
+   "id": "4ab6382:plan_aggregate.cpp:defective",
+   "blamed_by": "22ce4a7a4b64cf917d4bf261a788e59d6e7d5861",
+   "recorded_fix": "22ce4a7a4b64cf917d4bf261a788e59d6e7d5861",
+   "input_identical": true,
+   "why": null
+  },
+  {
+   "id": "b9fe180:variant_utils.cpp:defective",
+   "blamed_by": "65ff6db8374fe1f76bcb48b7c27fcea82b2182e2",
+   "recorded_fix": "65ff6db8374fe1f76bcb48b7c27fcea82b2182e2",
+   "input_identical": true,
+   "why": null
+  },
+  {
+   "id": "894fc64:schema_catalog_entry.cpp:defective",
+   "blamed_by": "4276a9c351c8a4013a5c2b77d26226d6543e09f4",
+   "recorded_fix": "4276a9c351c8a4013a5c2b77d26226d6543e09f4",
+   "input_identical": true,
+   "why": null
+  },
+  {
+   "id": "0993a06:bind_table_function.cpp:defective",
+   "blamed_by": "1b95a7220b26fbb4ce8926edaf8425f7ce18ca5c",
+   "recorded_fix": "1b95a7220b26fbb4ce8926edaf8425f7ce18ca5c",
+   "input_identical": true,
+   "why": null
+  },
+  {
+   "id": "d17fc74:timestamp.cpp:defective",
+   "blamed_by": "9004743ea4439bd68d6ed35ff7c5437b7efcdf5a",
+   "recorded_fix": "9004743ea4439bd68d6ed35ff7c5437b7efcdf5a",
+   "input_identical": true,
+   "why": null
+  },
+  {
+   "id": "6d451d0:substring.cpp:defective",
+   "blamed_by": "b703ad2d0b81af92e1ed054de5929ae40e87195e",
+   "recorded_fix": "b703ad2d0b81af92e1ed054de5929ae40e87195e",
+   "input_identical": true,
+   "why": null
+  },
+  {
+   "id": "94a1b5d:test_helpers.cpp:defective",
+   "blamed_by": "600cb2029d25b7cefe4b9a50d27e00af9bd4a150",
+   "recorded_fix": "600cb2029d25b7cefe4b9a50d27e00af9bd4a150",
+   "input_identical": true,
+   "why": null
+  },
+  {
+   "id": "2691950:join_hashtable.cpp:defective",
+   "blamed_by": "9c8c1cae5e45a88d6d3fa47ac149291814004e2f",
+   "recorded_fix": "9c8c1cae5e45a88d6d3fa47ac149291814004e2f",
+   "input_identical": true,
+   "why": null
+  },
+  {
+   "id": "664b6f9:bind_columnref_expression.cpp:defective",
+   "blamed_by": "7789fc4d5171fa91229c0268e42c5f3c4e64a6c6",
+   "recorded_fix": "7789fc4d5171fa91229c0268e42c5f3c4e64a6c6",
+   "input_identical": true,
+   "why": null
+  },
+  {
+   "id": "62a5a49:catalog.cpp:defective",
+   "blamed_by": "4c0808f22442c71b4c71f82a832c2b78b4f49e9c",
+   "recorded_fix": "4c0808f22442c71b4c71f82a832c2b78b4f49e9c",
+   "input_identical": true,
+   "why": null
+  },
+  {
+   "id": "02bb453:string_uncompressed.hpp:defective",
+   "blamed_by": "0141977c87c73a5848f114ed3ea98813eb8673ff",
+   "recorded_fix": "0141977c87c73a5848f114ed3ea98813eb8673ff",
+   "input_identical": true,
+   "why": null
+  },
+  {
+   "id": "060ae96:sf1.cpp:defective",
+   "blamed_by": "f86af78feac553810f9876a746073f04d7feaa6e",
+   "recorded_fix": "f86af78feac553810f9876a746073f04d7feaa6e",
+   "input_identical": true,
+   "why": null
+  },
+  {
+   "id": "eca038b:bind_operator_expression.cpp:defective",
+   "blamed_by": "0dd30962b69fd1c7d6c9293215d72d4bbb027c57",
+   "recorded_fix": "0dd30962b69fd1c7d6c9293215d72d4bbb027c57",
+   "input_identical": true,
+   "why": null
+  },
+  {
+   "id": "5907ebe:block_iterator.hpp:defective",
+   "blamed_by": "d624835df4dd5a4529ecb6919bed0154553f40c8",
+   "recorded_fix": "d624835df4dd5a4529ecb6919bed0154553f40c8",
+   "input_identical": true,
+   "why": null
+  },
+  {
+   "id": "9d980bc:single_thread_ptr.hpp:defective",
+   "blamed_by": "1f4444e1506cd44af2c69c54eac0e7197e5fde6a",
+   "recorded_fix": "1f4444e1506cd44af2c69c54eac0e7197e5fde6a",
+   "input_identical": true,
+   "why": null
+  },
+  {
+   "id": "1a09169:string_uncompressed.hpp:defective",
+   "blamed_by": "d7d21e75756f47926dcf5fef8754201db6c0e3dc",
+   "recorded_fix": "d7d21e75756f47926dcf5fef8754201db6c0e3dc",
+   "input_identical": true,
+   "why": null
+  },
+  {
+   "id": "1eb6676:variant_stats.hpp:defective",
+   "blamed_by": "560020264b4544406597dc6fd15d541dfede3d8d",
+   "recorded_fix": "560020264b4544406597dc6fd15d541dfede3d8d",
+   "input_identical": true,
+   "why": null
+  },
+  {
+   "id": "6891133:undo_buffer.cpp:defective",
+   "blamed_by": "cffc573a1c36e991e4d93575620fd5eb72dd72a0",
+   "recorded_fix": "cffc573a1c36e991e4d93575620fd5eb72dd72a0",
+   "input_identical": true,
+   "why": null
+  },
+  {
+   "id": "0b48e8b:duckdb_python.cpp:defective",
+   "blamed_by": "cedf943b3eb93216215ee91fac15455dfee85d8a",
+   "recorded_fix": "cedf943b3eb93216215ee91fac15455dfee85d8a",
+   "input_identical": true,
+   "why": null
+  },
+  {
+   "id": "56edde2:column_reader.cpp:defective",
+   "blamed_by": "f667391a15957fb44d71b03c4025c39812630b7d",
+   "recorded_fix": "f667391a15957fb44d71b03c4025c39812630b7d",
+   "input_identical": true,
+   "why": null
+  }
+ ],
+ "C2 matched clean": [
+  {
+   "id": "d0c91da:atomic_ptr.hpp:clean",
+   "blamed_by": null,
+   "recorded_fix": null,
+   "input_identical": true,
+   "why": null
+  },
+  {
+   "id": "caa8759:random_functions.hpp:clean",
+   "blamed_by": null,
+   "recorded_fix": null,
+   "input_identical": true,
+   "why": null
+  },
+  {
+   "id": "c3772a3:uhugeint.cpp:clean",
+   "blamed_by": null,
+   "recorded_fix": null,
+   "input_identical": true,
+   "why": null
+  },
+  {
+   "id": "55f8b70:thread_pin_mode.hpp:clean",
+   "blamed_by": null,
+   "recorded_fix": null,
+   "input_identical": true,
+   "why": null
+  },
+  {
+   "id": "5874a8f:system_functions.hpp:clean",
+   "blamed_by": null,
+   "recorded_fix": null,
+   "input_identical": true,
+   "why": null
+  },
+  {
+   "id": "2628e6f:client_context.cpp:clean",
+   "blamed_by": null,
+   "recorded_fix": null,
+   "input_identical": true,
+   "why": null
+  },
+  {
+   "id": "5b847f1:attach_statement.hpp:clean",
+   "blamed_by": null,
+   "recorded_fix": null,
+   "input_identical": true,
+   "why": null
+  },
+  {
+   "id": "8ceeb7e:physical_perfecthash_aggregate.hpp:clean",
+   "blamed_by": null,
+   "recorded_fix": null,
+   "input_identical": true,
+   "why": null
+  },
+  {
+   "id": "b49d817:list.hpp:clean",
+   "blamed_by": null,
+   "recorded_fix": null,
+   "input_identical": true,
+   "why": null
+  },
+  {
+   "id": "980653e:string_util.cpp:clean",
+   "blamed_by": null,
+   "recorded_fix": null,
+   "input_identical": true,
+   "why": null
+  },
+  {
+   "id": "61acc10:physical_join.cpp:clean",
+   "blamed_by": null,
+   "recorded_fix": null,
+   "input_identical": true,
+   "why": null
+  },
+  {
+   "id": "88bd993:date.cpp:clean",
+   "blamed_by": null,
+   "recorded_fix": null,
+   "input_identical": true,
+   "why": null
+  },
+  {
+   "id": "f21473f:flag_buffer.cpp:clean",
+   "blamed_by": null,
+   "recorded_fix": null,
+   "input_identical": true,
+   "why": null
+  },
+  {
+   "id": "f2cfeba:arrow.hpp:clean",
+   "blamed_by": null,
+   "recorded_fix": null,
+   "input_identical": true,
+   "why": null
+  },
+  {
+   "id": "52f3db3:sample_options.cpp:clean",
+   "blamed_by": null,
+   "recorded_fix": null,
+   "input_identical": true,
+   "why": null
+  },
+  {
+   "id": "9ddef36:pipeline_finish_event.cpp:clean",
+   "blamed_by": null,
+   "recorded_fix": null,
+   "input_identical": true,
+   "why": null
+  },
+  {
+   "id": "1989708:column_count_scanner.cpp:clean",
+   "blamed_by": null,
+   "recorded_fix": null,
+   "input_identical": true,
+   "why": null
+  },
+  {
+   "id": "b258607:bind_statement_node.cpp:clean",
+   "blamed_by": null,
+   "recorded_fix": null,
+   "input_identical": true,
+   "why": null
+  },
+  {
+   "id": "b001d09:tuple_data_allocator.hpp:clean",
+   "blamed_by": null,
+   "recorded_fix": null,
+   "input_identical": true,
+   "why": null
+  },
+  {
+   "id": "bc24365:arena_ptr.hpp:clean",
+   "blamed_by": null,
+   "recorded_fix": null,
+   "input_identical": true,
+   "why": null
+  },
+  {
+   "id": "591f090:parquet_rle_bp_encoder.hpp:clean",
+   "blamed_by": null,
+   "recorded_fix": null,
+   "input_identical": true,
+   "why": null
+  },
+  {
+   "id": "7f75f55:join_type.cpp:clean",
+   "blamed_by": null,
+   "recorded_fix": null,
+   "input_identical": true,
+   "why": null
+  },
+  {
+   "id": "a5a0ce4:distinct_aggregate_optimizer.hpp:clean",
+   "blamed_by": null,
+   "recorded_fix": null,
+   "input_identical": true,
+   "why": null
+  },
+  {
+   "id": "0cfb853:to_variant.hpp:clean",
+   "blamed_by": null,
+   "recorded_fix": null,
+   "input_identical": true,
+   "why": null
+  },
+  {
+   "id": "446646f:parquet_writer.cpp:clean",
+   "blamed_by": null,
+   "recorded_fix": null,
+   "input_identical": true,
+   "why": null
+  },
+  {
+   "id": "cf437cc:execute_function.cpp:clean",
+   "blamed_by": null,
+   "recorded_fix": null,
+   "input_identical": true,
+   "why": null
+  },
+  {
+   "id": "25bd61c:enum_util.cpp:clean",
+   "blamed_by": null,
+   "recorded_fix": null,
+   "input_identical": true,
+   "why": null
+  },
+  {
+   "id": "9705c45:plan_enumerator.cpp:clean",
+   "blamed_by": null,
+   "recorded_fix": null,
+   "input_identical": true,
+   "why": null
+  },
+  {
+   "id": "1f883fa:exception_format_value.hpp:clean",
+   "blamed_by": null,
+   "recorded_fix": null,
+   "input_identical": true,
+   "why": null
+  },
+  {
+   "id": "a3fe9bb:prepared_statement_mode.hpp:clean",
+   "blamed_by": null,
+   "recorded_fix": null,
+   "input_identical": true,
+   "why": null
+  },
+  {
+   "id": "35d3d86:cgroups.cpp:clean",
+   "blamed_by": null,
+   "recorded_fix": null,
+   "input_identical": true,
+   "why": null
+  },
+  {
+   "id": "248f816:sqllogic_command.hpp:clean",
+   "blamed_by": null,
+   "recorded_fix": null,
+   "input_identical": true,
+   "why": null
+  },
+  {
+   "id": "a153027:catalog_type.cpp:clean",
+   "blamed_by": null,
+   "recorded_fix": null,
+   "input_identical": true,
+   "why": null
+  },
+  {
+   "id": "d0c623a:delta_binary_packed_decoder.hpp:clean",
+   "blamed_by": null,
+   "recorded_fix": null,
+   "input_identical": true,
+   "why": null
+  },
+  {
+   "id": "d20ce95:physical_create_view.cpp:clean",
+   "blamed_by": null,
+   "recorded_fix": null,
+   "input_identical": true,
+   "why": null
+  },
+  {
+   "id": "f4e8f8c:sqllogic_test_runner.cpp:clean",
+   "blamed_by": null,
+   "recorded_fix": null,
+   "input_identical": true,
+   "why": null
+  },
+  {
+   "id": "b3de562:parquet_timestamp.cpp:clean",
+   "blamed_by": null,
+   "recorded_fix": null,
+   "input_identical": true,
+   "why": null
+  },
+  {
+   "id": "0137498:enum_util.cpp:clean",
+   "blamed_by": null,
+   "recorded_fix": null,
+   "input_identical": true,
+   "why": null
+  },
+  {
+   "id": "f57dbfd:bind_table_function.cpp:clean",
+   "blamed_by": null,
+   "recorded_fix": null,
+   "input_identical": true,
+   "why": null
+  },
+  {
+   "id": "d207785:helper.hpp:clean",
+   "blamed_by": null,
+   "recorded_fix": null,
+   "input_identical": true,
+   "why": null
+  },
+  {
+   "id": "8001332:geometry_functions.hpp:clean",
+   "blamed_by": null,
+   "recorded_fix": null,
+   "input_identical": true,
+   "why": null
+  },
+  {
+   "id": "dd40e78:copy_option_mode.hpp:clean",
+   "blamed_by": null,
+   "recorded_fix": null,
+   "input_identical": true,
+   "why": null
+  },
+  {
+   "id": "e085f47:linenoise.cpp:clean",
+   "blamed_by": null,
+   "recorded_fix": null,
+   "input_identical": true,
+   "why": null
+  },
+  {
+   "id": "73ae392:collation_type.hpp:clean",
+   "blamed_by": null,
+   "recorded_fix": null,
+   "input_identical": true,
+   "why": null
+  },
+  {
+   "id": "d539834:log_types.cpp:clean",
+   "blamed_by": null,
+   "recorded_fix": null,
+   "input_identical": true,
+   "why": null
+  },
+  {
+   "id": "03fcb6f:test_string_util.cpp:clean",
+   "blamed_by": null,
+   "recorded_fix": null,
+   "input_identical": true,
+   "why": null
+  },
+  {
+   "id": "3794096:vector.cpp:clean",
+   "blamed_by": null,
+   "recorded_fix": null,
+   "input_identical": true,
+   "why": null
+  },
+  {
+   "id": "3b5725f:joinside.hpp:clean",
+   "blamed_by": null,
+   "recorded_fix": null,
+   "input_identical": true,
+   "why": null
+  },
+  {
+   "id": "0cd19a8:bit.cpp:clean",
+   "blamed_by": null,
+   "recorded_fix": null,
+   "input_identical": true,
+   "why": null
+  },
+  {
+   "id": "a1897c3:create_sort_key.hpp:clean",
+   "blamed_by": null,
+   "recorded_fix": null,
+   "input_identical": true,
+   "why": null
+  }
+ ]
+}

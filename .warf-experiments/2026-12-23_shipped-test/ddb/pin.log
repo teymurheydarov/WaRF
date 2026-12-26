@@ -1,0 +1,11 @@
+ddb: target 9021 fixes (stored list); 502 first-parent commits
+  234dae7306 2026-11-04T09:15:34Z: 8958 fixes
+  af6b1907b1 2026-11-09T17:13:16Z: 8990 fixes
+  5b97627c8e 2026-11-11T19:37:59Z: 9006 fixes
+  7aa2df86be 2026-11-12T19:10:16Z: 9014 fixes
+  e2f9f75da6 2026-11-13T10:37:45Z: 9018 fixes
+  e6626e3a2a 2026-11-13T15:33:27Z: 9020 fixes
+  8f86e172a5 2026-11-13T19:04:39Z: 9021 fixes
+  ea85f00684 2026-11-13T19:43:08Z: 9021 fixes
+  b678afa97b 2026-11-13T20:22:35Z: 9021 fixes
+REF b678afa97b529d5856731e115e31542a72d2d978: its fixes are the November fixes (9021)

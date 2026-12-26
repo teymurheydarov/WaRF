@@ -1,0 +1,4 @@
+REF 06b51c8bf742e505b0daf1f765e033e66b57e0b6: 4457 fixes (166 reverted commits); fix index over 1140 C++ paths, checked on 200 fixes; 476 C++ renames
+C1 defects: blamed 50/50 (by the recorded fix 45); input byte-identical 50/50
+C2 matched clean: blamed 0/50 (by the recorded fix 0); input byte-identical 50/50
+C1 PASS; C2 PASS; inputs PASS

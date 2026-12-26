@@ -1,0 +1,706 @@
+{
+ "C1 defects": [
+  {
+   "id": "9ae00b8:sceIo.cpp:defective",
+   "blamed_by": "f53eb4ae0d6e3a828a1e4e4132b1bd6d4ab96dec",
+   "recorded_fix": "f53eb4ae0d6e3a828a1e4e4132b1bd6d4ab96dec",
+   "input_identical": true,
+   "why": null
+  },
+  {
+   "id": "d99c9fb:MemArena.cpp:defective",
+   "blamed_by": "a9eb6cf4a49a12953f63439e0dc4a737054b27fb",
+   "recorded_fix": "a9eb6cf4a49a12953f63439e0dc4a737054b27fb",
+   "input_identical": true,
+   "why": null
+  },
+  {
+   "id": "5351c9d:GLQueueRunner.cpp:defective",
+   "blamed_by": "0fe4e70aefa60e305777d12e1d09ab4751fef901",
+   "recorded_fix": "0fe4e70aefa60e305777d12e1d09ab4751fef901",
+   "input_identical": true,
+   "why": null
+  },
+  {
+   "id": "44e2a69:StateMapping.cpp:defective",
+   "blamed_by": "6a1b6407fdd9e7373b430f5be854f1d900071636",
+   "recorded_fix": "b36782a0646d8b39ac87da8ea6bcd94043cf532c",
+   "input_identical": true,
+   "why": null
+  },
+  {
+   "id": "2d7b58d:ArmCPUDetect.cpp:defective",
+   "blamed_by": "a8a8223c0694fc0a18311320dc05d69897a55320",
+   "recorded_fix": "a8a8223c0694fc0a18311320dc05d69897a55320",
+   "input_identical": true,
+   "why": null
+  },
+  {
+   "id": "171629b:Framebuffer.cpp:defective",
+   "blamed_by": "5fd0adcb6ab4f1dc4e3f367694efb3c8c2cfa493",
+   "recorded_fix": "5fd0adcb6ab4f1dc4e3f367694efb3c8c2cfa493",
+   "input_identical": true,
+   "why": null
+  },
+  {
+   "id": "0e978ba:InstallZipScreen.cpp:defective",
+   "blamed_by": "a461dbeecb557af2f99413873595275c585e7e37",
+   "recorded_fix": "a461dbeecb557af2f99413873595275c585e7e37",
+   "input_identical": true,
+   "why": null
+  },
+  {
+   "id": "267bf97:CPUDetect.cpp:defective",
+   "blamed_by": "0282b505b0e03955f8501f0af56b3382f5cc9d8a",
+   "recorded_fix": "0282b505b0e03955f8501f0af56b3382f5cc9d8a",
+   "input_identical": true,
+   "why": null
+  },
+  {
+   "id": "80953ac:PSPOskDialog.cpp:defective",
+   "blamed_by": "40b1c6298a09289042667afd00192ca5fa028c6a",
+   "recorded_fix": "83373b8d87ba252a7f9e789a110f32a41bdba1cd",
+   "input_identical": true,
+   "why": null
+  },
+  {
+   "id": "4395da7:TouchControlLayoutScreen.cpp:defective",
+   "blamed_by": "b69cdea29ea516a5b767ada32fc97ddee220bcf7",
+   "recorded_fix": "b69cdea29ea516a5b767ada32fc97ddee220bcf7",
+   "input_identical": true,
+   "why": null
+  },
+  {
+   "id": "b626dac:TextureCache.cpp:defective",
+   "blamed_by": "2c0df8db79db7e99e5281254c198bcd92675e197",
+   "recorded_fix": "2c0df8db79db7e99e5281254c198bcd92675e197",
+   "input_identical": true,
+   "why": null
+  },
+  {
+   "id": "8ab627d:DirectoryFileSystem.cpp:defective",
+   "blamed_by": "b3c2252b28dc2da546a42f97875a8da0cec5fede",
+   "recorded_fix": "b3c2252b28dc2da546a42f97875a8da0cec5fede",
+   "input_identical": true,
+   "why": null
+  },
+  {
+   "id": "2822ce2:TransformPipeline.cpp:defective",
+   "blamed_by": "a74af8f3727b0e82079dc098921e0e96112acad8",
+   "recorded_fix": "a74af8f3727b0e82079dc098921e0e96112acad8",
+   "input_identical": true,
+   "why": null
+  },
+  {
+   "id": "47039b4:AssetReader.cpp:defective",
+   "blamed_by": "0cd7af44f10a9bff15c5decdf37f7624b33af913",
+   "recorded_fix": "0cd7af44f10a9bff15c5decdf37f7624b33af913",
+   "input_identical": true,
+   "why": null
+  },
+  {
+   "id": "bb5fce6:main.cpp:defective",
+   "blamed_by": "85d896b9539cb1a6717ac66a40ed7641ff6b5a02",
+   "recorded_fix": "85d896b9539cb1a6717ac66a40ed7641ff6b5a02",
+   "input_identical": true,
+   "why": null
+  },
+  {
+   "id": "048afb6:Config.cpp:defective",
+   "blamed_by": "404594da57216e63b819eed1f566e38ca2a27827",
+   "recorded_fix": "404594da57216e63b819eed1f566e38ca2a27827",
+   "input_identical": true,
+   "why": null
+  },
+  {
+   "id": "e785662:FileUtil.cpp:defective",
+   "blamed_by": "71839414ca06ee77cab9960f284d000e602ce29d",
+   "recorded_fix": "71839414ca06ee77cab9960f284d000e602ce29d",
+   "input_identical": true,
+   "why": null
+  },
+  {
+   "id": "622aeaa:EmuScreen.cpp:defective",
+   "blamed_by": "53ebba4a3eabbc95ae20c2cb8a5ed7c9e7a6e6b1",
+   "recorded_fix": "d6b109b1155c0f0a603f70ff6d61c3db393dec14",
+   "input_identical": true,
+   "why": null
+  },
+  {
+   "id": "6eb7f94:CompVFPU.cpp:defective",
+   "blamed_by": "c0d7c5e9587b317c346a01347562169785f6a62a",
+   "recorded_fix": "c0d7c5e9587b317c346a01347562169785f6a62a",
+   "input_identical": true,
+   "why": null
+  },
+  {
+   "id": "3188c00:dx_state.h:defective",
+   "blamed_by": "709ea95f5be224153ef2c0b192577d458df9a523",
+   "recorded_fix": "709ea95f5be224153ef2c0b192577d458df9a523",
+   "input_identical": true,
+   "why": null
+  },
+  {
+   "id": "adbe80c:TransformUnit.cpp:defective",
+   "blamed_by": "608fd34b4d5c490250f6d82efac474664159bf2a",
+   "recorded_fix": "608fd34b4d5c490250f6d82efac474664159bf2a",
+   "input_identical": true,
+   "why": null
+  },
+  {
+   "id": "7af15c7:DebugOverlay.cpp:defective",
+   "blamed_by": "480b94f4d2afe1df75c9566cb7628b343d8e929f",
+   "recorded_fix": "480b94f4d2afe1df75c9566cb7628b343d8e929f",
+   "input_identical": true,
+   "why": null
+  },
+  {
+   "id": "eb674b4:DiskCachingFileLoader.cpp:defective",
+   "blamed_by": "41e167f384393586b1e26ffb29bd4292554ebaf4",
+   "recorded_fix": "41e167f384393586b1e26ffb29bd4292554ebaf4",
+   "input_identical": true,
+   "why": null
+  },
+  {
+   "id": "c1427f5:DrawEngineVulkan.h:defective",
+   "blamed_by": "bf2bbd891ce382a386c7970301b130e36bf8b91d",
+   "recorded_fix": "bf2bbd891ce382a386c7970301b130e36bf8b91d",
+   "input_identical": true,
+   "why": null
+  },
+  {
+   "id": "fb24e0e:PpcCompAlu.cpp:defective",
+   "blamed_by": "2ad39d399955d6daecde26b4b421cb5e0bab31c5",
+   "recorded_fix": "2ad39d399955d6daecde26b4b421cb5e0bab31c5",
+   "input_identical": true,
+   "why": null
+  },
+  {
+   "id": "e7c7c5b:System.cpp:defective",
+   "blamed_by": "90c49befd4e918d5a5f7638c23f836844ae065b1",
+   "recorded_fix": "90c49befd4e918d5a5f7638c23f836844ae065b1",
+   "input_identical": true,
+   "why": null
+  },
+  {
+   "id": "2c2d3e5:sceNet.cpp:defective",
+   "blamed_by": "35f11151910a1fa144a992f344aa1619c45957ed",
+   "recorded_fix": "35f11151910a1fa144a992f344aa1619c45957ed",
+   "input_identical": true,
+   "why": null
+  },
+  {
+   "id": "5df4bac:LogManager.cpp:defective",
+   "blamed_by": "19e309c91e37fedf6dd7e525eb27811446371bd5",
+   "recorded_fix": "19e309c91e37fedf6dd7e525eb27811446371bd5",
+   "input_identical": true,
+   "why": null
+  },
+  {
+   "id": "f6ade0f:sceDisplay.cpp:defective",
+   "blamed_by": "2fa0cf040d6172c71238fdeaf2b66d14b7c529f3",
+   "recorded_fix": "2fa0cf040d6172c71238fdeaf2b66d14b7c529f3",
+   "input_identical": true,
+   "why": null
+  },
+  {
+   "id": "0c249f0:KeyMap.cpp:defective",
+   "blamed_by": "4beef2b8774e6957739587609d3c7840b7289f3b",
+   "recorded_fix": "4beef2b8774e6957739587609d3c7840b7289f3b",
+   "input_identical": true,
+   "why": null
+  },
+  {
+   "id": "65ac738:sceKernelThread.cpp:defective",
+   "blamed_by": "a1e69d1c4f067393366a7591cfd9e459863fd9ed",
+   "recorded_fix": "a1e69d1c4f067393366a7591cfd9e459863fd9ed",
+   "input_identical": true,
+   "why": null
+  },
+  {
+   "id": "bfe16fd:EmuScreen.cpp:defective",
+   "blamed_by": "e5339bdaa295d364988f3420104949a0165fe725",
+   "recorded_fix": "e5339bdaa295d364988f3420104949a0165fe725",
+   "input_identical": true,
+   "why": null
+  },
+  {
+   "id": "46f7415:view.cpp:defective",
+   "blamed_by": "fff83ed237576c2132e5240de11963660b3f0315",
+   "recorded_fix": "fff83ed237576c2132e5240de11963660b3f0315",
+   "input_identical": true,
+   "why": null
+  },
+  {
+   "id": "1fb77f5:StateMapping.cpp:defective",
+   "blamed_by": "ecf43c7ea96b0058e98bb8f902d956638100d648",
+   "recorded_fix": "ecf43c7ea96b0058e98bb8f902d956638100d648",
+   "input_identical": true,
+   "why": null
+  },
+  {
+   "id": "c6680e2:MenuScreens.cpp:defective",
+   "blamed_by": "238a5679e491ba54b15a6c9838fa23a56049528a",
+   "recorded_fix": "b3c8614fe8aad3126b4730771c822f9702bc014c",
+   "input_identical": true,
+   "why": null
+  },
+  {
+   "id": "8104a4a:sceKernelThread.cpp:defective",
+   "blamed_by": "5a501bb5ff55ef59ad3bd7e5727e653954d3ced2",
+   "recorded_fix": "5a501bb5ff55ef59ad3bd7e5727e653954d3ced2",
+   "input_identical": true,
+   "why": null
+  },
+  {
+   "id": "b12bc54:sceKernelThread.cpp:defective",
+   "blamed_by": "acdd14f0d42eb87e3a5902fe563b755c4176501f",
+   "recorded_fix": "acdd14f0d42eb87e3a5902fe563b755c4176501f",
+   "input_identical": true,
+   "why": null
+  },
+  {
+   "id": "dfb91d4:GPUCommon.cpp:defective",
+   "blamed_by": "520453a5bd27ac606866fc6c167ce6ae0c4daefd",
+   "recorded_fix": "520453a5bd27ac606866fc6c167ce6ae0c4daefd",
+   "input_identical": true,
+   "why": null
+  },
+  {
+   "id": "b94ad12:TextureCacheDX9.cpp:defective",
+   "blamed_by": "95aec3ac76720701619611153e7623db5c5a2362",
+   "recorded_fix": "95aec3ac76720701619611153e7623db5c5a2362",
+   "input_identical": true,
+   "why": null
+  },
+  {
+   "id": "260d7d3:WindowsHost.cpp:defective",
+   "blamed_by": "a953655e80effb6fb79a57b785f5e151de622a28",
+   "recorded_fix": "a953655e80effb6fb79a57b785f5e151de622a28",
+   "input_identical": true,
+   "why": null
+  },
+  {
+   "id": "cee45d0:EmuScreen.cpp:defective",
+   "blamed_by": "47dae8c004538b1155138fb33a9cbfd6de2b0fb0",
+   "recorded_fix": "47dae8c004538b1155138fb33a9cbfd6de2b0fb0",
+   "input_identical": true,
+   "why": null
+  },
+  {
+   "id": "10f69ed:__sceAudio.cpp:defective",
+   "blamed_by": "2f394fb7ed35454dc9fe84db606309e9b43f84a3",
+   "recorded_fix": "2f394fb7ed35454dc9fe84db606309e9b43f84a3",
+   "input_identical": true,
+   "why": null
+  },
+  {
+   "id": "f3ba8fb:PostShader.cpp:defective",
+   "blamed_by": "6acbd1f9e3bbd430caf833c8f3d7fc21745ca40b",
+   "recorded_fix": "6acbd1f9e3bbd430caf833c8f3d7fc21745ca40b",
+   "input_identical": true,
+   "why": null
+  },
+  {
+   "id": "18e6da2:sceUmd.cpp:defective",
+   "blamed_by": "1f602477495bf4da31ccd1d5c970e2ff3c7ddaa5",
+   "recorded_fix": "1f602477495bf4da31ccd1d5c970e2ff3c7ddaa5",
+   "input_identical": true,
+   "why": null
+  },
+  {
+   "id": "d09a699:PSPOskDialog.cpp:defective",
+   "blamed_by": "9d7183dfa000e660ada3668b36c7d5e10437d5ad",
+   "recorded_fix": "9d7183dfa000e660ada3668b36c7d5e10437d5ad",
+   "input_identical": true,
+   "why": null
+  },
+  {
+   "id": "5120a6e:WndMainWindow.cpp:defective",
+   "blamed_by": "afea54f3dcfd3d9fb535bb0f9e56ecf517d7302a",
+   "recorded_fix": "afea54f3dcfd3d9fb535bb0f9e56ecf517d7302a",
+   "input_identical": true,
+   "why": null
+  },
+  {
+   "id": "474e7ac:Core.cpp:defective",
+   "blamed_by": "6adf8cabaef8f1becf9f2b9231f75cc79a0c0f4f",
+   "recorded_fix": "6adf8cabaef8f1becf9f2b9231f75cc79a0c0f4f",
+   "input_identical": true,
+   "why": null
+  },
+  {
+   "id": "60e831b:PSPOskDialog.cpp:defective",
+   "blamed_by": "4bc06562d63acc6128c8f6299fb734aa14b04120",
+   "recorded_fix": "64d8763d0a5c8244e649764fb76a88863ec3f7dd",
+   "input_identical": true,
+   "why": null
+  },
+  {
+   "id": "0a880b0:GLES_GPU.cpp:defective",
+   "blamed_by": "ba5d88e9d63078fec59163c25187e96faaf7ee01",
+   "recorded_fix": "ba5d88e9d63078fec59163c25187e96faaf7ee01",
+   "input_identical": true,
+   "why": null
+  },
+  {
+   "id": "0931f78:draw_text.cpp:defective",
+   "blamed_by": "b505648c9920659868fff62aba64d68d06895a5b",
+   "recorded_fix": "b505648c9920659868fff62aba64d68d06895a5b",
+   "input_identical": true,
+   "why": null
+  }
+ ],
+ "C2 matched clean": [
+  {
+   "id": "1aac569:SasAudio.cpp:clean",
+   "blamed_by": null,
+   "recorded_fix": null,
+   "input_identical": true,
+   "why": null
+  },
+  {
+   "id": "78eaa8c:GLRenderManager.h:clean",
+   "blamed_by": null,
+   "recorded_fix": null,
+   "input_identical": true,
+   "why": null
+  },
+  {
+   "id": "81f7103:sceKernel.h:clean",
+   "blamed_by": null,
+   "recorded_fix": null,
+   "input_identical": true,
+   "why": null
+  },
+  {
+   "id": "7c4b9ba:thin3d_gl.cpp:clean",
+   "blamed_by": null,
+   "recorded_fix": null,
+   "input_identical": true,
+   "why": null
+  },
+  {
+   "id": "9f43010:VertexDecoderRiscV.cpp:clean",
+   "blamed_by": null,
+   "recorded_fix": null,
+   "input_identical": true,
+   "why": null
+  },
+  {
+   "id": "1071d08:sceCtrl.cpp:clean",
+   "blamed_by": null,
+   "recorded_fix": null,
+   "input_identical": true,
+   "why": null
+  },
+  {
+   "id": "e809e39:MIPS.h:clean",
+   "blamed_by": null,
+   "recorded_fix": null,
+   "input_identical": true,
+   "why": null
+  },
+  {
+   "id": "b37d59e:LogBroadcaster.h:clean",
+   "blamed_by": null,
+   "recorded_fix": null,
+   "input_identical": true,
+   "why": null
+  },
+  {
+   "id": "97d9a7f:Arm64IRCompFPU.cpp:clean",
+   "blamed_by": null,
+   "recorded_fix": null,
+   "input_identical": true,
+   "why": null
+  },
+  {
+   "id": "4380bf9:Arm64IRRegCache.cpp:clean",
+   "blamed_by": null,
+   "recorded_fix": null,
+   "input_identical": true,
+   "why": null
+  },
+  {
+   "id": "58adb37:thin3d.cpp:clean",
+   "blamed_by": null,
+   "recorded_fix": null,
+   "input_identical": true,
+   "why": null
+  },
+  {
+   "id": "1407648:VertexDecoderX86.cpp:clean",
+   "blamed_by": null,
+   "recorded_fix": null,
+   "input_identical": true,
+   "why": null
+  },
+  {
+   "id": "6c238e0:ImDebugger.cpp:clean",
+   "blamed_by": null,
+   "recorded_fix": null,
+   "input_identical": true,
+   "why": null
+  },
+  {
+   "id": "5b25041:IRPassSimplify.cpp:clean",
+   "blamed_by": null,
+   "recorded_fix": null,
+   "input_identical": true,
+   "why": null
+  },
+  {
+   "id": "2688415:GPUDriverTestScreen.cpp:clean",
+   "blamed_by": null,
+   "recorded_fix": null,
+   "input_identical": true,
+   "why": null
+  },
+  {
+   "id": "ef04c4f:Serializer.h:clean",
+   "blamed_by": null,
+   "recorded_fix": null,
+   "input_identical": true,
+   "why": null
+  },
+  {
+   "id": "a20c972:DiskCachingFileLoader.cpp:clean",
+   "blamed_by": null,
+   "recorded_fix": null,
+   "input_identical": true,
+   "why": null
+  },
+  {
+   "id": "b7edf75:CtrlDisAsmView.cpp:clean",
+   "blamed_by": null,
+   "recorded_fix": null,
+   "input_identical": true,
+   "why": null
+  },
+  {
+   "id": "832c6aa:DiscordIntegration.cpp:clean",
+   "blamed_by": null,
+   "recorded_fix": null,
+   "input_identical": true,
+   "why": null
+  },
+  {
+   "id": "2e1e11f:PPGeDraw.cpp:clean",
+   "blamed_by": null,
+   "recorded_fix": null,
+   "input_identical": true,
+   "why": null
+  },
+  {
+   "id": "536c050:DinputDevice.cpp:clean",
+   "blamed_by": null,
+   "recorded_fix": null,
+   "input_identical": true,
+   "why": null
+  },
+  {
+   "id": "bafe839:sceIo.cpp:clean",
+   "blamed_by": null,
+   "recorded_fix": null,
+   "input_identical": true,
+   "why": null
+  },
+  {
+   "id": "b58f4a6:proAdhocServer.cpp:clean",
+   "blamed_by": null,
+   "recorded_fix": null,
+   "input_identical": true,
+   "why": null
+  },
+  {
+   "id": "fe83f21:PSPSaveDialog.cpp:clean",
+   "blamed_by": null,
+   "recorded_fix": null,
+   "input_identical": true,
+   "why": null
+  },
+  {
+   "id": "bf06342:x64Emitter.cpp:clean",
+   "blamed_by": null,
+   "recorded_fix": null,
+   "input_identical": true,
+   "why": null
+  },
+  {
+   "id": "6f78f2a:RiscVEmitter.cpp:clean",
+   "blamed_by": null,
+   "recorded_fix": null,
+   "input_identical": true,
+   "why": null
+  },
+  {
+   "id": "a7b7bf7:IRCompVFPU.cpp:clean",
+   "blamed_by": null,
+   "recorded_fix": null,
+   "input_identical": true,
+   "why": null
+  },
+  {
+   "id": "c55db7a:SimpleGLWindow.cpp:clean",
+   "blamed_by": null,
+   "recorded_fix": null,
+   "input_identical": true,
+   "why": null
+  },
+  {
+   "id": "47523a0:PPGeDraw.cpp:clean",
+   "blamed_by": null,
+   "recorded_fix": null,
+   "input_identical": true,
+   "why": null
+  },
+  {
+   "id": "ac456c2:MachineContext.h:clean",
+   "blamed_by": null,
+   "recorded_fix": null,
+   "input_identical": true,
+   "why": null
+  },
+  {
+   "id": "f6aa92d:WindowsHost.cpp:clean",
+   "blamed_by": null,
+   "recorded_fix": null,
+   "input_identical": true,
+   "why": null
+  },
+  {
+   "id": "f936a6e:thin3d_vulkan.cpp:clean",
+   "blamed_by": null,
+   "recorded_fix": null,
+   "input_identical": true,
+   "why": null
+  },
+  {
+   "id": "60515bb:Thunk.cpp:clean",
+   "blamed_by": null,
+   "recorded_fix": null,
+   "input_identical": true,
+   "why": null
+  },
+  {
+   "id": "efa022b:sceMpeg.h:clean",
+   "blamed_by": null,
+   "recorded_fix": null,
+   "input_identical": true,
+   "why": null
+  },
+  {
+   "id": "3cc628b:Misc.h:clean",
+   "blamed_by": null,
+   "recorded_fix": null,
+   "input_identical": true,
+   "why": null
+  },
+  {
+   "id": "3f5206f:GLQueueRunner.cpp:clean",
+   "blamed_by": null,
+   "recorded_fix": null,
+   "input_identical": true,
+   "why": null
+  },
+  {
+   "id": "1d910b8:JitCommon.cpp:clean",
+   "blamed_by": null,
+   "recorded_fix": null,
+   "input_identical": true,
+   "why": null
+  },
+  {
+   "id": "b11858d:IRCompBranch.cpp:clean",
+   "blamed_by": null,
+   "recorded_fix": null,
+   "input_identical": true,
+   "why": null
+  },
+  {
+   "id": "49ec8a2:RiscVEmitter.h:clean",
+   "blamed_by": null,
+   "recorded_fix": null,
+   "input_identical": true,
+   "why": null
+  },
+  {
+   "id": "1b41759:SDLGLGraphicsContext.cpp:clean",
+   "blamed_by": null,
+   "recorded_fix": null,
+   "input_identical": true,
+   "why": null
+  },
+  {
+   "id": "69ff11f:ScrollView.h:clean",
+   "blamed_by": null,
+   "recorded_fix": null,
+   "input_identical": true,
+   "why": null
+  },
+  {
+   "id": "7607280:Arm64IRCompSystem.cpp:clean",
+   "blamed_by": null,
+   "recorded_fix": null,
+   "input_identical": true,
+   "why": null
+  },
+  {
+   "id": "7265183:TestArm64Emitter.cpp:clean",
+   "blamed_by": null,
+   "recorded_fix": null,
+   "input_identical": true,
+   "why": null
+  },
+  {
+   "id": "f2b2f26:FileUtil.cpp:clean",
+   "blamed_by": null,
+   "recorded_fix": null,
+   "input_identical": true,
+   "why": null
+  },
+  {
+   "id": "eb14c87:HTTPClient.cpp:clean",
+   "blamed_by": null,
+   "recorded_fix": null,
+   "input_identical": true,
+   "why": null
+  },
+  {
+   "id": "0ba2d05:x64Emitter.cpp:clean",
+   "blamed_by": null,
+   "recorded_fix": null,
+   "input_identical": true,
+   "why": null
+  },
+  {
+   "id": "53172ef:NativeApp.cpp:clean",
+   "blamed_by": null,
+   "recorded_fix": null,
+   "input_identical": true,
+   "why": null
+  },
+  {
+   "id": "ea21789:sceVaudio.h:clean",
+   "blamed_by": null,
+   "recorded_fix": null,
+   "input_identical": true,
+   "why": null
+  },
+  {
+   "id": "eda4bb2:DepalettizeShaderCommon.cpp:clean",
+   "blamed_by": null,
+   "recorded_fix": null,
+   "input_identical": true,
+   "why": null
+  },
+  {
+   "id": "a71ec1a:PSPNSApplicationDelegate.h:clean",
+   "blamed_by": null,
+   "recorded_fix": null,
+   "input_identical": true,
+   "why": null
+  }
+ ]
+}

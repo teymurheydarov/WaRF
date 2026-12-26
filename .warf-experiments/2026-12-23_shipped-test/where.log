@@ -1,0 +1,16 @@
+training: 144 of 6000 are test files, 18 of them defective
+PANEL3: rdb 77.62, ddb 75.75, pp 75.62, all 76.33
+SEATS: rdb 76.25, ddb 75.25, pp 74.62, all 75.38
+SHIPPED: rdb 72.50, ddb 78.38, pp 78.12, all 76.33
+SHIPPED without the test input (refitted): rdb 77.75, ddb 77.75, pp 77.75, all 77.75
+  test files (119 defective, 110 clean): SHIPPED vs PANEL3 23:54, p 0.000539
+  test files (119 defective, 110 clean): SHIPPED without the test input (refitted) vs PANEL3 18:16, p 0.864
+  other files (1081 defective, 1090 clean): SHIPPED vs PANEL3 125:94, p 0.0424
+  other files (1081 defective, 1090 clean): SHIPPED without the test input (refitted) vs PANEL3 118:86, p 0.0297
+  RocksDB, other files (291 defective, 312 clean): SHIPPED vs PANEL3 30:35, p 0.62
+  RocksDB, other files (291 defective, 312 clean): SHIPPED without the test input (refitted) vs PANEL3 29:31, p 0.897
+  RocksDB, test files (109 defective, 88 clean): SHIPPED vs PANEL3 16:52, p 1.41e-05
+  RocksDB, test files (109 defective, 88 clean): SHIPPED without the test input (refitted) vs PANEL3 14:11, p 0.69
+  DuckDB + PPSSPP (800 defective, 800 clean): SHIPPED vs PANEL3 102:61, p 0.00165
+  DuckDB + PPSSPP (800 defective, 800 clean): SHIPPED without the test input (refitted) vs PANEL3 93:60, p 0.00945
+training projects without the test input, leave-one-out: blender 79.00, krita 75.75, cataclysm 77.95 (with it 78.85, 76.00, 78.05)
