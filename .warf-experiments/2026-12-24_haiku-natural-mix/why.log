@@ -1,0 +1,17 @@
+1. Without labels: Haiku against Jev's own verdict (p > 0.5)
+  all: Jev 2348/588, BA 70.95; Haiku 2609/706, BA 72.65; Haiku ahead by +1.70 pt, 1077:934, p 0.0015
+  large: Jev 1759/441, BA 71.97; Haiku 1830/504, BA 72.10; Haiku ahead by +0.13 pt, 699:691, p 0.85
+  small: Jev 589/147, BA 68.42; Haiku 779/202, BA 74.04; Haiku ahead by +5.62 pt, 378:243, p 6.7e-08
+2. At Haiku's own number of false alarms (one threshold per rule over all projects): defects found
+  PANEL3: 2710 defects at 706 false alarms (Haiku 2609); PANEL-type rule ahead by +1.20 pt, 1069:968, p 0.027
+  Jev alone: 2655 defects at 706 false alarms (Haiku 2609); PANEL-type rule ahead by +0.55 pt, 1063:1017, p 0.32
+  Jev, raw: 2511 defects at 696 false alarms (Haiku 2609); PANEL-type rule ahead by -1.05 pt, 966:1054, p 0.053
+  MOS: 2963 defects at 706 false alarms (Haiku 2609); PANEL-type rule ahead by +4.21 pt, 1275:921, p 4.4e-14
+3. New clean changes that are also in the size-matched sets, asked twice: 
+  38 changes, same verdict 37, approve to reject 1, reject to approve 0
+  defects asked twice: 420, first rejects 275, second rejects 267
+4. WaRF's panel without labels of the project (NO LABELS of the third test: raw answers, clipped, summed)
+  all: panel 3274/1253, BA 74.06; Haiku 72.65; panel ahead by +1.40 pt, 1241:1123, p 0.016
+  large: panel 2399/976, BA 73.72; Haiku 72.10; panel ahead by +1.62 pt, 911:814, p 0.021
+  small: panel 875/277, BA 74.92; Haiku 74.04; panel ahead by +0.88 pt, 330:309, p 0.43
+  control, the third test's own count for the small sets: {"arms": {"PANEL3": {"n": 2400, "caught": 926, "false_alarms": 294, "ba": 76.33333333333331}, "NO LABELS": {"n": 2400, "caught": 875, "false_alarms": 277, "ba": 74.91666666666666}, "SEATS": {"n": 2400, "caught": 918, "false_alarms": 309, "ba": 75.375}, "DIFF": {"n": 2400, "caught": 849, "false_alarms": 327, "ba": 71.75}, "SHUF": {"n": 2400, "caught": 799, "false_alarms": 379, "ba": 67.5}, "SHIPPED": {"n": 2400, "caught": 891, "false_alarms": 259, "ba": 76.33333333333334}}}

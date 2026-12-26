@@ -1,0 +1,74 @@
+control: PANEL3 and MOS reproduce the known counts
+
+Check 4: the last step with one seat and the same diff numbers
+  three seats (MOS) 78.08
+  BOUNDARY   77.44; three seats against it +0.64 (231:177, p 0.0086)  per project +0.6 / +1.1 / -0.4 / +1.6 / +0.0 / +1.8
+  LOCATE     77.68; three seats against it +0.40 (157:123, p 0.048)  per project +0.5 / +0.1 / +0.3 / +0.6 / +0.4 / +0.9
+  CHECKLIST  77.01; three seats against it +1.07 (287:197, p 5e-05)  per project +0.6 / +2.3 / +0.3 / +0.9 / +0.6 / +1.8
+
+Check 5a: how often a REJECT is a real defect, by the share of defective changes in the repository
+  one seat (BOUNDARY)       finds 75.6%, false alarms 26.4%: 6% / 13% / 24% / 42% / 74%  at 2 / 5 / 10 / 20 / 50%
+  PANEL3                    finds 76.5%, false alarms 24.7%: 6% / 14% / 26% / 44% / 76%  at 2 / 5 / 10 / 20 / 50%
+  MOS                       finds 78.2%, false alarms 22.1%: 7% / 16% / 28% / 47% / 78%  at 2 / 5 / 10 / 20 / 50%
+  MOS, one seat (BOUNDARY)  finds 77.6%, false alarms 22.7%: 7% / 15% / 28% / 46% / 77%  at 2 / 5 / 10 / 20 / 50%
+  size and type, no Jev     finds 72.3%, false alarms 23.2%: 6% / 14% / 26% / 44% / 76%  at 2 / 5 / 10 / 20 / 50%
+  Haiku                     finds 62.1%, false alarms 16.8%: 7% / 16% / 29% / 48% / 79%  at 2 / 5 / 10 / 20 / 50%
+
+Check 5b: a person reads only the riskiest changes; share of all defects among them (changes weighted to the defect rate)
+  2% defective, one seat (BOUNDARY)       riskiest 5 / 10 / 20%: 29% / 45% / 67%
+  2% defective, PANEL3                    riskiest 5 / 10 / 20%: 31% / 48% / 69%
+  2% defective, MOS                       riskiest 5 / 10 / 20%: 37% / 54% / 74%
+  2% defective, MOS, one seat (BOUNDARY)  riskiest 5 / 10 / 20%: 36% / 53% / 73%
+  2% defective, size and type, no Jev     riskiest 5 / 10 / 20%: 32% / 47% / 67%
+  2% defective, Haiku                     riskiest 5 / 10 / 20%: 18% / 35% / 63%
+  5% defective, one seat (BOUNDARY)       riskiest 5 / 10 / 20%: 26% / 43% / 65%
+  5% defective, PANEL3                    riskiest 5 / 10 / 20%: 29% / 44% / 66%
+  5% defective, MOS                       riskiest 5 / 10 / 20%: 32% / 51% / 72%
+  5% defective, MOS, one seat (BOUNDARY)  riskiest 5 / 10 / 20%: 31% / 50% / 71%
+  5% defective, size and type, no Jev     riskiest 5 / 10 / 20%: 29% / 44% / 65%
+  5% defective, Haiku                     riskiest 5 / 10 / 20%: 16% / 33% / 63%
+  10% defective, one seat (BOUNDARY)       riskiest 5 / 10 / 20%: 23% / 38% / 60%
+  10% defective, PANEL3                    riskiest 5 / 10 / 20%: 24% / 40% / 62%
+  10% defective, MOS                       riskiest 5 / 10 / 20%: 26% / 45% / 67%
+  10% defective, MOS, one seat (BOUNDARY)  riskiest 5 / 10 / 20%: 26% / 44% / 67%
+  10% defective, size and type, no Jev     riskiest 5 / 10 / 20%: 24% / 39% / 61%
+  10% defective, Haiku                     riskiest 5 / 10 / 20%: 15% / 29% / 58%
+
+Check 5c: at an equal, low share of false alarms, defects found (of 4,200)
+  2.0%: one seat (BOUNDARY) 733, PANEL3 750, MOS 937, MOS, one seat (BOUNDARY) 854, size and type, no Jev 776
+  5.0%: one seat (BOUNDARY) 1318, PANEL3 1405, MOS 1724, MOS, one seat (BOUNDARY) 1653, size and type, no Jev 1410
+  10.0%: one seat (BOUNDARY) 1992, PANEL3 2073, MOS 2405, MOS, one seat (BOUNDARY) 2332, size and type, no Jev 2058
+  16.8%: one seat (BOUNDARY) 2655, PANEL3 2710, MOS 2963, MOS, one seat (BOUNDARY) 2928, size and type, no Jev 2687, Haiku 2609
+
+Check 5d: the same by reading effort: a person reads 5 / 10 / 20% of all changed lines, best risk per line first
+  2% defective, one seat (BOUNDARY)       riskiest first: 11% / 19% / 35%
+  2% defective, one seat (BOUNDARY)       risk per line: 20% / 31% / 48%
+  2% defective, PANEL3                    riskiest first: 11% / 21% / 37%
+  2% defective, PANEL3                    risk per line: 20% / 30% / 48%
+  2% defective, MOS                       riskiest first: 8% / 15% / 31%
+  2% defective, MOS                       risk per line: 22% / 34% / 53%
+  2% defective, MOS, one seat (BOUNDARY)  riskiest first: 7% / 15% / 28%
+  2% defective, MOS, one seat (BOUNDARY)  risk per line: 20% / 34% / 51%
+  2% defective, size and type, no Jev     riskiest first: 4% / 9% / 19%
+  2% defective, size and type, no Jev     risk per line: 12% / 22% / 40%
+  2% defective, Haiku                     riskiest first: 12% / 21% / 40%
+  2% defective, Haiku                     risk per line: 22% / 30% / 46%
+  2% defective, smallest change first    : 9% / 17% / 31%
+  5% defective, one seat (BOUNDARY)       riskiest first: 8% / 16% / 31%
+  5% defective, one seat (BOUNDARY)       risk per line: 20% / 31% / 47%
+  5% defective, PANEL3                    riskiest first: 10% / 17% / 33%
+  5% defective, PANEL3                    risk per line: 21% / 29% / 47%
+  5% defective, MOS                       riskiest first: 5% / 12% / 26%
+  5% defective, MOS                       risk per line: 22% / 35% / 53%
+  5% defective, MOS, one seat (BOUNDARY)  riskiest first: 5% / 11% / 24%
+  5% defective, MOS, one seat (BOUNDARY)  risk per line: 21% / 32% / 51%
+  5% defective, size and type, no Jev     riskiest first: 3% / 7% / 16%
+  5% defective, size and type, no Jev     risk per line: 15% / 25% / 42%
+  5% defective, Haiku                     riskiest first: 8% / 16% / 34%
+  5% defective, Haiku                     risk per line: 22% / 31% / 46%
+  5% defective, smallest change first    : 10% / 18% / 33%
+  5% false alarms, one seat (BOUNDARY) minus one seat: +0.0 points of defects [+0.0, +0.0]
+  5% false alarms, PANEL3 minus one seat: +2.4 points of defects [-0.1, +4.9]
+  5% false alarms, MOS minus one seat: +9.9 points of defects [+6.3, +13.2]
+  5% false alarms, MOS, one seat (BOUNDARY) minus one seat: +7.9 points of defects [+4.8, +10.8]
+  5% false alarms, size and type, no Jev minus one seat: +2.6 points of defects [-1.2, +6.2]

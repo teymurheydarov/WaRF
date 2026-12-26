@@ -1,0 +1,25 @@
+{
+ "haiku_vs_raw": {
+  "u": 1077,
+  "v": 934,
+  "gain": 1.7023809523809523,
+  "p": 0.0015364622096452468
+ },
+ "nolabels": {
+  "caught": 3274,
+  "false_alarms": 1253,
+  "ba": 74.05952380952381
+ },
+ "nolabels_vs_haiku": {
+  "u": 1241,
+  "v": 1123,
+  "gain": 1.4047619047619047,
+  "p": 0.016094074976459267
+ },
+ "defects_at_haikus_false_alarms": {
+  "PANEL3": 2710,
+  "Jev alone": 2655,
+  "Jev, raw": 2511,
+  "MOS": 2963
+ }
+}

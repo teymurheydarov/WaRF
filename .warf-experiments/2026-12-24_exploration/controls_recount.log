@@ -1,0 +1,14 @@
+recount:
+  BOUNDARY with the diff numbers: 6505 of 8400 right, 77.44%
+  MOS against it: +0.64 (231:177, p 0.0086)
+  it against PANEL3: +1.56 (638:507, p 0.00012)
+  LOCATE with the diff numbers: 6525 of 8400 right, 77.68%
+  MOS against it: +0.40 (157:123, p 0.048)
+  it against PANEL3: +1.80 (649:498, p 9.2e-06)
+  CHECKLIST with the diff numbers: 6469 of 8400 right, 77.01%
+  MOS against it: +1.07 (287:197, p 5e-05)
+  it against PANEL3: +1.13 (630:535, p 0.0059)
+  randomly drawn changes: 85 blamed by a later fix, 4256 clean: 2.0% carry a defect by the rule
+  WORDS against MOS: +0.36 (186:156, p 0.12)
+  PAST against MOS: -0.02 (168:170, p 0.96)
+  correlation of the words' score with MOS inside defects and inside clean changes: 0.40 (0.30 to 0.51)

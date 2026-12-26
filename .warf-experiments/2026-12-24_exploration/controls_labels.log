@@ -1,0 +1,5 @@
+labels:
+  wrong ones = any size-matched clean change: size and type 75.94 (75.74 to 76.11); against no labels +1.89 (p 0.0002), against PANEL3 with judged labels +0.07 (p 0.9)
+  wrong ones = the more suspicious half: size and type 77.19 (77.11 to 77.26); against no labels +3.12 (p 6e-13), against PANEL3 with judged labels +1.30 (p 0.001)
+  wrong ones = the less suspicious half: size and type 73.82 (73.73 to 73.89); against no labels -0.21 (p 0.7), against PANEL3 with judged labels -2.04 (p 0.00012)
+  wrong ones = the least suspicious third: size and type 72.62 (72.51 to 72.69); against no labels -1.42 (p 0.01), against PANEL3 with judged labels -3.24 (p 5.3e-09)

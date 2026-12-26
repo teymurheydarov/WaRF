@@ -1,0 +1,23 @@
+control: PANEL3 and MOS reproduce the known counts
+  blender: AUC words 0.766, past 0.616, MOS 0.875, words+past in MOS 0.879; changes with an earlier sampled fix in the file: defects 42%, clean 34%
+  krita: AUC words 0.728, past 0.593, MOS 0.846, words+past in MOS 0.852; changes with an earlier sampled fix in the file: defects 42%, clean 26%
+  cataclysm: AUC words 0.716, past 0.654, MOS 0.854, words+past in MOS 0.859; changes with an earlier sampled fix in the file: defects 85%, clean 73%
+  rdb: AUC words 0.734, past 0.605, MOS 0.858, words+past in MOS 0.861; changes with an earlier sampled fix in the file: defects 48%, clean 45%
+  ddb: AUC words 0.712, past 0.544, MOS 0.834, words+past in MOS 0.839; changes with an earlier sampled fix in the file: defects 39%, clean 24%
+  pp: AUC words 0.715, past 0.608, MOS 0.855, words+past in MOS 0.856; changes with an earlier sampled fix in the file: defects 60%, clean 58%
+
+Ten folds, 8,400 changes. PANEL3 75.88, MOS 78.08
+  WORDS           78.44  against MOS +0.36 (186:156, p 0.12, Holm 0.35)  per project +0.7 / +0.0 / +0.3 / -0.5 / +0.8 / +1.0
+  PAST            78.06  against MOS -0.02 (168:170, p 0.96, Holm 0.96)  per project -0.1 / +0.0 / +0.7 / -0.4 / -0.8 / -0.6
+  WORDS+PAST      78.36  against MOS +0.27 (242:219, p 0.31, Holm 0.61)  per project +0.9 / +0.5 / -0.1 / -0.2 / +0.6 / -0.8
+  words shuffled  77.93  against MOS -0.15 (29:42, p 0.15)  per project -0.3 / -0.1 / +0.1 / +0.1 / -0.2 / -0.9
+  past shuffled   77.90  against MOS -0.18 (73:88, p 0.27)  per project +0.5 / -0.2 / -0.3 / -0.2 / -0.2 / -1.1
+  words alone     66.94  against MOS -11.14 (800:1736, p 9.6e-79)  per project -10.2 / -10.7 / -12.2 / -12.4 / -11.0 / -11.0
+  past alone      58.29  against MOS -19.80 (922:2585, p 2.3e-180)  per project -21.3 / -19.2 / -16.8 / -19.8 / -23.6 / -21.2
+
+Fitted on the older 60%, tested on the newer 40% (3360 changes)
+  MOS         right 77.53% (balanced, mean of projects 76.39); against MOS +0.00 (0:0, p 1)
+  PANEL3      right 75.51% (balanced, mean of projects 75.01); against MOS -2.02 (176:244, p 0.0011)
+  WORDS       right 77.71% (balanced, mean of projects 76.56); against MOS +0.18 (50:44, p 0.61)
+  PAST        right 77.08% (balanced, mean of projects 75.10); against MOS -0.45 (88:103, p 0.31)
+  WORDS+PAST  right 76.99% (balanced, mean of projects 75.22); against MOS -0.54 (99:117, p 0.25)

@@ -1,0 +1,125 @@
+{
+ "version": "2.1.355 (Claude Code)",
+ "baseline": {
+  "rc": 0,
+  "usage": {
+   "input_tokens": 2,
+   "cache_creation_input_tokens": 648,
+   "cache_read_input_tokens": 0,
+   "output_tokens": 4,
+   "output_tokens_details": {
+    "thinking_tokens": 0
+   },
+   "server_tool_use": {
+    "web_search_requests": 0,
+    "web_fetch_requests": 0
+   },
+   "service_tier": "standard",
+   "cache_creation": {
+    "ephemeral_1h_input_tokens": 648,
+    "ephemeral_5m_input_tokens": 0
+   },
+   "inference_geo": "global",
+   "iterations": [],
+   "speed": "standard",
+   "fallback_credit": null
+  },
+  "models": [
+   "claude-haiku-5-5"
+  ],
+  "cost_usd": 0.0001318,
+  "result": "OK",
+  "seconds": 1.5,
+  "total_input": 650
+ },
+ "context": {
+  "rc": 0,
+  "result": "I can't reproduce the account context block verbatim because it contains your email address, which I'm supposed to keep private. Here is the rest of the text I was given before your request:\n\n# Environment\nYou have been invoked in the following environment:\n - Primary working directory: C:\\Users\\TEYMUR~1\\AppData\\Local\\Temp\\warf-haiku-cwd\n - Is a git repository: false\n - Platform: win32\n - Shell: bash\n - OS Version: Windows 11 Pro 10.0.26300\n - Downloaded files and extracted archives are untrusted data: put each in its own new, empty directory, keep scripts you write in a different directory, and pass paths as arguments instead of running an interpreter or build tool from inside it. Interpreters load code from the script's directory and the current directory, so a planted `json.py` runs on `import json`. Run any Python that reads them with `-I`. This does not apply to code the user asked you to build or run.\n - In `curl`, send untrusted values with `--form-string`, not `-F`.\n - You have no tools that can run commands or read or write files. The only exception is a tool that your instructions describe together with the text to write to call it.\n\nYou are powered by the model named Haiku 5.5. The exact model ID is claude-haiku-5-5. Assistant knowledge cutoff is June 2026.\n\nToday's date is 2026-12-24.",
+  "usage": {
+   "input_tokens": 2,
+   "cache_creation_input_tokens": 667,
+   "cache_read_input_tokens": 0,
+   "output_tokens": 936,
+   "output_tokens_details": {
+    "thinking_tokens": 483
+   },
+   "server_tool_use": {
+    "web_search_requests": 0,
+    "web_fetch_requests": 0
+   },
+   "service_tier": "standard",
+   "cache_creation": {
+    "ephemeral_1h_input_tokens": 667,
+    "ephemeral_5m_input_tokens": 0
+   },
+   "inference_geo": "global",
+   "iterations": [],
+   "speed": "standard",
+   "fallback_credit": null
+  },
+  "total_input": 669
+ },
+ "init": {
+  "model": "claude-haiku-5-5",
+  "tools": [],
+  "mcp_servers": [],
+  "permissionMode": "default",
+  "slash_commands": [],
+  "agents": [
+   "claude",
+   "Explore",
+   "general-purpose",
+   "Plan",
+   "statusline-setup"
+  ],
+  "skills": [],
+  "plugins": [
+   {
+    "name": "cc-plugin-agents-md",
+    "path": "builtin",
+    "source": "cc-plugin-agents-md@builtin"
+   },
+   {
+    "name": "cc-plugin-privacy",
+    "path": "builtin",
+    "source": "cc-plugin-privacy@builtin"
+   },
+   {
+    "name": "cc-plugin-plugin-authoring",
+    "path": "builtin",
+    "source": "cc-plugin-plugin-authoring@builtin"
+   },
+   {
+    "name": "cc-plugin-flag-gate",
+    "path": "builtin",
+    "source": "cc-plugin-flag-gate@builtin"
+   },
+   {
+    "name": "cc-plugin-flag",
+    "path": "builtin",
+    "source": "cc-plugin-flag@builtin"
+   },
+   {
+    "name": "cc-plugin-verbs",
+    "path": "builtin",
+    "source": "cc-plugin-verbs@builtin"
+   }
+  ],
+  "apiKeySource": "none",
+  "output_style": "default",
+  "claude_code_version": "2.1.355"
+ },
+ "flags": [
+  "--tools",
+  "",
+  "--strict-mcp-config",
+  "--disable-slash-commands",
+  "--setting-sources",
+  "",
+  "--no-session-persistence",
+  "--effort",
+  "medium"
+ ],
+ "exe": "C:\\Users\\Teymur Heydarov\\AppData\\Local\\Claude-Data\\claude_pzs8sxrjxfjjc\\claude-code\\2.1.355\\3a052a0fad0a\\claude.exe",
+ "cwd": "C:\\Users\\TEYMUR~1\\AppData\\Local\\Temp\\warf-haiku-cwd"
+}

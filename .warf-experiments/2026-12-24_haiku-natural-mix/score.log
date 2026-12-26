@@ -1,0 +1,30 @@
+G3: 4620 answers, 0 of 4620 missing, only claude-haiku-5-5: PASS
+G4: 420 defects asked twice: same verdict 354, approve to reject 29, reject to approve 37, p 0.389: PASS
+G5: Haiku on the size-matched sets [(1830, 561), (779, 157)]: PASS
+G5: the Jev arms on the natural mix {'Jev alone': (3177, 1108), 'PANEL3': (3211, 1037), 'MOS': (3286, 927)}: PASS
+G5: PANEL3 against itself 0 : 0: PASS
+G5: permuted labels 50.4%: PASS
+
+RESULT, natural mix, 8400 changes
+  Haiku      BA 72.65%  caught 2609/4200  false alarms 706/4200
+  Jev alone  BA 74.63%  caught 3177/4200  false alarms 1108/4200
+  PANEL3     BA 75.88%  caught 3211/4200  false alarms 1037/4200
+  MOS        BA 78.08%  caught 3286/4200  false alarms 927/4200
+  Haiku against Jev alone: -1.98 pt, right alone 1036 vs 1202, p 0.000484, Holm p 0.000484: Haiku worse
+  Haiku against PANEL3: -3.23 pt, right alone 960 vs 1231, p 7.68e-09, Holm p 1.54e-08: Haiku worse
+  Haiku against MOS: -5.43 pt, right alone 918 vs 1374, p 1.5e-21, Holm p 4.49e-21: Haiku worse
+DESCRIPTIVE
+  three large sets: Haiku 72.10, Jev alone 74.92, PANEL3 75.70, MOS 78.23; Haiku against Jev alone 711:880 (p 2.5e-05), PANEL3 677:893 (p 5.5e-08), MOS 641:1009 (p 1.2e-19)
+  three small sets: Haiku 74.04, Jev alone 73.92, PANEL3 76.33, MOS 77.71; Haiku against Jev alone 325:322 (p 0.94), PANEL3 283:338 (p 0.03), MOS 277:365 (p 0.00059)
+  blender: Haiku 68.85, Jev alone 76.15, PANEL3 76.45, MOS 79.70; Haiku against Jev alone 225:371 (p 2.4e-09), PANEL3 212:364 (p 2.5e-10), MOS 188:405 (p 2.9e-19)
+  krita: Haiku 72.65, Jev alone 73.90, PANEL3 75.50, MOS 77.40; Haiku against Jev alone 226:251 (p 0.27), PANEL3 215:272 (p 0.011), MOS 210:305 (p 3.3e-05)
+  cataclysm: Haiku 74.80, Jev alone 74.70, PANEL3 75.15, MOS 77.60; Haiku against Jev alone 260:258 (p 0.96), PANEL3 250:257 (p 0.79), MOS 243:299 (p 0.018)
+  rdb: Haiku 73.50, Jev alone 72.50, PANEL3 77.62, MOS 79.00; Haiku against Jev alone 124:116 (p 0.65), PANEL3 98:131 (p 0.034), MOS 102:146 (p 0.0062)
+  ddb: Haiku 73.00, Jev alone 76.12, PANEL3 75.75, MOS 76.12; Haiku against Jev alone 83:108 (p 0.082), PANEL3 79:101 (p 0.12), MOS 88:113 (p 0.09)
+  pp: Haiku 75.63, Jev alone 73.12, PANEL3 75.62, MOS 78.00; Haiku against Jev alone 118:98 (p 0.2), PANEL3 106:106 (p 1), MOS 87:106 (p 0.19)
+  0-3 added lines (622 defective, 2251 clean), caught / false alarms: Haiku 312/272; Jev alone 298/344; PANEL3 287/304; MOS 184/111
+  4-10 added lines (865 defective, 1069 clean), caught / false alarms: Haiku 490/182; Jev alone 550/297; PANEL3 538/266; MOS 553/241
+  11-30 added lines (1164 defective, 545 clean), caught / false alarms: Haiku 720/137; Jev alone 918/260; PANEL3 943/262; MOS 1043/324
+  31-100 added lines (1090 defective, 283 clean), caught / false alarms: Haiku 754/91; Jev alone 983/172; PANEL3 1001/169; MOS 1049/204
+  101- added lines (459 defective, 52 clean), caught / false alarms: Haiku 333/24; Jev alone 428/35; PANEL3 442/36; MOS 457/47
+  Haiku's list price per change: clean $0.001013, defects $0.001455, all $0.001234
