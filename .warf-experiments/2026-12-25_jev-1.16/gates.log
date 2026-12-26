@@ -1,0 +1,19 @@
+P1: 600 of 600 new and 60 of 60 old reviews complete: PASS
+P2: builds new {'BOUNDARY': ['typesafe/jev-1.16-20261216'], 'LOCATE': ['typesafe/jev-1.16-20261216'], 'CHECKLIST': ['typesafe/jev-1.16-20261216']}, old again {'BOUNDARY': ['typesafe/jev-1.13-20260917'], 'LOCATE': ['typesafe/jev-1.14-20261014'], 'CHECKLIST': ['typesafe/jev-1.14-20261014']}, stored {'BOUNDARY': ['typesafe/jev-1.13-20260917'], 'LOCATE': ['typesafe/jev-1.14-20261014'], 'CHECKLIST': ['typesafe/jev-1.14-20261014']}: PASS
+input tokens per change on 1.16 13618, on the old versions for the same changes 13618; billed for 1.16 $0.1716 = $0.0210 per million; all of the probe $0.2122
+P3: stored token counts met by 180 of 180 old answers; all 8,400 changes $2.39, of which $2.21 are left to run: PASS
+  old version again, BOUNDARY: correlation 0.996, mean |dp| 0.018, up 19, down 25, Holm p 1
+  old version again, LOCATE: correlation 0.993, mean |dp| 0.021, up 21, down 21, Holm p 1
+  old version again, CHECKLIST: correlation 0.993, mean |dp| 0.025, up 26, down 21, Holm p 1
+P4: no drift of the old versions: PASS
+P5: different values {'BOUNDARY': 97, 'LOCATE': 97, 'CHECKLIST': 97}, correlation with the old version {'BOUNDARY': 0.854, 'LOCATE': 0.856, 'CHECKLIST': 0.846}: PASS
+
+Without labels: 1.16 against the old versions on the same changes
+  BOUNDARY: mean p(REJECT) 0.401 against 0.373; spread of the log-odds 2.25 against 1.92; mean |dp| 0.124; other own verdict on 14.3%
+  LOCATE: mean p(REJECT) 0.597 against 0.649; spread of the log-odds 2.38 against 1.68; mean |dp| 0.133; other own verdict on 15.0%
+  CHECKLIST: mean p(REJECT) 0.524 against 0.476; spread of the log-odds 2.64 against 2.24; mean |dp| 0.153; other own verdict on 18.3%
+  the panels, each rejecting half of a project's changes, disagree on 13.7% of them; correlation of the panel sums 0.889
+  power of the full run at that share: 0.5 points 23%, 1 points 69%, 1.5 points 96%, 2 points 100%
+  95% interval of the gain: about +-0.79 points
+
+PROBE PASS

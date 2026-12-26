@@ -1,0 +1,14 @@
+== the same answers
+  PANEL3: old 3211 / 1037, new 3211 / 1037; right alone 0 : 0, +0.00 points, p 1
+  MOS: old 3286 / 927, new 3286 / 927; right alone 0 : 0, +0.00 points, p 1
+  ONE JEV: old 3177 / 1108, new 3177 / 1108; right alone 0 : 0, +0.00 points, p 1
+  PANEL3 against ONE JEV, both new: 369 : 264, +1.25 points, p 3.44e-05
+  bootstrap 95% interval: PANEL3 [+0.00, +0.00], MOS [+0.00, +0.00]
+  other fold splits (1): gain of PANEL3 +0.00 to +0.00, mean +0.00; MOS +0.00 to +0.00, mean +0.00
+== moved towards the truth
+  PANEL3: old 3211 / 1037, new 3482 / 769; right alone 539 : 0, +6.42 points, p 1.11e-162
+  MOS: old 3286 / 927, new 3497 / 721; right alone 513 : 96, +4.96 points, p 8.99e-70
+  ONE JEV: old 3177 / 1108, new 3437 / 808; right alone 560 : 0, +6.67 points, p 5.3e-169
+  PANEL3 against ONE JEV, both new: 322 : 238, +1.00 points, p 0.000443
+  bootstrap 95% interval: PANEL3 [+5.93, +6.92], MOS [+4.42, +5.56]
+  other fold splits (1): gain of PANEL3 +6.27 to +6.27, mean +6.27; MOS +5.11 to +5.11, mean +5.11

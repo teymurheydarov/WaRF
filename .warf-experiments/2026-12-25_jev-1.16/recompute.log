@@ -1,0 +1,7 @@
+== Jev 1.16
+  PANEL3: old 3211 / 1037, new 3191 / 952; right alone 643 : 578, +0.77 points, p 0.067
+  MOS: old 3286 / 927, new 3312 / 877; right alone 395 : 319, +0.90 points, p 0.00497
+  ONE JEV: old 3177 / 1108, new 3171 / 1062; right alone 715 : 675, +0.48 points, p 0.296
+  PANEL3 against ONE JEV, both new: 399 : 269, +1.55 points, p 5.55e-07
+  bootstrap 95% interval: PANEL3 [-0.02, +1.62], MOS [+0.32, +1.55]
+  other fold splits (12): gain of PANEL3 +0.73 to +0.86, mean +0.79; MOS +0.86 to +1.29, mean +1.06

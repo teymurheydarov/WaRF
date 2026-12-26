@@ -1,0 +1,43 @@
+G1 (PANEL3 and MOS on the old versions give the known counts 3211/1037 and 3286/927): PASS
+G2: same changes, labels, folds and diff numbers in both arms on 8400 of 8400: PASS
+G3: both arms use the reference margins' formula: PASS
+G4: a second program's Platt fit gives PANEL3's verdict on 1.16 for 8400 of 8400: PASS
+G5: permuted labels: PANEL3 49.2%, MOS 49.1% (50 +- 1.6): PASS
+
+ARMS, 8,400 changes: balanced accuracy, defects found and false alarms of 4,200 each, AUC of the margin
+  PANEL3 old     75.88%  3211 / 1037  0.8320  76.4 / 75.5 / 75.1 / 77.6 / 75.8 / 75.6
+  MOS old        78.08%  3286 / 927  0.8561  79.7 / 77.4 / 77.6 / 79.0 / 76.1 / 78.0
+  ONE JEV old    74.63%  3177 / 1108  0.8195  76.1 / 73.9 / 74.7 / 72.5 / 76.1 / 73.1
+  NO LABELS old  74.06%  3274 / 1253  0.8153  73.9 / 73.2 / 74.1 / 76.6 / 73.1 / 75.0
+  PANEL3 1.16    82.30%  3482 / 769  0.9022  82.7 / 81.5 / 82.3 / 84.0 / 81.9 / 82.0
+  MOS 1.16       83.05%  3497 / 721  0.9100  85.0 / 82.5 / 82.9 / 82.8 / 81.1 / 82.2
+  ONE JEV 1.16   81.30%  3437 / 808  0.8883  83.0 / 80.0 / 81.2 / 80.5 / 81.1 / 81.2
+  NO LABELS 1.16 80.76%  3513 / 929  0.8872  80.7 / 79.9 / 80.8 / 83.5 / 79.8 / 81.4
+
+PRIMARY
+  PANEL3 on 1.16 against PANEL3 today: +6.42 points [+5.89, +6.94]; right alone 539 : 0, exact McNemar p 1.11e-162
+      per project blender +6.25 / krita +6.00 / cataclysm +7.15 / rdb +6.38 / ddb +6.12 / pp +6.38
+
+SECONDARY (Holm)
+  MOS on 1.16 against MOS today: +4.96 points [+4.40, +5.53]; right alone 513 : 96, exact McNemar p 8.99e-70
+      per project blender +5.30 / krita +5.05 / cataclysm +5.30 / rdb +3.75 / ddb +5.00 / pp +4.25
+  PANEL3 on 1.16 against ONE JEV on 1.16: +1.00 points [+0.45, +1.55]; right alone 322 : 238, exact McNemar p 0.000443
+      per project blender -0.35 / krita +1.50 / cataclysm +1.05 / rdb +3.50 / ddb +0.75 / pp +0.75
+  Holm-corrected p: 1.8e-69, 0.000443
+
+DESCRIPTIVE
+  ONE JEV on 1.16 against ONE JEV today: +6.67 points [+6.13, +7.20]; right alone 560 : 0, exact McNemar p 5.3e-169
+      per project blender +6.90 / krita +6.10 / cataclysm +6.55 / rdb +8.00 / ddb +5.00 / pp +8.12
+  NO LABELS on 1.16 against NO LABELS today: +6.70 points [+6.17, +7.24]; right alone 563 : 0, exact McNemar p 6.62e-170
+      per project blender +6.85 / krita +6.65 / cataclysm +6.70 / rdb +6.88 / ddb +6.62 / pp +6.38
+  MOS on 1.16 against PANEL3 today: +7.17 points [+6.51, +7.82]; right alone 713 : 111, exact McNemar p 2.37e-108
+      per project blender +8.55 / krita +6.95 / cataclysm +7.75 / rdb +5.12 / ddb +5.38 / pp +6.62
+  Haiku's stored result on these changes: 72.65%, 2609 / 706
+  0-3 changed lines, 1893 changes: PANEL3 80.5 -> 85.7, MOS 83.5 -> 86.6
+  4-10 changed lines, 2190 changes: PANEL3 71.1 -> 79.3, MOS 74.3 -> 80.1
+  11-30 changed lines, 1876 changes: PANEL3 69.1 -> 77.2, MOS 70.8 -> 78.5
+  31-100 changed lines, 1717 changes: PANEL3 79.1 -> 84.2, MOS 80.3 -> 84.5
+  101-more changed lines, 724 changes: PANEL3 88.5 -> 91.3, MOS 89.0 -> 91.0
+
+DECISION by the rule fixed on 2026-12-25: 1.16 better: recommend the switch
+exit 0

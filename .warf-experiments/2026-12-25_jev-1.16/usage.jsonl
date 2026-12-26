@@ -1,0 +1,1 @@
+{"usage": {"jev-1.16": {"requests": 1949, "tokens": 8171010, "billed": 0.17159120999999966, "without cost": 0}, "jev-1.13": {"requests": 60, "tokens": 194728, "billed": 0.008178576000000002, "without cost": 0}, "jev-1.14": {"requests": 147, "tokens": 771912, "billed": 0.03242030400000002, "without cost": 0}}, "spent": 0.21219008999999978, "errors": [], "stopped": false}

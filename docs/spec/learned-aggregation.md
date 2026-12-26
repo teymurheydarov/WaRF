@@ -123,20 +123,25 @@ question, and one checklist seat with the project's checks. For example (questio
 
 ```json
 [
-  {"name": "LOCATE", "provider": "jev", "model": "jev-1.14", "question": "locate",
+  {"name": "LOCATE", "provider": "jev", "model": "jev-1.16", "question": "locate",
    "persona": "Which added line makes this change fail to build on a supported configuration: a compiler error, or a warning that -Werror turns into an error? Choose NONE if every added line builds everywhere.\nWhich added line introduces a runtime defect: a wrong result, a crash, a leak, a read of an uninitialised or freed value, a data race or deadlock, or a test that can hang or fail intermittently? Choose NONE if no added line does.",
    "weights": {"LOGIC": {"alpha": 1, "beta": 1}, "SECURITY": {"alpha": 1, "beta": 1}, "PERFORMANCE": {"alpha": 1, "beta": 1}},
    "last_updated": null},
-  {"name": "CHECKLIST", "provider": "jev", "model": "jev-1.14", "question": "check",
+  {"name": "CHECKLIST", "provider": "jev", "model": "jev-1.16", "question": "check",
    "persona": "Do the changed lines put a size_t, uint64_t or other wide or unsigned integer into a narrower or signed type, or compare signed with unsigned values?\nDo the changed lines read or write shared state without holding the mutex that guards it?",
    "weights": {"LOGIC": {"alpha": 1, "beta": 1}, "SECURITY": {"alpha": 1, "beta": 1}, "PERFORMANCE": {"alpha": 1, "beta": 1}},
    "last_updated": null}
 ]
 ```
 
-The persona seat is any entry without `question` (RocksDB: BOUNDARY on jev-1.13). The full RocksDB panel is
-`.warf-experiments/pooled-dev/five-seats/panel3_rocksdb.json`. A seat without `persona_hash` is stamped when
+The persona seat is any entry without `question` (RocksDB: BOUNDARY on jev-1.16). The full RocksDB panel is
+`.warf-experiments/2026-12-25_jev-1.16/panel116_rdb.json`. A seat without `persona_hash` is stamped when
 the profile is first loaded.
+
+**Changing a seat's version**, as from jev-1.14 to jev-1.16, makes it another reviewer: votes of the old
+version do not calibrate it (log-odds §5). The labels stay valid, but the labelled changes have to be reviewed
+again on the new version; until then the seat is uncalibrated. ADR 0003 says why the panel is on jev-1.16 and
+why it names the version instead of `jev-latest`.
 
 A check's question is a project's own; good ones come from the defects of the project's history
 (`.warf-experiments/pooled-dev/history/`). The project context (`warf_context.md`) is shown to every seat.

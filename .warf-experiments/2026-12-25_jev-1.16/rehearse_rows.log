@@ -1,0 +1,8 @@
+self-check on the stored natural mix: 8400 of 8400 rows reproduced
+rows_same.jsonl: 8400 rows, 4200 defective
+rows_better.jsonl: 8400 rows, 4200 defective
+rows_worse.jsonl: 8400 rows, 4200 defective
+
+real	0m17.975s
+user	0m0.061s
+sys	0m0.030s

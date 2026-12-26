@@ -5,7 +5,8 @@
   73.6% vs 70.2% (p 0.002). On two fresh, preregistered sets with each project's own context and checks,
   neither alone shows it: DuckDB 76.5% vs 75.0% (30 vs 18 changes, p 0.11), PPSSPP 70.8% vs 69.0% (47 vs
   33, p 0.15). Pooled, as preregistered before PPSSPP was mined: 77 vs 51, p 0.027. See "Fresh tests" below.
-- Date: 2026-11-14
+- Date: 2026-11-14. Changed 2026-12-26: the recommended panel is on Jev 1.16 in all three seats, for its price;
+  see "Jev 1.16 in all three seats" below. All other numbers in this record are from jev-1.13 and jev-1.14.
 - Builds on: [ADR 0001](0001-pool-calibrated-log-odds.md) (log-odds pooling),
   [ADR 0002](0002-seats-differ-in-evidence.md) (seats that differ in evidence)
 - Spec: [`docs/spec/learned-aggregation.md`](../spec/learned-aggregation.md)
@@ -145,6 +146,33 @@ Every number here comes from answers WaRF itself recorded:
   0.830; PPSSPP TEST-FOCUSED 0.778, CHECKLIST 0.769). The question seats' lead on RocksDB did not carry
   over seat by seat; the panel's gain comes from combining them.
 
+### Jev 1.16 in all three seats (2026-12-26)
+
+- **Change:** BOUNDARY moves from jev-1.13 to jev-1.16, LOCATE and CHECKLIST from jev-1.14 to jev-1.16. The
+  persona, the questions and the pooling stay as they are, and the three seats are still three groups.
+- **Reason: the price, not a shown gain.** 1.16 costs $0.021 per million input tokens instead of $0.042, so a
+  change costs about $0.00027 instead of $0.00055 with three seats. The price list shows this as a 50%
+  discount without an end date; without it the versions cost the same.
+- **Test:** 8,400 changes of six projects (half defects), the same inputs, questions and calibration folds for
+  both versions, balanced accuracy, exact McNemar. The rule was fixed before the first call: switch if 1.16 is
+  better, or if no difference is shown and a loss of more than 1 point is excluded
+  (`.warf-experiments/2026-12-25_jev-1.16/README.md`).
+
+  | BOUNDARY + LOCATE + CHECKLIST (`logodds`) | jev-1.13 / 1.14 | jev-1.16 | Difference in points |
+  |---|---|---|---|
+  | calibrated on each project's labels (the planned comparison) | 75.88% | 76.65% | +0.77, 95% interval −0.04 to +1.59, p 0.067 (not shown) |
+  | uncalibrated (descriptive) | 74.06% | 76.12% | +2.06, p 2e-6 |
+
+  Calibrated, the difference per project runs from −0.50 points (DuckDB) to +2.65 (Cataclysm-DDA).
+- **Not separated by the test:** 1.16 may have seen more of these projects' later fixes in its training.
+- **What the change costs a project:** a seat on another version is another reviewer (log-odds spec §5), so
+  votes cast on 1.13 and 1.14 do not calibrate it. The labels stay valid, but the labelled changes have to be
+  reviewed again on 1.16. Until then the panel runs uncalibrated.
+- **`jev-1.16`, not `jev-latest`:** a seat without a model asks `jev-latest`, which is 1.16 since 2026-12-16
+  and moves on with the next release. A panel on the alias would then lose its calibration on a day nobody
+  chose.
+- **Look at it again** when the discount ends or the next version appears.
+
 ## Consequences
 
 - **The question seats' gain is small and shown only pooled.** On each fresh project the three-seat panel
@@ -152,8 +180,9 @@ Every number here comes from answers WaRF itself recorded:
   pooled over both it is (p 0.027). What follows describes the RocksDB development result.
 - **Question seats are a way to add a project's knowledge to a Jev panel;** on RocksDB they were the gain.
   - The recommended panel is three seats in `logodds` mode: one persona seat, one locate seat
-    (build + runtime) and one checklist seat (the project's checks, written from its own defect history).
-    The RocksDB panel is `.warf-experiments/pooled-dev/five-seats/panel3_rocksdb.json`.
+    (build + runtime) and one checklist seat (the project's checks, written from its own defect history),
+    all on jev-1.16. The RocksDB panel is `.warf-experiments/2026-12-25_jev-1.16/panel116_rdb.json`; the one
+    measured below, on jev-1.13 and jev-1.14, is `.warf-experiments/pooled-dev/five-seats/panel3_rocksdb.json`.
   - On RocksDB this is 73.6% against 69.0% for LO as first tested, and 70.2% for LO given the same
     project context (p 0.002).
 - **`learned` is available, not the default, and not claimed to help.**
