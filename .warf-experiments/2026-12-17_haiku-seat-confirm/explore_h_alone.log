@@ -1,0 +1,23 @@
+NOT IN THE PLAN (exploratory): Haiku alone against the plan's arms
+BA (balanced accuracy, out-of-fold, decided at tau; H = the plain Haiku vote)
+  arm         pooled   RocksDB / DuckDB / PPSSPP
+  B            72.0%   70.1 / 76.0 / 70.0
+  PANEL3       73.6%   73.6 / 76.5 / 70.8
+  H            75.9%   74.9 / 76.4 / 76.5
+  PANEL3+H     76.1%   75.9 / 78.2 / 74.2
+  B+H          77.6%   75.9 / 79.0 / 77.9
+  cascade      74.0%   73.1 / 76.2 / 72.6
+
+exact McNemar against H alone (exploratory; the plan has no such test)
+  PANEL3+H  vs H : right alone 214 vs 209, p 0.846, +0.2 pt [-1.5, +1.9]
+      RocksDB  right alone 84 vs 76, p 0.58, +1.0 pt
+      DuckDB   right alone 75 vs 60, p 0.228, +1.9 pt
+      PPSSPP   right alone 55 vs 73, p 0.133, -2.2 pt
+  B+H       vs H : right alone 98 vs 58, p 0.0017, +1.7 pt [+0.6, +2.7]
+      RocksDB  right alone 29 vs 21, p 0.322, +1.0 pt
+      DuckDB   right alone 42 vs 21, p 0.0111, +2.6 pt
+      PPSSPP   right alone 27 vs 16, p 0.126, +1.4 pt
+  PANEL3    vs H : right alone 309 vs 364, p 0.0373, -2.3 pt [-4.4, -0.2]
+      RocksDB  right alone 117 vs 127, p 0.565, -1.2 pt
+      DuckDB   right alone 98 vs 97, p 1, +0.1 pt
+      PPSSPP   right alone 94 vs 140, p 0.00318, -5.8 pt

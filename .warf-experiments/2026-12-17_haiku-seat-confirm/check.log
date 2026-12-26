@@ -1,0 +1,9 @@
+2400 requests captured; every one equals Domain + Project context + 'Patch under review (unified diff)' + the code + WaRF's reply-format line; persona hash 500973c48f91 in all three profiles, one persona text
+rdb: 800 changes (400 defective, 400 clean); context = rocksdb_context.md + pooled-dev\history\defect_profile.md (1870 chars), as the stored run built it
+ddb: 800 changes (400 defective, 400 clean); context = ddb_context.md + ddb-set\defect_profile.md (2161 chars), as the stored run built it
+pp: 800 changes (400 defective, 400 clean); context = pp_context.md + pp-set\defect_profile.md (2162 chars), as the stored run built it
+rdb: stored BOUNDARY answers 800, mean Jev input 3484 tokens
+ddb: stored BOUNDARY answers 800, mean Jev input 3162 tokens
+pp: stored BOUNDARY answers 800, mean Jev input 3726 tokens
+12-15 reproduction R (same context construction): Jev input tokens equal the stored ones on 300 of 300
+binary C:\Users\Teymur Heydarov\AppData\Local\Claude-Data\claude_pzs8sxrjxfjjc\claude-code\2.1.345\a93061786b48\claude.exe exists: True; version '2.1.345 (Claude Code)'; working folder C:\Users\TEYMUR~1\AppData\Local\Temp\warf-haiku-cwd empty: True

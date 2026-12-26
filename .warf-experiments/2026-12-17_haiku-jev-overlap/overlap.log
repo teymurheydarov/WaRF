@@ -1,0 +1,89 @@
+CONTROLS
+  reproduction: B 2,187 / 882 and PANEL3 2,174 / 850 caught / false alarms, as part1.py: PASS
+  B+H shuffled       BA  71.6% vs B  71.8%: right alone 25 vs 36, p 0.2, -0.2 pt [-0.4, +0.1]
+  B+synthetic        BA  77.2% vs B  71.8%: right alone 828 vs 500, p 1.9e-19, +5.5 pt [+4.3, +6.6]
+  PANEL3+synthetic   BA  76.3% vs PANEL3  72.1%: right alone 415 vs 159, p 2.46e-27, +4.3 pt [+3.5, +5.0]
+  negative control (shuffled H does not beat B): PASS
+  positive control (independent seat beats B, p < 0.05): PASS
+
+INDEPENDENCE (each seat alone; Jev seats at their own evidence vs tau, H by its vote)
+
+== all: 6000 changes
+  error rates: BOUNDARY 0.282, LOCATE 0.292, CHECKLIST 0.294, H 0.288
+  BOUNDARY-LOCATE   : both wrong 0.207 vs indep. 0.082; P(LOCATE wrong | B wrong) 0.73; Yule Q +0.91
+  BOUNDARY-CHECKLIST: both wrong 0.218 vs indep. 0.083; P(CHECKLIST wrong | B wrong) 0.77; Yule Q +0.93
+  BOUNDARY-H        : both wrong 0.145 vs indep. 0.082; P(H wrong | B wrong) 0.51; Yule Q +0.62
+  floor (all three Jev seats wrong): 1042 = 0.174 (indep. 0.024)
+  rescue: H right on 424 of 1042 floor changes = 0.41
+  damage: H wrong on 611 of 3515 changes all three Jev seats get right = 0.17
+  all four wrong (3 Jev + H): 0.103 (indep. 0.007)
+
+== defective (errors = misses): 3000 changes
+  error rates: BOUNDARY 0.271, LOCATE 0.276, CHECKLIST 0.298, H 0.390
+  BOUNDARY-LOCATE   : both wrong 0.204 vs indep. 0.075; P(LOCATE wrong | B wrong) 0.75; Yule Q +0.93
+  BOUNDARY-CHECKLIST: both wrong 0.219 vs indep. 0.081; P(CHECKLIST wrong | B wrong) 0.81; Yule Q +0.94
+  BOUNDARY-H        : both wrong 0.181 vs indep. 0.106; P(H wrong | B wrong) 0.67; Yule Q +0.66
+  floor (all three Jev seats wrong): 534 = 0.178 (indep. 0.022)
+  rescue: H right on 148 of 534 floor changes = 0.28
+  damage: H wrong on 465 of 1816 changes all three Jev seats get right = 0.26
+  all four wrong (3 Jev + H): 0.129 (indep. 0.009)
+
+== clean (errors = false alarms): 3000 changes
+  error rates: BOUNDARY 0.294, LOCATE 0.308, CHECKLIST 0.290, H 0.187
+  BOUNDARY-LOCATE   : both wrong 0.210 vs indep. 0.090; P(LOCATE wrong | B wrong) 0.72; Yule Q +0.88
+  BOUNDARY-CHECKLIST: both wrong 0.218 vs indep. 0.085; P(CHECKLIST wrong | B wrong) 0.74; Yule Q +0.92
+  BOUNDARY-H        : both wrong 0.109 vs indep. 0.055; P(H wrong | B wrong) 0.37; Yule Q +0.65
+  floor (all three Jev seats wrong): 508 = 0.169 (indep. 0.026)
+  rescue: H right on 276 of 508 floor changes = 0.54
+  damage: H wrong on 146 of 1699 changes all three Jev seats get right = 0.09
+  all four wrong (3 Jev + H): 0.077 (indep. 0.005)
+
+PANELS (out-of-fold, decided at tau; pooled over the 3 projects)
+  arm                    BA  precision  recall  caught false al.      price   BA Cataclysm / Blender / Krita
+  H                   71.2%      0.765   0.610    1830       561  $0.001267   73.7 / 69.2 / 70.6
+  B                   71.8%      0.713   0.729    2187       882  $0.000138   72.7 / 72.9 / 69.6
+  PANEL3              72.1%      0.719   0.725    2174       850  $0.000561   72.0 / 74.3 / 69.9
+  B+H                 73.0%      0.747   0.697    2092       709  $0.001405   75.0 / 73.4 / 70.7
+  PANEL3+H            73.9%      0.742   0.731    2194       761  $0.001828   74.8 / 75.2 / 71.6
+  B+H learned         73.2%      0.736   0.721    2164       775  $0.001405   74.6 / 73.8 / 71.0
+  PANEL3+H learned    73.8%      0.742   0.729    2188       759  $0.001828   75.4 / 75.1 / 71.0
+
+  H's evidence per project (fold mean): cataclysm REJECT -1.24 / APPROVE +0.88, blender REJECT -1.44 / APPROVE +0.57, krita REJECT -0.97 / APPROVE +0.80
+
+TESTS (exact McNemar on correctness; difference in points with a normal 95% interval)
+  PRIMARY     B+H               vs PANEL3 : right alone 585 vs 526, p 0.0818; +1.0 pt [-0.1, +2.1]
+      cataclysm  right alone 223 vs 162, p 0.00219, +3.0 pt
+      blender    right alone 149 vs 167, p 0.339, -0.9 pt
+      krita      right alone 213 vs 197, p 0.459, +0.8 pt
+  secondary   PANEL3+H          vs PANEL3 : right alone 325 vs 216, p 3.19e-06; +1.8 pt [+1.1, +2.6]
+      cataclysm  right alone 133 vs 77, p 0.000136, +2.8 pt
+      blender    right alone 73 vs 55, p 0.133, +0.9 pt
+      krita      right alone 119 vs 84, p 0.0168, +1.8 pt
+  secondary   B+H               vs H      : right alone 346 vs 232, p 2.42e-06; +1.9 pt [+1.1, +2.7]
+      cataclysm  right alone 94 vs 67, p 0.0401, +1.4 pt
+      blender    right alone 192 vs 107, p 1.01e-06, +4.2 pt
+      krita      right alone 60 vs 58, p 0.927, +0.1 pt
+  descriptive B+H               vs B      : right alone 593 vs 515, p 0.0207; +1.3 pt [+0.2, +2.4]
+      cataclysm  right alone 219 vs 172, p 0.0199, +2.4 pt
+      blender    right alone 158 vs 148, p 0.607, +0.5 pt
+      krita      right alone 216 vs 195, p 0.324, +1.1 pt
+  descriptive B+H learned       vs PANEL3 : right alone 497 vs 432, p 0.0357; +1.1 pt [+0.1, +2.1]
+      cataclysm  right alone 201 vs 148, p 0.0053, +2.6 pt
+      blender    right alone 109 vs 120, p 0.509, -0.5 pt
+      krita      right alone 187 vs 164, p 0.24, +1.1 pt
+  descriptive PANEL3+H learned  vs PANEL3 : right alone 455 vs 350, p 0.000242; +1.8 pt [+0.8, +2.7]
+      cataclysm  right alone 199 vs 132, p 0.000274, +3.4 pt
+      blender    right alone 83 vs 67, p 0.221, +0.8 pt
+      krita      right alone 173 vs 151, p 0.243, +1.1 pt
+
+CASCADE (descriptive): ask H only where |m_B| < t, then decide by B+H; elsewhere by B
+      t  sent to H      BA      price
+   0.00       0.0%   71.8%  $0.000138
+   0.25      15.7%   72.7%  $0.000337
+   0.50      30.4%   72.7%  $0.000523
+   0.75      43.9%   72.7%  $0.000694
+   1.00      56.2%   72.9%  $0.000850
+   1.50      73.6%   73.0%  $0.001071
+   2.00      85.3%   73.0%  $0.001219
+   3.00      98.2%   73.0%  $0.001382
+  99.00     100.0%   73.0%  $0.001405

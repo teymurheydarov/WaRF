@@ -1,0 +1,73 @@
+ANSWERS: H answered 2400 of 2400 changes; 0 without an answer (at most 24 allowed)
+
+CONTROLS
+  reproduction RocksDB : PANEL3 98 missed, 113 false alarms, BA 73.6% (stored 98, 113, 73.6%)
+  reproduction DuckDB  : PANEL3 91 missed, 97 false alarms, BA 76.5% (stored 91, 97, 76.5%)
+  reproduction PPSSPP  : PANEL3 115 missed, 119 false alarms, BA 70.8% (stored 115, 119, 70.8%)
+  reproduction pooled  : PANEL3 BA 73.6% (stored 73.6%): PASS
+  PANEL3+H shuffled : BA 73.7%; right alone 15 vs PANEL3 13, p 0.851, +0.1 pt [-0.3, +0.5]
+  PANEL3+synthetic  : BA 78.2%; right alone 202 vs PANEL3 92, p 1.26e-10, +4.6 pt [+3.2, +6.0]
+  negative control (shuffled H does not beat PANEL3): PASS
+  positive control (independent synthetic seat beats PANEL3, p < 0.05): PASS
+CONTROLS: ALL PASS
+
+PRIMARY: PANEL3+H vs PANEL3, pooled over the 2,400 changes, exact McNemar on correctness
+  right only with PANEL3+H 155, only with PANEL3 95; p 0.000178; +2.5 pt [+1.2, +3.8] -> CONFIRMED
+
+SECONDARY (exact McNemar against PANEL3, pooled)
+  B+H      vs PANEL3: right alone 306 vs 211, p 3.4e-05; +4.0 pt [+2.1, +5.8]
+  cascade  vs PANEL3: right alone 128 vs 119, p 0.611; +0.4 pt [-0.9, +1.7]
+  cascade (t = 0.25): H asked on 15.1% of the changes; at the big test's per-change prices $0.000330 against PANEL3's $0.000561
+
+PANELS (out-of-fold, decided at tau)
+  arm            BA  precision  recall  caught false al.   BA RocksDB / DuckDB / PPSSPP
+  B           72.0%      0.718   0.727     872       343   70.1 / 76.0 / 70.0
+  PANEL3      73.6%      0.731   0.747     896       329   73.6 / 76.5 / 70.8
+  PANEL3+H    76.1%      0.766   0.752     903       276   75.9 / 78.2 / 74.2
+  B+H         77.6%      0.811   0.720     864       202   75.9 / 79.0 / 77.9
+  cascade     74.0%      0.749   0.723     867       291   73.1 / 76.2 / 72.6
+
+PER PROJECT (descriptive; exact McNemar against PANEL3)
+  RocksDB  PANEL3+H : right alone 51 vs 33, p 0.063, +2.2 pt
+  RocksDB  B+H      : right alone 106 vs 88, p 0.222, +2.2 pt
+  RocksDB  cascade  : right alone 43 vs 47, p 0.752, -0.5 pt
+  DuckDB   PANEL3+H : right alone 37 vs 23, p 0.0925, +1.8 pt
+  DuckDB   B+H      : right alone 76 vs 56, p 0.0978, +2.5 pt
+  DuckDB   cascade  : right alone 29 vs 31, p 0.897, -0.2 pt
+  PPSSPP   PANEL3+H : right alone 67 vs 39, p 0.00842, +3.5 pt
+  PPSSPP   B+H      : right alone 124 vs 67, p 4.5e-05, +7.1 pt
+  PPSSPP   cascade  : right alone 56 vs 41, p 0.155, +1.9 pt
+
+INDEPENDENCE (descriptive; each seat alone: a Jev seat at its own evidence against tau, H by its vote; changes H answered)
+
+== all: 2400 changes
+  error rates: BOUNDARY 0.280, LOCATE 0.289, CHECKLIST 0.284, H 0.241
+  BOUNDARY-LOCATE   : both wrong 0.195 vs indep. 0.081; P(LOCATE wrong | B wrong) 0.70; Yule Q +0.88
+  BOUNDARY-CHECKLIST: both wrong 0.201 vs indep. 0.079; P(CHECKLIST wrong | B wrong) 0.72; Yule Q +0.90
+  BOUNDARY-H        : both wrong 0.120 vs indep. 0.067; P(H wrong | B wrong) 0.43; Yule Q +0.58
+  floor (all three Jev seats wrong): 381 = 0.159 (indep. 0.023)
+  rescue: H right on 200 of 381 floor changes = 0.52
+  damage: H wrong on 205 of 1399 changes all three Jev seats get right = 0.15
+  all four wrong (3 Jev + H): 0.075 (indep. 0.006)
+
+== defective (errors = misses): 1200 changes
+  error rates: BOUNDARY 0.273, LOCATE 0.281, CHECKLIST 0.280, H 0.351
+  BOUNDARY-LOCATE   : both wrong 0.196 vs indep. 0.077; P(LOCATE wrong | B wrong) 0.72; Yule Q +0.90
+  BOUNDARY-CHECKLIST: both wrong 0.203 vs indep. 0.077; P(CHECKLIST wrong | B wrong) 0.74; Yule Q +0.92
+  BOUNDARY-H        : both wrong 0.162 vs indep. 0.096; P(H wrong | B wrong) 0.59; Yule Q +0.61
+  floor (all three Jev seats wrong): 199 = 0.166 (indep. 0.021)
+  rescue: H right on 72 of 199 floor changes = 0.36
+  damage: H wrong on 166 of 713 changes all three Jev seats get right = 0.23
+  all four wrong (3 Jev + H): 0.106 (indep. 0.008)
+
+== clean (errors = false alarms): 1200 changes
+  error rates: BOUNDARY 0.286, LOCATE 0.297, CHECKLIST 0.287, H 0.131
+  BOUNDARY-LOCATE   : both wrong 0.194 vs indep. 0.085; P(LOCATE wrong | B wrong) 0.68; Yule Q +0.85
+  BOUNDARY-CHECKLIST: both wrong 0.199 vs indep. 0.082; P(CHECKLIST wrong | B wrong) 0.70; Yule Q +0.88
+  BOUNDARY-H        : both wrong 0.079 vs indep. 0.037; P(H wrong | B wrong) 0.28; Yule Q +0.66
+  floor (all three Jev seats wrong): 182 = 0.152 (indep. 0.024)
+  rescue: H right on 128 of 182 floor changes = 0.70
+  damage: H wrong on 39 of 686 changes all three Jev seats get right = 0.06
+  all four wrong (3 Jev + H): 0.045 (indep. 0.003)
+
+  H's evidence per project (fold mean): RocksDB REJECT -1.49 / APPROVE +0.86; DuckDB REJECT -1.67 / APPROVE +0.91; PPSSPP REJECT -1.61 / APPROVE +0.94

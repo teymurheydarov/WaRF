@@ -1,0 +1,5 @@
+DRY RUN of the primary rule (PANEL3+H vs PANEL3, CONFIRMED iff PANEL3+H right alone more often and p < 0.05)
+  H := PANEL3's decision: right alone 0 vs 0, p 1 -> not confirmed (as it must be)
+  noise (REJECT with prob. 0.4, label-independent): CONFIRMED in 1 of 100 seeds; mean gain +0.06 pt
+  planted (independent errors, H's big-test rates: catches 0.610, false alarms 0.187): CONFIRMED in 100 of 100 seeds; mean gain +2.60 pt
+  weak planted (independent errors, catches 0.55, false alarms 0.35): CONFIRMED in 9 of 100 seeds; mean gain +0.48 pt

@@ -1,0 +1,12 @@
+ANSWERS: H answered 2400 of 2400 changes; 0 without an answer (at most 24 allowed)
+
+CONTROLS
+  reproduction RocksDB : PANEL3 98 missed, 113 false alarms, BA 73.6% (stored 98, 113, 73.6%)
+  reproduction DuckDB  : PANEL3 91 missed, 97 false alarms, BA 76.5% (stored 91, 97, 76.5%)
+  reproduction PPSSPP  : PANEL3 115 missed, 119 false alarms, BA 70.8% (stored 115, 119, 70.8%)
+  reproduction pooled  : PANEL3 BA 73.6% (stored 73.6%): PASS
+  PANEL3+H shuffled : BA 73.7%; right alone 15 vs PANEL3 13, p 0.851, +0.1 pt [-0.3, +0.5]
+  PANEL3+synthetic  : BA 78.2%; right alone 202 vs PANEL3 92, p 1.26e-10, +4.6 pt [+3.2, +6.0]
+  negative control (shuffled H does not beat PANEL3): PASS
+  positive control (independent synthetic seat beats PANEL3, p < 0.05): PASS
+CONTROLS: ALL PASS

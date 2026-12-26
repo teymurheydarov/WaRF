@@ -1,0 +1,41 @@
+2026-12-17 16:32:36 check: 2400 requests captured; every one equals Domain + Project context + 'Patch under review (unified diff)' + the code + WaRF's reply-format line; persona hash 500973c48f91 in all three profiles, one persona text
+2026-12-17 16:32:36 check: rdb: 800 changes (400 defective, 400 clean); context = rocksdb_context.md + pooled-dev\history\defect_profile.md (1870 chars), as the stored run built it
+2026-12-17 16:32:36 check: ddb: 800 changes (400 defective, 400 clean); context = ddb_context.md + ddb-set\defect_profile.md (2161 chars), as the stored run built it
+2026-12-17 16:32:36 check: pp: 800 changes (400 defective, 400 clean); context = pp_context.md + pp-set\defect_profile.md (2162 chars), as the stored run built it
+2026-12-17 16:32:36 check: rdb: stored BOUNDARY answers 800, mean Jev input 3484 tokens
+2026-12-17 16:32:36 check: ddb: stored BOUNDARY answers 800, mean Jev input 3162 tokens
+2026-12-17 16:32:36 check: pp: stored BOUNDARY answers 800, mean Jev input 3726 tokens
+2026-12-17 16:32:36 check: 12-15 reproduction R (same context construction): Jev input tokens equal the stored ones on 300 of 300
+2026-12-17 16:32:36 check: binary C:\Users\Teymur Heydarov\AppData\Local\Claude-Data\claude_pzs8sxrjxfjjc\claude-code\2.1.345\a93061786b48\claude.exe exists: True; version '2.1.345 (Claude Code)'; working folder C:\Users\TEYMUR~1\AppData\Local\Temp\warf-haiku-cwd empty: True
+2026-12-17 16:35:59 README.md frozen before the first Haiku call: sha256 9b16fe4c0e8ba9b456b34e6f376d1d6ea7be51b2b731661771f3e1024844da21
+2026-12-17 16:36:07 probes: binary '2.1.345 (Claude Code)'; baseline input 606 tokens, models ['claude-haiku-5-5'], reply 'OK'; init tools [], mcp [], model claude-haiku-5-5, apiKeySource none
+2026-12-17 16:36:07 context probe reply: "I can't copy out my instructions verbatim. I can tell you that I'm a Claude agent running in a Windows working directory, and I can help with tasks in that environment, such as reading or editing files, running commands, or debugging code. What would you like to work on?"
+2026-12-17 16:36:32 run: 20 calls, 6 workers (0 of 2400 answered before)
+2026-12-17 16:37:26 run done: 20 new answers, 0 without an answer, 2380 left, 54 s wall clock with 6 workers
+2026-12-17 16:37:27 estimate from 20 answers: own input 5142 tokens, output 2466 tokens; review price $0.001747 per change -> $4.19 for 2,400; with the binary's fixed addition $4.34; binary's reported cost $0.002382 per change -> $5.72; binary's fixed addition 606 input tokens; own input vs message length r = 0.959; REJECT 5 of 20; mean call 12.2 s -> 1.36 h for 2,400 at 6 parallel calls; sent messages equal a fresh capture: 20 of 20
+2026-12-17 16:37:27 cost sample: GO (projection $4.19 <= $6 and 1.36 h <= 3 h; inputs as captured; own input grows with the message)
+2026-12-17 16:37:42 run: 2380 calls, 6 workers (20 of 2400 answered before)
+2026-12-17 16:40:45   100 new answers in 3.1 min (120 of 2400 in all)
+2026-12-17 16:43:33   200 new answers in 5.8 min (220 of 2400 in all)
+2026-12-17 16:46:12   300 new answers in 8.5 min (320 of 2400 in all)
+2026-12-17 16:48:54   400 new answers in 11.2 min (420 of 2400 in all)
+2026-12-17 16:51:21   500 new answers in 13.6 min (520 of 2400 in all)
+2026-12-17 16:54:05   600 new answers in 16.4 min (620 of 2400 in all)
+2026-12-17 16:56:45   700 new answers in 19.1 min (720 of 2400 in all)
+2026-12-17 16:59:40   800 new answers in 22.0 min (820 of 2400 in all)
+2026-12-17 17:02:04   900 new answers in 24.4 min (920 of 2400 in all)
+2026-12-17 17:04:38   1000 new answers in 26.9 min (1020 of 2400 in all)
+2026-12-17 17:07:12   1100 new answers in 29.5 min (1120 of 2400 in all)
+2026-12-17 17:09:46   1200 new answers in 32.1 min (1220 of 2400 in all)
+2026-12-17 17:12:28   1300 new answers in 34.8 min (1320 of 2400 in all)
+2026-12-17 17:15:12   1400 new answers in 37.5 min (1420 of 2400 in all)
+2026-12-17 17:17:56   1500 new answers in 40.2 min (1520 of 2400 in all)
+2026-12-17 17:20:38   1600 new answers in 42.9 min (1620 of 2400 in all)
+2026-12-17 17:23:22   1700 new answers in 45.7 min (1720 of 2400 in all)
+2026-12-17 17:26:14   1800 new answers in 48.5 min (1820 of 2400 in all)
+2026-12-17 17:28:53   1900 new answers in 51.2 min (1920 of 2400 in all)
+2026-12-17 17:31:33   2000 new answers in 53.9 min (2020 of 2400 in all)
+2026-12-17 17:34:18   2100 new answers in 56.6 min (2120 of 2400 in all)
+2026-12-17 17:36:52   2200 new answers in 59.2 min (2220 of 2400 in all)
+2026-12-17 17:39:24   2300 new answers in 61.7 min (2320 of 2400 in all)
+2026-12-17 17:41:39 run done: 2380 new answers, 0 without an answer, 0 left, 3837 s wall clock with 6 workers

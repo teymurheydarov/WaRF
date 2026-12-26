@@ -1,0 +1,5 @@
+Stored label per both auditors (WRONG = both overturn it, RIGHT = both keep it, else DISPUTED), and H's vote; 'H right' is on the stored label
+  clean     ERR (50): DISPUTED 4: H right 1, H wrong 3; RIGHT 35: H right 25, H wrong 10; WRONG 11: H right 1, H wrong 10
+  clean     REF (50): RIGHT 48: H right 44, H wrong 4; WRONG 2: H right 0, H wrong 2
+  defective ERR (50): RIGHT 50: H right 20, H wrong 30
+  defective REF (50): DISPUTED 3: H right 1, H wrong 2; RIGHT 47: H right 35, H wrong 12
