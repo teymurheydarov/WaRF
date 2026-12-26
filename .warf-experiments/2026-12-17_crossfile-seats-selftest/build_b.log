@@ -1,0 +1,5 @@
+RocksDB: APPROVE 395 of 800; slice 118 (margin >= 1.22), misses 20; no applicable operator 79, operator 1 15, operator 2 24
+DuckDB: APPROVE 384 of 800; slice 115 (margin >= 2.24), misses 7; no applicable operator 86, operator 1 9, operator 2 20
+PPSSPP: APPROVE 406 of 800; slice 122 (margin >= 1.29), misses 19; no applicable operator 88, operator 1 14, operator 2 20
+the mutated line in WaRF's function context: not in the function context 23, no function context 47, changed 29, ambiguous in the function context 3
+control (B): every mutant parses and differs from the stored input only in its mutated line(s), their copy in the function context and (operator 3) the hunk headers (asserted for every change)

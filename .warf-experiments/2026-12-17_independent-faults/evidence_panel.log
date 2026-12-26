@@ -1,0 +1,32 @@
+
+=== RocksDB
+  B         BA  70.1%
+  PANEL3    BA  73.6%
+  EVID-SUM  BA  69.5%
+  EVID-LR   BA  70.5%
+
+=== DuckDB
+  B         BA  76.0%
+  PANEL3    BA  76.5%
+  EVID-SUM  BA  75.5%
+  EVID-LR   BA  77.1%
+
+=== PPSSPP
+  B         BA  70.0%
+  PANEL3    BA  70.8%
+  EVID-SUM  BA  71.2%
+  EVID-LR   BA  71.6%
+
+=== pooled (2,400 changes; BA = mean of the per-class accuracies)
+  B         BA  72.0%
+  PANEL3    BA  73.6%
+  EVID-SUM  BA  72.1%
+  EVID-LR   BA  73.1%
+  EVID-SUM vs PANEL3: right only in EVID-SUM 191, only in PANEL3 228, exact McNemar p 0.0785
+  EVID-SUM vs B: right only in EVID-SUM 188, only in B 187, exact McNemar p 1
+  EVID-LR vs PANEL3: right only in EVID-LR 141, only in PANEL3 154, exact McNemar p 0.485
+  EVID-LR vs B: right only in EVID-LR 126, only in B 101, exact McNemar p 0.111
+
+=== error overlap of the triples, each seat deciding alone
+  persona   n 2400; seat errors 0.280 / 0.289 / 0.284; all three wrong 0.159 (independent 0.023); 2-of-3 majority 0.277 (independent 0.196)
+  evidence  n 2183; seat errors 0.291 / 0.362 / 0.350; all three wrong 0.112 (independent 0.037); 2-of-3 majority 0.304 (independent 0.260)

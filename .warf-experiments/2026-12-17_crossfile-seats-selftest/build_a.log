@@ -1,0 +1,3 @@
+rdb: 100 changes; USE 86 (with a signature 83), DEF 82, both 76; no retrieved code (ONE keeps V0) 8; stored diff cut short 0; mean characters USE 2509, DEF 6122, ONE 14307
+ddb: 100 changes; USE 81 (with a signature 80), DEF 77, both 69; no retrieved code (ONE keeps V0) 11; stored diff cut short 0; mean characters USE 2606, DEF 4539, ONE 12195
+pp: 100 changes; USE 75 (with a signature 75), DEF 75, both 61; no retrieved code (ONE keeps V0) 11; stored diff cut short 0; mean characters USE 2116, DEF 4211, ONE 10670

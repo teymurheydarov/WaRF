@@ -1,0 +1,5 @@
+common-name lists: rdb 192, ddb 175, pp 114
+rdb: 100 changes; I: 39 multi-hunk, 100 hunks; J: 82 with other-file code, mean 3667 characters; without J: {'no declaration of a used name in another file': 18}; of the first 10 changes, both grep forms agree on 10 (the -w form passed 60 s on 0)
+ddb: 100 changes; I: 30 multi-hunk, 67 hunks; J: 77 with other-file code, mean 2936 characters; without J: {'no declaration of a used name in another file': 23}; of the first 10 changes, both grep forms agree on 7 (the -w form passed 60 s on 3)
+pp: 100 changes; I: 33 multi-hunk, 82 hunks; J: 75 with other-file code, mean 2552 characters; without J: {'no declaration of a used name in another file': 25}; of the first 10 changes, both grep forms agree on 10 (the -w form passed 60 s on 0)
+control 1: every per-hunk input parses and holds its hunk as stored; its function blocks are stored ones; every J input keeps the stored diff and function context byte for byte, and its added sections hold only context lines equal to the parent commit's files (asserted for every change)

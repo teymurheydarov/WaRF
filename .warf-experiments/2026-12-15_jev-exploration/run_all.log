@@ -1,0 +1,13 @@
+2026-12-15 15:32:52
+seat BOUNDARY, model jev-1.13 -> jev-1.13, persona 500973c48f91
+782 calls to make (1 done)
+  100 answers, input tokens 357145
+  200 answers, input tokens 693512
+  300 answers, input tokens 1044714
+  400 answers, input tokens 1415130
+  500 answers, input tokens 1727082
+  600 answers, input tokens 2106623
+  700 answers, input tokens 2484704
+done: 782 calls, input tokens 2769091 (about $0.116), errors 0
+exit 0
+2026-12-15 15:33:42

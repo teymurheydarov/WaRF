@@ -1,0 +1,47 @@
+=== Probe A: other-file evidence seats (answers: answers.jsonl)
+missing answers (a seat without its answer counts as no seat; ONE keeps V0): {'USE': 0, 'DEF': 0, 'ONE': 0, 'MUT': 0}
+
+=== RocksDB: PANEL3 floor 19 of 100 (12 misses), all three right 56, needs_other_file defects on the floor 8
+  USE  n  86; AUC 0.735 (V0 on the same changes 0.748); d' 0.711; within-class corr. with V0 +0.24, with lambda +0.20; error 0.302; rescue 9/15 (no seat on 4), on needs_other_file 4/6; damage 12/47
+  DEF  n  82; AUC 0.693 (V0 on the same changes 0.797); d' 0.784; within-class corr. with V0 +0.66, with lambda +0.74; error 0.329; rescue 2/12 (no seat on 7), on needs_other_file 2/5; damage 5/47
+  ONE  n 100; AUC 0.776 (V0 on the same changes 0.746); d' 1.031; within-class corr. with V0 +0.96, with lambda +0.89; error 0.280; rescue 1/19 (no seat on 0), on needs_other_file 1/8; damage 1/56
+
+=== DuckDB: PANEL3 floor 14 of 100 (7 misses), all three right 66, needs_other_file defects on the floor 3
+  USE  n  81; AUC 0.658 (V0 on the same changes 0.867); d' 0.658; within-class corr. with V0 +0.28, with lambda +0.28; error 0.457; rescue 2/10 (no seat on 4), on needs_other_file 0/1; damage 18/54
+  DEF  n  77; AUC 0.803 (V0 on the same changes 0.872); d' 1.211; within-class corr. with V0 +0.64, with lambda +0.64; error 0.260; rescue 2/9 (no seat on 5), on needs_other_file 0/1; damage 5/52
+  ONE  n 100; AUC 0.830 (V0 on the same changes 0.847); d' 1.335; within-class corr. with V0 +0.95, with lambda +0.92; error 0.250; rescue 0/14 (no seat on 0), on needs_other_file 0/3; damage 1/66
+
+=== PPSSPP: PANEL3 floor 16 of 100 (7 misses), all three right 54, needs_other_file defects on the floor 4
+  USE  n  75; AUC 0.583 (V0 on the same changes 0.746); d' 0.339; within-class corr. with V0 +0.48, with lambda +0.47; error 0.440; rescue 4/14 (no seat on 2), on needs_other_file 0/4; damage 13/40
+  DEF  n  75; AUC 0.657 (V0 on the same changes 0.787); d' 0.612; within-class corr. with V0 +0.63, with lambda +0.58; error 0.400; rescue 2/13 (no seat on 3), on needs_other_file 0/3; damage 10/41
+  ONE  n 100; AUC 0.739 (V0 on the same changes 0.782); d' 0.958; within-class corr. with V0 +0.95, with lambda +0.88; error 0.310; rescue 2/16 (no seat on 0), on needs_other_file 0/4; damage 3/54
+
+=== pooled (300 changes)
+  USE  rescue on the PANEL3 floor 15/39 = 0.38 [95% 0.23, 0.55] (no seat on 10); on needs_other_file 4/11; damage 43/141 = 0.30
+  DEF  rescue on the PANEL3 floor 6/34 = 0.18 [95% 0.07, 0.35] (no seat on 15); on needs_other_file 2/9; damage 20/140 = 0.14
+  ONE  rescue on the PANEL3 floor 3/49 = 0.06 [95% 0.01, 0.17] (no seat on 0); on needs_other_file 1/15; damage 5/176 = 0.03
+  evidence triple on the 206 changes with both seats: seat errors 0.277 / 0.379 / 0.335; all three wrong 0.121 (independent 0.035); majority error 0.291 = mean seat error 0.330 - good diversity 0.095 + bad diversity 0.057
+  persona  triple on the 206 changes with both seats: seat errors 0.277 / 0.277 / 0.243; all three wrong 0.141 (independent 0.019); majority error 0.262 = mean seat error 0.265 - good diversity 0.044 + bad diversity 0.040
+  BA: E 73.0%, ONE 72.0%, PANEL3 73.0%; w per fold 0.00-0.00 (mean 0.00)
+  E vs ONE: right only in E 17, only in ONE 14, exact McNemar p 0.72
+  E vs PANEL3: right only in E 0, only in PANEL3 0, exact McNemar p 1
+  USE: mean AUC over the projects 0.659 (V0 on the same changes 0.787)
+  DEF: mean AUC over the projects 0.718 (V0 on the same changes 0.818)
+  ONE: mean AUC over the projects 0.782 (V0 on the same changes 0.792)
+Go rule A as written: GO (seats meeting the rescue clause: {'USE': True, 'DEF': False}); E 73.0% vs ONE 72.0%
+Go rule A amended (the deciding one): GO (seats meeting rescue and AUC >= 0.60: {'USE': True, 'DEF': False})
+Positive control A (amended rule, measured answers): USE and DEF + 1.0 y -> GO (rescue 0.90 / 0.65, AUC 0.987 / 0.951); USE and DEF := V0 -> no go -> PASS
+
+=== Probe B: planted-defect self-test
+mutants 102, answered 102
+  all mutants (the go rule): 102 mutants (20 misses); AUROC of -Delta for misses 0.599; LR 0.11, p 0.738 (Delta coefficient -0.04); miss rate with Delta below its median (+2.82) 13/51, at or above 7/51; mean Delta misses +2.16, others +3.05; moved toward REJECT 88% -> no go
+  descriptive, RocksDB: 39 mutants (8 misses); AUROC of -Delta for misses 0.510; LR 0.05, p 0.829 (Delta coefficient -0.05); miss rate with Delta below its median (+2.01) 3/19, at or above 5/20; mean Delta misses +1.95, others +2.23; moved toward REJECT 79% -> no go
+  descriptive, DuckDB: 29 mutants (1 misses); AUROC of -Delta for misses 0.964; LR 6.92, p 0.00852 (Delta coefficient -37.59); miss rate with Delta below its median (+5.27) 1/14, at or above 0/15; mean Delta misses +0.89, others +4.80; moved toward REJECT 97% -> GO
+  descriptive, PPSSPP: 34 mutants (11 misses); AUROC of -Delta for misses 0.439; LR 0.23, p 0.631 (Delta coefficient +0.09); miss rate with Delta below its median (+1.64) 5/17, at or above 6/17; mean Delta misses +2.44, others +2.02; moved toward REJECT 91% -> no go
+  descriptive, the narrow operator reading: 50 mutants (10 misses); AUROC of -Delta for misses 0.520; LR 0.88, p 0.348 (Delta coefficient +0.18); miss rate with Delta below its median (+3.62) 6/25, at or above 4/25; mean Delta misses +3.28, others +3.44; moved toward REJECT 92% -> no go
+  descriptive, with project indicators in both models: LR 0.11, p 0.735
+  control: mutant := V0 (must not pass): 102 mutants (20 misses); AUROC of -Delta for misses 0.500; LR 0.00, p 1 (Delta coefficient +0.00); miss rate with Delta below its median (+0.00) 0/0, at or above 20/102; mean Delta misses +0.00, others +0.00; moved toward REJECT 0% -> no go
+  control: mutant r := V0 r + 0.5 e (must pass): 102 mutants (20 misses); AUROC of -Delta for misses 1.000; LR 83.28, p 7.11e-20 (Delta coefficient -98.94); miss rate with Delta below its median (+0.00) 20/20, at or above 0/82; mean Delta misses -0.50, others +0.00; moved toward REJECT 0% -> GO
+  descriptive power check: the measured mutant r + 0.5 e: 102 mutants (20 misses); AUROC of -Delta for misses 0.683; LR 1.49, p 0.222 (Delta coefficient -0.16); miss rate with Delta below its median (+2.62) 15/51, at or above 5/51; mean Delta misses +1.66, others +3.05; moved toward REJECT 83% -> no go
+Positive control B: copy does not pass, planted passes -> PASS
+Go rule B: LR p 0.738 (needs < 0.05), AUROC 0.599 (needs >= 0.60) -> NO GO

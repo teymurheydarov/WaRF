@@ -1,0 +1,36 @@
+
+== all: 6000 changes
+  BOUNDARY   error 0.282
+  LOCATE     error 0.292
+  CHECKLIST  error 0.294
+  BOUNDARY-LOCATE: P(both) 0.207 vs indep. 0.082; P(LOCATE wrong | BOUNDARY wrong) 0.73; Yule Q +0.91
+  BOUNDARY-CHECKLIST: P(both) 0.218 vs indep. 0.083; P(CHECKLIST wrong | BOUNDARY wrong) 0.77; Yule Q +0.93
+  LOCATE-CHECKLIST: P(both) 0.203 vs indep. 0.086; P(CHECKLIST wrong | LOCATE wrong) 0.69; Yule Q +0.88
+  all three wrong 0.174 (indep. 0.024)
+  2-of-3 majority error 0.281; independence with mean error 0.290 predicts 0.203
+  PANEL3 error 0.279; BOUNDARY 0.282; share of PANEL3 errors where all three seats are wrong 0.62
+  majority vs BOUNDARY: fixes 0.031, breaks 0.029
+
+== defective (errors = misses): 3000 changes
+  BOUNDARY   error 0.271
+  LOCATE     error 0.276
+  CHECKLIST  error 0.298
+  BOUNDARY-LOCATE: P(both) 0.204 vs indep. 0.075; P(LOCATE wrong | BOUNDARY wrong) 0.75; Yule Q +0.93
+  BOUNDARY-CHECKLIST: P(both) 0.219 vs indep. 0.081; P(CHECKLIST wrong | BOUNDARY wrong) 0.81; Yule Q +0.94
+  LOCATE-CHECKLIST: P(both) 0.206 vs indep. 0.082; P(CHECKLIST wrong | LOCATE wrong) 0.75; Yule Q +0.91
+  all three wrong 0.178 (indep. 0.022)
+  2-of-3 majority error 0.273; independence with mean error 0.282 predicts 0.193
+  PANEL3 error 0.275; BOUNDARY 0.271; share of PANEL3 errors where all three seats are wrong 0.65
+  majority vs BOUNDARY: fixes 0.027, breaks 0.028
+
+== clean (errors = false alarms): 3000 changes
+  BOUNDARY   error 0.294
+  LOCATE     error 0.308
+  CHECKLIST  error 0.290
+  BOUNDARY-LOCATE: P(both) 0.210 vs indep. 0.090; P(LOCATE wrong | BOUNDARY wrong) 0.72; Yule Q +0.88
+  BOUNDARY-CHECKLIST: P(both) 0.218 vs indep. 0.085; P(CHECKLIST wrong | BOUNDARY wrong) 0.74; Yule Q +0.92
+  LOCATE-CHECKLIST: P(both) 0.199 vs indep. 0.089; P(CHECKLIST wrong | LOCATE wrong) 0.65; Yule Q +0.85
+  all three wrong 0.169 (indep. 0.026)
+  2-of-3 majority error 0.289; independence with mean error 0.297 predicts 0.213
+  PANEL3 error 0.283; BOUNDARY 0.294; share of PANEL3 errors where all three seats are wrong 0.60
+  majority vs BOUNDARY: fixes 0.035, breaks 0.029

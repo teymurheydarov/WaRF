@@ -1,0 +1,35 @@
+
+=== RocksDB: 800 changes; all three PANEL3 seats wrong on 126 (15.8%)
+  view          n   error  P(w|B w)  Yule Q  right on floor
+  BOUNDARY    800   0.299      1.00   +1.00        0 / 126 
+  LOCATE      800   0.292      0.67   +0.86        0 / 126 
+  CHECKLIST   800   0.278      0.68   +0.90        0 / 126 
+  NEW         800   0.338      0.66   +0.77       34 / 126 
+  OLD         727   0.358      0.57   +0.56       47 / 117 
+  REV         800   0.407      0.62   +0.55       46 / 126 
+
+=== DuckDB: 800 changes; all three PANEL3 seats wrong on 116 (14.5%)
+  view          n   error  P(w|B w)  Yule Q  right on floor
+  BOUNDARY    800   0.240      1.00   +1.00        0 / 116 
+  LOCATE      800   0.251      0.73   +0.92        0 / 116 
+  CHECKLIST   800   0.265      0.74   +0.91        0 / 116 
+  NEW         800   0.296      0.64   +0.76       33 / 116 
+  OLD         719   0.349      0.59   +0.59       41 / 111 
+  REV         800   0.282      0.56   +0.68       47 / 116 
+
+=== PPSSPP: 800 changes; all three PANEL3 seats wrong on 139 (17.4%)
+  view          n   error  P(w|B w)  Yule Q  right on floor
+  BOUNDARY    800   0.300      1.00   +1.00        0 / 139 
+  LOCATE      800   0.324      0.69   +0.84        0 / 139 
+  CHECKLIST   800   0.309      0.74   +0.90        0 / 139 
+  NEW         800   0.311      0.63   +0.78       43 / 139 
+  OLD         737   0.379      0.63   +0.65       48 / 135 
+  REV         800   0.366      0.56   +0.52       51 / 139 
+
+=== pooled over the three sets
+  BOUNDARY   error 0.280 on 2400; right on the shared-error floor 0 / 381 (0%)
+  LOCATE     error 0.289 on 2400; right on the shared-error floor 0 / 381 (0%)
+  CHECKLIST  error 0.284 on 2400; right on the shared-error floor 0 / 381 (0%)
+  NEW        error 0.315 on 2400; right on the shared-error floor 110 / 381 (29%)
+  OLD        error 0.362 on 2183; right on the shared-error floor 136 / 363 (37%)
+  REV        error 0.352 on 2400; right on the shared-error floor 144 / 381 (38%)

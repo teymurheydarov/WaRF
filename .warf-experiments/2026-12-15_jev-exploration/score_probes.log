@@ -1,0 +1,41 @@
+
+=== RocksDB
+  control 2, reproduction R: within-class corr. with V0 0.993; AUC R 0.736 vs V0 0.733 (+0.002)
+  I: multi-hunk changes 281 of 800 (share s = 0.351); in the sample 39 (23 defective, 16 clean; left out for a missing answer 0); PANEL3's d' there d1 = 1.425 (on all multi-hunk changes 1.208)
+     AUC on the sample's multi-hunk changes: V0 0.788; R 0.792; MAX 0.806; MEAN 0.796
+     R (whole change asked again): d' 1.098; within-class corr. with lambda 0.87; formula gain g(R) +0.4
+     MAX: d' 1.149; within-class corr. with lambda 0.83, with V0 0.88, with R 0.90; g +0.0; rule s (g - g(R)) = -0.14 points (as first written: +0.17)
+     MEAN: d' 1.172; within-class corr. with lambda 0.66, with V0 0.64, with R 0.67; g +0.5; rule s (g - g(R)) = +0.02 points (as first written: +0.56)
+     control 3: a copy of V0 gives g +0.4, rule -0.03; V0 + 0.5 y gives g +8.3, rule +2.77
+  J: 82 of 100 changes have other-file code (kept V0: 18, of them missing an answer 0); AUC V0 0.733 -> J 0.740 (+0.007); within-class corr. with V0 on those 0.942
+     needs_other_file defects: 18 (15 with J): mean p(REJECT) V0 0.340 -> J 0.423; AUC against the clean changes V0 0.629 -> J 0.663
+     control 3: J := V0 gives +0.000; V0 + 0.5 y on the changes with J gives +0.099
+
+=== DuckDB
+  control 2, reproduction R: within-class corr. with V0 0.993; AUC R 0.845 vs V0 0.850 (-0.005)
+  I: multi-hunk changes 191 of 800 (share s = 0.239); in the sample 30 (17 defective, 13 clean; left out for a missing answer 0); PANEL3's d' there d1 = 1.743 (on all multi-hunk changes 1.461)
+     AUC on the sample's multi-hunk changes: V0 0.950; R 0.950; MAX 0.916; MEAN 0.923
+     R (whole change asked again): d' 2.231; within-class corr. with lambda 0.96; formula gain g(R) +9.5
+     MAX: d' 1.968; within-class corr. with lambda 0.76, with V0 0.84, with R 0.82; g +3.4; rule s (g - g(R)) = -1.47 points (as first written: +1.67)
+     MEAN: d' 2.085; within-class corr. with lambda 0.62, with V0 0.68, with R 0.66; g +5.2; rule s (g - g(R)) = -1.03 points (as first written: +2.04)
+     control 3: a copy of V0 gives g +7.6, rule -0.45; V0 + 0.5 y gives g +17.9, rule +2.00
+  J: 77 of 100 changes have other-file code (kept V0: 23, of them missing an answer 0); AUC V0 0.850 -> J 0.819 (-0.031); within-class corr. with V0 on those 0.903
+     needs_other_file defects: 15 (12 with J): mean p(REJECT) V0 0.524 -> J 0.507; AUC against the clean changes V0 0.747 -> J 0.695
+     control 3: J := V0 gives +0.000; V0 + 0.5 y on the changes with J gives +0.057
+
+=== PPSSPP
+  control 2, reproduction R: within-class corr. with V0 0.991; AUC R 0.793 vs V0 0.796 (-0.003)
+  I: multi-hunk changes 286 of 800 (share s = 0.357); in the sample 33 (21 defective, 12 clean; left out for a missing answer 0); PANEL3's d' there d1 = 0.701 (on all multi-hunk changes 0.852)
+     AUC on the sample's multi-hunk changes: V0 0.647; R 0.627; MAX 0.601; MEAN 0.635
+     R (whole change asked again): d' 0.518; within-class corr. with lambda 0.91; formula gain g(R) +1.0
+     MAX: d' 0.393; within-class corr. with lambda 0.87, with V0 0.92, with R 0.92; g +2.3; rule s (g - g(R)) = +0.45 points (as first written: +1.56)
+     MEAN: d' 0.439; within-class corr. with lambda 0.68, with V0 0.74, with R 0.72; g +0.0; rule s (g - g(R)) = -0.34 points (as first written: +0.14)
+     control 3: a copy of V0 gives g +0.7, rule -0.11; V0 + 0.5 y gives g +19.5, rule +6.60
+  J: 75 of 100 changes have other-file code (kept V0: 25, of them missing an answer 0); AUC V0 0.796 -> J 0.800 (+0.004); within-class corr. with V0 on those 0.928
+     needs_other_file defects: 13 (10 with J): mean p(REJECT) V0 0.371 -> J 0.408; AUC against the clean changes V0 0.658 -> J 0.661
+     control 3: J := V0 gives +0.000; V0 + 0.5 y on the changes with J gives +0.101
+
+Control 2 (reproduction): mean within-class corr. 0.992 (needs >= 0.90), mean AUC difference -0.002 (needs within 0.02) -> PASS
+Control 3 (scorer): I planted +3.79 (needs >= +1.5), I copy of V0 -0.20 (must stay below +1.5); J planted +0.086 (needs >= +0.02), J identity +0.000 (needs 0) -> PASS
+Go rule I (amended): s (g(view) - g(R)), mean over the projects: MAX -0.39, MEAN -0.45 (needs >= +1.5 for one of them) -> NO GO
+Go rule J: AUC gain, mean over the projects -0.007 (needs >= +0.02) -> NO GO

@@ -1,0 +1,13 @@
+Thu Dec 17 13:56:51 WEST 2026
+seat BOUNDARY, model jev-1.13 -> jev-1.13, persona 500973c48f91, WARF_HOME C:\Users\TEYMUR~1\AppData\Local\Temp\warf-seats-5ocrbr49
+844 calls to make (4 done, input tokens so far 11526)
+  100 answers, input tokens 183932
+  200 answers, input tokens 382183
+  300 answers, input tokens 633678
+  400 answers, input tokens 875547
+  500 answers, input tokens 1224500
+  600 answers, input tokens 1748254
+  700 answers, input tokens 2274329
+  800 answers, input tokens 2617951
+done: 844 calls, input tokens 2745917 (about $0.115; round so far $0.116), errors 0
+Thu Dec 17 13:57:41 WEST 2026

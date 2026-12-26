@@ -1,0 +1,26 @@
+=== A1: the formula's predicted gain over PANEL3 on each seat's changes (points of balanced accuracy)
+  RocksDB  USE: d1 (lambda) 0.947, d2 0.711, within-class corr. +0.20 -> +2.47
+  RocksDB  DEF: d1 (lambda) 1.412, d2 0.784, within-class corr. +0.74 -> +0.81
+  DuckDB   USE: d1 (lambda) 1.637, d2 0.658, within-class corr. +0.28 -> +0.19
+  DuckDB   DEF: d1 (lambda) 1.712, d2 1.211, within-class corr. +0.64 -> +0.09
+  PPSSPP   USE: d1 (lambda) 1.095, d2 0.339, within-class corr. +0.47 -> +0.33
+  PPSSPP   DEF: d1 (lambda) 1.127, d2 0.612, within-class corr. +0.58 -> +0.02
+  mean over the projects, USE: +0.99
+  mean over the projects, DEF: +0.31
+
+=== A2: E with an intercept, lambda - w cover + c, fitted per fold (post hoc)
+  w per fold 0.00-0.00, intercept -0.39 to -0.06; balanced accuracy 73.0% (PANEL3 73.0%, ONE 72.0%, preregistered E 73.0%)
+
+=== A3: linear terms instead of the cover term, lambda + w . evidence, (w >= 0) per fold (post hoc)
+  USE: w per fold 0.00-0.28; balanced accuracy 73.3% (PANEL3 73.0%, ONE 72.0%)
+  DEF: w per fold 0.00-0.00; balanced accuracy 73.0% (PANEL3 73.0%, ONE 72.0%)
+
+=== B1: Delta of probe B
+  Delta: mean +2.88, sd 2.27, median +2.82; mutants that turn the readout to REJECT (p > 0.5): 44 of 102
+  operator 1: 38 mutants (7 misses), mean Delta +3.57
+  operator 2: 64 mutants (13 misses), mean Delta +2.46
+  within-slice correlation of Delta with |margin| +0.36; AUROC for misses of -|margin| 0.775, of the mutant's own REJECT log-odds 0.484
+  power check, planted shift 0.5 on the misses: AUROC 0.683, LR p 0.222 -> does not pass
+  power check, planted shift 1.0 on the misses: AUROC 0.736, LR p 0.0353 -> passes
+  power check, planted shift 1.5 on the misses: AUROC 0.780, LR p 0.00294 -> passes
+  power check, planted shift 2.0 on the misses: AUROC 0.822, LR p 0.000137 -> passes
