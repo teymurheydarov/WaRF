@@ -1,0 +1,24 @@
+changed lines: 8400 of 8400 as in the measurement
+changes without a risk: 0
+by risk   35.0 / 51.5 / 70.5% of the defects in 5 / 10 / 20% of the changed changes  (plan: 35.0 / 51.5 / 70.5)  equal
+per line  24.0 / 37.4 / 53.8% of the defects in 5 / 10 / 20% of the changed lines    (plan: 24.0 / 37.4 / 53.8)  equal
+
+200 RocksDB changes, 4 with a known defect: they stand at [2, 14, 21, 45] (plan: 2, 14, 21, 45); the first 12 printed rows are those of the plan
+
+  Read in this order, riskiest first (a score for ordering, not a probability)
+     #   risk  lines  verdict          commit    file
+     1  +4.12     99  REJECT  MEDIUM   560906ab  examples/rocksdb_backup_restore_example.cc
+     2  +3.61    333  REJECT  MEDIUM   cf3da899  table/cuckoo_table_builder.cc
+     3  +2.66     86  REJECT  MEDIUM   7842920b  db/write_controller.cc
+     4  +2.58     54  REJECT  MEDIUM   be7703b2  db/experimental.cc
+     5  +2.45      2  REJECT  MEDIUM   ebab2e2d  utilities/blob_db/blob_log_writer.cc
+     6  +2.33     32  REJECT  MEDIUM   f2f034ef  utilities/blob_db/blob_db_test.cc
+     7  +2.29     51  REJECT  MEDIUM   8aa99fc7  table/block_based/filter_policy.cc
+     8  +2.12     19  REJECT  MEDIUM   daa816c4  port/port_android.h
+     9  +1.96     26  REJECT  MEDIUM   0c2bd5cb  utilities/transactions/transaction_db_impl.cc
+    10  +1.84     10  REJECT  MEDIUM   8f4e1c1c  util/options_builder.cc
+    11  +1.84     11  REJECT  MEDIUM   f0fe9126  db/write_callback_test.cc
+    12  +1.63     92  REJECT  MEDIUM   fb63d9b4  table/table_test.cc
+  188 more: --top 0 shows all
+
+PASSED

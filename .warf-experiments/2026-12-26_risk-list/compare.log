@@ -1,0 +1,73 @@
+before = 568a564, after = the working copy; exit code, stdout and stderr
+
+as expected  same       exit 1 / 1    1340 /   1340 characters  normal
+as expected  same       exit 1 / 1    9197 /   9197 characters  normal, JSON
+as expected  same       exit 1 / 1    1260 /   1260 characters  rerun
+as expected  same       exit 1 / 1    9197 /   9197 characters  rerun, JSON
+as expected  same       exit 1 / 1    1341 /   1341 characters  normal --force
+as expected  same       exit 1 / 1    9197 /   9197 characters  normal --force, JSON
+as expected  same       exit 1 / 1    7468 /   7468 characters  normal --force --verbose
+as expected  same       exit 1 / 1    9197 /   9197 characters  normal --force --verbose, JSON
+as expected  same       exit 1 / 1    1347 /   1347 characters  normal --force --domain SECURITY
+as expected  same       exit 1 / 1    9203 /   9203 characters  normal --force --domain SECURITY, JSON
+as expected  same       exit 1 / 1    1341 /   1341 characters  normal --force --commit-context
+as expected  same       exit 1 / 1    9197 /   9197 characters  normal --force --commit-context, JSON
+as expected  same       exit 1 / 1    1341 /   1341 characters  normal --force --aggregate logodds
+as expected  same       exit 1 / 1   10828 /  10828 characters  normal --force --aggregate logodds, JSON
+as expected  same       exit 1 / 1    1485 /   1485 characters  normal --profile plain --debate
+as expected  same       exit 1 / 1   16035 /  16035 characters  normal --profile plain --debate, JSON
+as expected  same       exit 0 / 0    1261 /   1261 characters  normal --fail-on HIGH
+as expected  same       exit 0 / 0    9198 /   9198 characters  normal --fail-on HIGH, JSON
+as expected  same       exit 1 / 1    1435 /   1435 characters  normal --force --oracle REJECT
+as expected  same       exit 1 / 1   12914 /  12914 characters  normal --force --oracle REJECT, JSON
+as expected  same       exit 1 / 1    1481 /   1481 characters  normal --force --agents LOCATE
+as expected  same       exit 1 / 1    4988 /   4988 characters  normal --force --agents LOCATE, JSON
+as expected  same       exit 1 / 1    1390 /   1390 characters  normal --context 3
+as expected  same       exit 1 / 1    4988 /   4988 characters  normal --context 3, JSON
+as expected  same       exit 1 / 1    1394 /   1394 characters  named by its hash
+as expected  same       exit 1 / 1    5022 /   5022 characters  named by its hash, JSON
+as expected  same       exit 2 / 2    1428 /   1428 characters  one file fails
+as expected  same       exit 2 / 2    7547 /   7547 characters  one file fails, JSON
+as expected  same       exit 2 / 2    1337 /   1337 characters  stopped after three errors
+as expected  same       exit 2 / 2    2509 /   2509 characters  stopped after three errors, JSON
+as expected  same       exit 2 / 2    2690 /   2690 characters  stopped, --verbose
+as expected  same       exit 2 / 2    2509 /   2509 characters  stopped, --verbose, JSON
+as expected  same       exit 0 / 0      50 /     50 characters  no source file
+as expected  same       exit 0 / 0     301 /    301 characters  no source file, JSON
+as expected  same       exit 0 / 0     997 /    997 characters  merge
+as expected  same       exit 0 / 0    2083 /   2083 characters  merge, JSON
+as expected  same       exit 1 / 1    3412 /   3412 characters  first commit, a large one
+as expected  same       exit 1 / 1   45026 /  45026 characters  first commit, a large one, JSON
+as expected  same       exit 2 / 2       0 /      0 characters  unknown commit
+as expected  same       exit 2 / 2       0 /      0 characters  unknown commit, JSON
+as expected  same       exit 1 / 1    1062 /   1062 characters  an SVN revision
+as expected  same       exit 1 / 1    2078 /   2078 characters  an SVN revision, JSON
+as expected  same       exit 2 / 2     170 /    170 characters  directory, a terminal, n
+as expected  same       exit 2 / 2     170 /    170 characters  directory, a terminal, no answer
+as expected  same       exit 1 / 1    1898 /   1898 characters  directory, ten files at a terminal
+as expected  same       exit 1 / 1   14421 /  14421 characters  directory, ten files at a terminal, JSON
+as expected  same       exit 2 / 2     207 /    207 characters  directory, a terminal, n, ten files done
+as expected  same       exit 1 / 1    2647 /   2647 characters  directory, a terminal, y
+as expected  same       exit 1 / 1      63 /     63 characters  directory, a rerun
+as expected  same       exit 1 / 1   35624 /  35624 characters  directory, a rerun, JSON
+as expected  same       exit 1 / 1    3205 /   3205 characters  directory, no terminal
+as expected  same       exit 1 / 1   44724 /  44724 characters  directory, no terminal, JSON
+as expected  same       exit 0 / 0    2056 /   2056 characters  one file
+as expected  same       exit 0 / 0    1198 /   1198 characters  one file, JSON
+as expected  same       exit 2 / 2    1355 /   1355 characters  errors with reviews in between
+as expected  same       exit 0 / 0  217338 / 217338 characters  the session log of all these
+as expected  different  exit 2 / 2    1412 /   1373 characters  DIFFERS: the same errors on a rerun
+                 first difference in stdout: '' / 'two.py    [already reviewed: APPROVE MEDIUM]'
+as expected  different  exit 2 / 0      63 /   1002 characters  DIFFERS: a C++ file with a page break
+                 first difference in stdout: '' / 'paged.cc  ...'
+                 first difference in stderr: 'IndexError: list index out of range' / ''
+as expected  different  exit 2 / 1       0 /  13581 characters  DIFFERS: a range
+                 first difference in stdout: '' / '{'
+                 first difference in stderr: '' / 'Reading 4 commit(s) of HEAD~4..HEAD ...'
+as expected  different  exit 1 / 2    1398 /   1412 characters  DIFFERS: an error without a message
+                 first difference in stdout: '' / 'ERROR   : 1'
+as expected  different  exit 2 / 2     388 /   1415 characters  DIFFERS: a file that cannot be prepared
+                 first difference in stdout: '' / 'two.py    ERROR (<n>s): cannot be prepared'
+                 first difference in stderr: 'RuntimeError: cannot be prepared' / ''
+
+61 of 61 cases as expected

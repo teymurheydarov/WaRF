@@ -1,0 +1,8 @@
+WaRF f811077..dde8686b: 10 changes
+  ok    1 all reviewed and listed, 48 requests, exit code 1
+  ok    1 in the order of a calculation of its own, risks from +4.20 to +2.33
+  ok    2 the same command again: the same list, 0 requests
+  ok    3 no credit after 24 requests: exit code 2, 3 changes listed, 7 named as not reviewed
+  ok    3 the same command goes on: 3 reused, 27 requests, and the list is that of 1
+
+PASSED

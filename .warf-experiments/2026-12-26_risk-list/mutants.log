@@ -1,0 +1,90 @@
+control: the unchanged copy passes the three test programs
+
+caught  a range is read as one diff: FAIL C++ files: the changes of both commits are reviewed (exit 2, [] )
+caught  merges are reviewed too: FAIL every commit once, oldest first, the merge left out, a file changed twice is there twice: ['B1', 'B2', 'B2', 'B5']
+caught  newest commit first: FAIL C++ files: the changes of both commits are reviewed (exit 0, ['A2', 'A1'] )
+caught  '..' in a search text is a range: FAIL :/pri..te is one commit, not a range that ends there: range, ['B0', 'B1', 'B2', 'B5', 'B6', 'B7']
+caught  a search text or a date makes it one commit: FAIL HEAD@{1}..HEAD is a range: commit, []
+caught  what git cannot read is one commit: FAIL no-such-commit..HEAD --top 5: warf review-commit: error: --top and --per-line are for the list of a range A..B; a single
+caught  --context is ignored: FAIL --context sets the lines shown around a change
+caught  every change is LOGIC: FAIL each change gets its own domain: LOGIC
+caught  a page break ends a line: FAIL the added line has its number in the file: [8]
+caught  a range in an SVN checkout goes to git: FAIL a range in an SVN checkout: Error getting diff: fatal: not a git repository (or any of the parent directories): .git
+caught  a session names the range, not its commit: FAIL every commit once, oldest first, the merge left out, a file changed twice is there twice: ['B0', 'side.cc', 'B0']
+caught  an error in a range does not name its commit: TypeError: name() missing 1 required positional argument: 'file'
+caught  commit context of the first commit for all: FAIL --commit-context shows a change the rest of its own commit
+caught  the same change is reviewed twice in a range: FAIL the same change again in the range is not asked again: ['R1', 'R1', 'R1', 'R0', 'R0', 'R0', 'R1', 'R1', 'R1']
+caught  risk upside down: FAIL LOGIC p = 0.8, 0.6, 0.5: -0.5973
+caught  the domain's threshold is ignored: FAIL SECURITY p = 0.8, 0.6, 0.5: +0.5973
+caught  a seat without a probability counts as 50%: FAIL nor does a text agent, whatever its words say
+caught  round 1 counts after a debate: FAIL after a debate the seats' final answers count, those behind the verdict
+caught  no probability is risk 0: FAIL without any stated probability there is no risk
+caught  sorted by the capped evidence: FAIL the ranking goes by risk, equal ones in the order of the review: ['one', 'three', 'moved.cc', 'two', 'four', 'five']
+caught  safest first: FAIL the ranking goes by risk, equal ones in the order of the review: ['two', 'moved.cc', 'four', 'five', 'one', 'three']
+caught  per line: the line to open the change is forgotten: FAIL risk 0 on nine lines: 2% over ten
+caught  per line: renames come first: FAIL --per-line: risk per changed line, and last what has no line to read: ['one', 'moved.cc', 'four', 'five', 'three', 'two']
+caught  --per-line does nothing in the printed list: FAIL --per-line: risk per changed line, and last what has no line to read: ['three', 'one', 'four', 'five', 'moved.cc', 'two']
+caught  --per-line does nothing in the JSON: FAIL --json says which order it is: risk, risk_per_line
+caught  without a risk: not the rejected ones first: FAIL text agents only: no risk, the rejected ones first: ['one', 'two', 'three', 'four', 'five', 'moved.cc']
+caught  the no-newline mark counts as a line: FAIL three added and two removed, then one of each: 6
+caught  removed lines are not counted: FAIL three added and two removed, then one of each: 4
+caught  lines outside of a hunk are counted: FAIL three added and two removed, then one of each: 10
+caught  too long for the model counts toward the stop: FAIL files too long for the model do not stop it, or no rerun would get past them (2, {'total': 8, 'approve': 1, 'reject': 0, 'error': 7, 'failing': 0
+caught  a file that cannot be prepared counts toward the stop: FAIL a file that cannot be prepared is one error, and three in a row do not stop the run (2, {'total': 8, 'approve': 2, 'reject': 0, 'error': 6, 'fail
+caught  abstention of all seats counts toward the stop: FAIL nor do three changes on which every seat abstains ({'total': 4, 'approve': 0, 'reject': 0, 'error': 4, 'failing': 0, 'reused': 0})
+caught  abstention of all seats is an ordinary error: FAIL nor do three changes on which every seat abstains ({'total': 4, 'approve': 0, 'reject': 0, 'error': 4, 'failing': 0, 'reused': 0})
+caught  abstention of one seat and silence of the other is for good: FAIL but three on which one seat abstains and the other times out do: the next run may get its answer ({'total': 4, 'approve': 1, 'reject': 0, 'error'
+caught  such errors never count, not even in one commit: FAIL in a single commit three of them stop it, as before: ['L1', 'L2', 'L3', 'L4']
+caught  a finished review in between does not end a row of errors: FAIL nor with a finished review in between: a rerun with the same errors gives the same list: ['E8', 'E1', 'E4', 'E7']
+caught  a finished review behind the stop is lost: FAIL a finished review behind the stop still counts and is listed: ['E1'], {'total': 8, 'approve': 1, 'reject': 0, 'error': 7, 'failing': 0, 'reused':
+caught  Ctrl+C is reported as exhausted quota: FAIL after Ctrl+C too: ['E8', 'E1', 'E7']
+caught  the stop is not on the screen while the log is searched: FAIL which is on the screen before the log is searched, and only for files it knows
+caught  a rerun with learned weights is promised to go on: FAIL with --aggregate learned the output does not promise that
+caught  too long starts the count again: FAIL three errors with such a file among them still stop the run: ['E1', 'E2', 'E3', 'E4', 'E5', 'E6', 'E7', 'E8', 'E9']
+caught  a file that cannot be prepared ends the run: FAIL 47856bd6ace0c9bfb596d1ab708f9f5982120331..83d834c84407d6807d077bb5155b6b8d9586a1b1 --force --json gives a document: exit 2, ['(set WARF_TRACEBACK
+caught  an error without a message passes as a review: FAIL a file that cannot be prepared is one error, and three in a row do not stop the run (0, {'total': 8, 'approve': 5, 'reject': 0, 'error': 0, 'fail
+caught  what a stopped run did not reach is not named: FAIL exit 2, and what was not reviewed counts as an error (2, {'total': 4, 'approve': 1, 'reject': 0, 'error': 3, 'failing': 0, 'reused': 0})
+caught  HTTP 413 is an ordinary error: FAIL HTTP 413 -> ProviderError: http://127.0.0.1:64309: the request is too large (HTTP 413: {"error": "b
+caught  every HTTP 400 is 'too long': FAIL HTTP 400 -> InputTooLong: http://127.0.0.1:64353: the input exceeds the model's context (HTTP 400:
+caught  OpenRouter's name for 'too long' is not known: FAIL HTTP 400 -> ProviderError: http://127.0.0.1:64380 returned HTTP 400: {"error": {"code": 400, "messa
+caught  a text model's 'too long' is an ordinary error: FAIL openai_compat: HTTP 400 -> ProviderError: http://127.0.0.1:64379 returned HTTP 400: {"error": {"messag
+caught  a text model's error is cut before it is read: FAIL openai_compat: HTTP 400 -> ProviderError: http://127.0.0.1:64454 returned HTTP 400: {"error": {"messag
+caught  only the start of an error text is read: FAIL HTTP 400 -> ProviderError: http://127.0.0.1:64453 returned HTTP 400: {"error": {"code": 400, "messa
+caught  the reason of a failed seat is lost: FAIL a review of an input too long for the model says so to its caller
+caught  a range prints the block Flagged as well: FAIL with nothing left out, and in place of the block of rejected files
+caught  the progress lines do not name the commit: FAIL a progress line names the commit
+caught  an error of several lines takes several rows: FAIL an error of several lines takes one row
+caught  an error that starts with an empty line has no reason: FAIL the same for a human, below the list
+caught  --top limits only the list itself: FAIL --top 2 limits them as well
+caught  no remark on two versions of the panel: FAIL reviews by two versions of Jev in one list: no remark
+caught  a text agent's model is a version of the panel: FAIL a seat of two versions, another model that states no probability: ['BOUNDARY']
+caught  nothing on the screen while git reads the commits: FAIL how many commits are read is on the screen before git reads them
+caught  a changed persona is the same version: FAIL a seat of two versions, another persona: []
+caught  two seats count as two versions of one: FAIL a seat of two versions, another model: ['seat']
+caught  --top is ignored: FAIL --top 2 shows two rows
+caught  --top 0 prints nothing: FAIL the output names them all the same
+caught  wrong number of rows left out: FAIL --top 2 shows two rows
+caught  the dashboards' message after the list: FAIL at the very end of the output
+caught  a single commit gets a list too: FAIL and its output no list
+caught  a single commit gets a ranking too: FAIL its document has no ranking: ['schema', 'mode', 'commit', 'repo', 'fail_on', 'summary', 'reviews', 'sorted_by', 'ranking']
+caught  --oracle labels a whole range: FAIL HEAD~2..HEAD --oracle APPROVE: not refused
+caught  --top and --per-line are ignored for one commit: FAIL HEAD --top 5: not refused
+caught  a negative --top is taken: FAIL HEAD~2..HEAD --top -1: not refused
+caught  a large range starts without asking: FAIL at a terminal it asks; declining reviews nothing and exits 2 (0, 63)
+caught  20 changes are asked about: FAIL 20 changes are reviewed without asking (0)
+caught  the question counts what is finished: FAIL the question names what is left to review (2)
+caught  no answer is a yes: FAIL no answer is no review either (0)
+caught  --json asks: FAIL --json never asks (20 in the ranking)
+caught  declining exits 0: FAIL at a terminal it asks; declining reviews nothing and exits 2 (0, 0)
+caught  a finished review behind the stop is lost in a single commit: FAIL where a finished review behind the stop still counts too: {'total': 4, 'approve': 0, 'reject': 0, 'error': 4, 'failing': 0, 'reused': 0}
+caught  a reused review does not end a row of errors in a single commit: FAIL and one between errors ends their row: ['T1', 'T2', 'T4']
+caught  finished reviews behind the stop count as not reviewed: FAIL after Ctrl+C too: ['E8', 'E1', 'E7']
+caught  a form feed that stays shifts the C++ context: FAIL kept.cc: the changed function is shown, and nothing else: 'ction-aware diff)\n\nint f() {\n return 1;\n}\n'
+caught  the end of a file is one more line: FAIL plain.h: the changed function is shown, and nothing else: ' (WaRF function-aware diff)\n\nint g(int a3);\n\n'
+caught  a folder that does not exist ends in a traceback: NotADirectoryError: [WinError 267] The directory name is invalid
+caught  the remark covers only the rows shown: FAIL the rows that --top leaves out count for this remark
+caught  a file that cannot be prepared ends the question: FAIL a file that cannot be prepared is left as well
+caught  every file is prepared before the question: FAIL which is on the screen before the log is searched, and only for files it knows
+caught  the lookup wants the name at the start of the entry: FAIL a progress line names the commit
+
+86 of 86 breaks caught

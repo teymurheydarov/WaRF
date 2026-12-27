@@ -11,6 +11,8 @@ Public API:
   detect_vcs(repo)            → 'git' | 'svn'
   get_diff(repo, revision, context) → unified diff string
   get_message(repo, revision) → commit message string
+  is_range(repo, revision)    → whether that is a range A..B, not one commit
+  range_commits(repo, revisions) → the commits of a git range A..B
 """
 import re
 import subprocess
@@ -52,6 +54,28 @@ def get_diff(repo: str, revision: str, context: int = 30) -> str:
                      f"-U{context}", revision], cwd=repo)
     # SVN: -c N means diff of r(N-1)→rN; -x passes flags to the diff tool
     return _run(["svn", "diff", f"-c{revision}", "-x", f"-U{context}", repo])
+
+
+def is_range(repo: str, revision: str) -> bool:
+    """Whether a revision is a range A..B. Only git can tell: ".." also stands in a search text (:/text, ^{/text}) or a
+    date (@{date}), which name one commit and can be an end of a range. What git cannot read counts as a range:
+    range_commits then says why."""
+    if ".." not in revision or detect_vcs(repo) != "git":
+        return ".." in revision
+    try:
+        _run(["git", "rev-parse", "--verify", "--quiet", revision], cwd=repo)      # fails unless it is one object
+    except (RuntimeError, OSError):
+        return True
+    return False
+
+
+def range_commits(repo: str, revisions: str) -> list[str]:
+    """The commits of a git range A..B as full hashes, oldest first. Merges are left out: the commits one brings
+    in are in the range themselves."""
+    if detect_vcs(repo) != "git":
+        raise RuntimeError(f"{revisions} is a range of commits, which needs a git repository; "
+                           f"SVN revisions are reviewed one at a time")
+    return _run(["git", "rev-list", "--reverse", "--no-merges", revisions, "--"], cwd=repo).split()
 
 
 def get_message(repo: str, revision: str) -> str:

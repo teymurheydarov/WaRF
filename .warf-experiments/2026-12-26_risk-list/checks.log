@@ -1,0 +1,26 @@
+1. Share of the defects in 5 / 10 / 20% of the changes, and in 5 / 10 / 20% of the changed lines (1.16, no labels, 2% defects)
+   by risk                    changes 35.0 / 51.5 / 70.5%   lines 14.5 / 24.7 / 38.3%
+   by risk per changed line   changes 16.3 / 25.9 / 44.7%   lines 24.0 / 37.4 / 53.8%
+   largest change first       changes 26.4 / 40.1 / 58.5%   lines  1.0 /  4.7 / 11.4%
+
+2. By risk per changed line, with another assumed defect rate in the score
+    0.2%   changes 20.2 / 30.4 / 48.2%   lines 25.1 / 36.6 / 52.3%
+    1.0%   changes 18.4 / 28.1 / 46.5%   lines 24.5 / 37.0 / 53.6%
+    2.0%   changes 16.3 / 25.9 / 44.7%   lines 24.0 / 37.4 / 53.8%
+    5.0%   changes 13.4 / 22.4 / 38.9%   lines 25.6 / 37.1 / 54.1%
+   10.0%   changes 10.7 / 19.1 / 33.3%   lines 24.4 / 36.0 / 53.9%
+   30.0%   changes  6.0 / 12.0 / 23.0%   lines 22.1 / 33.8 / 50.0%
+   50.0%   changes  4.6 /  8.5 / 17.5%   lines 20.4 / 30.2 / 47.6%
+
+3. Calibrated panel (Platt fits of the other folds), seats asked in the order BOUNDARY, LOCATE, CHECKLIST
+   stopped before the third seat: 41.9% of the changes, 47.5% of the defects
+   risk from all three seats       35.0 / 51.5 / 70.5%
+   risk from the seats asked       32.8 / 51.0 / 70.5%
+
+4. Half of the sessions on the old versions (mean of 50 draws) 32.2 / 49.0 / 68.7%   only old 30.3 / 46.5 / 67.0%   only 1.16 35.0 / 51.5 / 70.5%
+
+5. Lists of N changes, 2% with a defect: defects among the first 10 / 20 rows, of all; share of the lists whose first 20 rows hold at least one
+      50 changes: 0.71 / 0.88 of 1; 88%   (random order: 0.20 / 0.40)
+     100 changes: 1.05 / 1.41 of 2; 91%   (random order: 0.20 / 0.40)
+     300 changes: 1.69 / 2.47 of 6; 96%   (random order: 0.20 / 0.40)
+    1000 changes: 2.27 / 4.11 of 20; 99%   (random order: 0.20 / 0.40)

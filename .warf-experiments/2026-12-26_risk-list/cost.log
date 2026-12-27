@@ -1,0 +1,19 @@
+ten paid reviews: 48 requests, 452,341 tokens, $0.0095
+tokens of a request = 85 + 328 per 1,000 characters; per review off by at most 20%
+
+gismo6, the last 100 changes, in 41 commits: 720 requests, $1.78
+   median change $0.00018; the four most expensive are 93% of the cost, the other 96 cost $0.12
+   $0.51: 98 requests, the largest about 247,149 tokens (fits the limit of 262,144)
+   $0.39: 85 requests, the largest about 216,664 tokens (fits the limit of 262,144)
+   $0.39: 85 requests, the largest about 216,661 tokens (fits the limit of 262,144)
+   $0.39: 84 requests, the largest about 219,227 tokens (fits the limit of 262,144)
+   41b3d707..HEAD, all after the newest of these: 8 changes, 49 requests, $0.057
+   of all 4,792 commits (merges left out) 3,865 touch a source file, 1,939 of these only one (50%)
+
+myDraftCasADI, the last 54 changes, in 12 commits: 200 requests, $0.04
+   median change $0.00041; the four most expensive are 37% of the cost, the other 50 cost $0.02
+   $0.00: 11 requests, the largest about 21,456 tokens (fits the limit of 262,144)
+   $0.00: 10 requests, the largest about 19,250 tokens (fits the limit of 262,144)
+   $0.00: 9 requests, the largest about 16,785 tokens (fits the limit of 262,144)
+   $0.00: 7 requests, the largest about 19,394 tokens (fits the limit of 262,144)
+   of all 18 commits (merges left out) 13 touch a source file, 1 of these only one (8%)

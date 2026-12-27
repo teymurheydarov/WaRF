@@ -85,7 +85,8 @@ WaRF incorrectly and will act on noise — see §3.
 
 ### Reviewing many files
 
-A directory or commit review returns an envelope instead of a bare record:
+A review of a directory, a commit or a range of commits returns an envelope instead of a
+bare record:
 
 ```json
 {
@@ -98,8 +99,9 @@ A directory or commit review returns an envelope instead of a bare record:
 }
 ```
 
-`mode` is `"directory"` or `"commit"` (a commit envelope carries `commit` and `repo`
-instead of `root`). **`summary.failing`** counts only the files that met the
+`mode` is `"directory"`, `"commit"` or `"range"` (instead of `root`, a commit envelope
+carries `commit` and `repo`, a range envelope `range` and `repo`).
+**`summary.failing`** counts only the files that met the
 `--fail-on` threshold — it is the number that drives the exit code, and it is
 normally smaller than `summary.reject`. Report `failing`, not `reject`, when telling
 a human whether a change is blocked.
@@ -107,6 +109,13 @@ a human whether a change is blocked.
 Files that errored appear in `reviews` as `{"artifact": ..., "decision": "ERROR",
 "error": "..."}` with no verdict fields; so do files a stopped run never reached
 (`"error": "not reviewed: the run stopped before it"`).
+
+A range (`review-commit A..B`) adds **`ranking`**: every reviewed change, riskiest first, as
+`{session_id, commit, file, risk, lines, decision, confidence}`. `sorted_by` is `"risk"`, or
+`"risk_per_line"` with `--per-line`. Use it to tell a human what to read first. It is not a
+verdict: `risk` is a score for ordering, not a probability, and neither §2 nor the exit code
+depends on it. `risk` is `null` when no seat stated a probability; these changes stand last.
+`reviews` stays in the order of the review.
 
 A rerun does not review a file again when an earlier session reviewed the same input
 (its `input_sha256`: the same file bytes, or for a commit the same patch) with the same
@@ -158,7 +167,7 @@ warf review src/ --fail-on HIGH --json
 |---|---|
 | `0` | Nothing met the `--fail-on` threshold. Proceed. |
 | `1` | At least one `REJECT` met the threshold. WaRF ran correctly and objected. |
-| `2` | **WaRF could not run.** Bad path, unreadable diff, no matching session, or a file of a directory or commit review that errored or was never reached. |
+| `2` | **WaRF could not run.** Bad path, unreadable diff, no matching session, or a file of a directory, commit or range review that errored or was never reached. |
 
 Never treat `2` as a review verdict. It means the review did not happen — a build
 that conflates it with `1` will report a nonexistent defect, and one that conflates

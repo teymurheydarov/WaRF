@@ -1,0 +1,82 @@
+$ warf review-commit f811077..dde8686b --repo .
+  Reading 3 commit(s) of f811077..dde8686b ...
+
+=== WaRF GIT Review: f811077..dde8686b  [10 file(s) in 3 commit(s)]  profile=default ===
+
+  f0c861e1  score_audit.py     ...
+  f0c861e1  score_audit.py     [LOGIC     ]  REJECT   MEDIUM  L=-0.762  (3s)  ← REJECT
+  f0c861e1  select_audit.py    ...
+  f0c861e1  select_audit.py    [SECURITY  ]  APPROVE  MEDIUM  L=+1.471  (3s)
+  cf560597  run_haiku.py       ...
+  cf560597  run_haiku.py       [SECURITY  ]  REJECT   MEDIUM  L=-1.879  (3s)  ← REJECT
+  cf560597  score_haiku.py     ...
+  cf560597  score_haiku.py     [SECURITY  ]  REJECT   MEDIUM  L=-0.762  (3s)  ← REJECT
+  dde8686b  test_alias.py      ...
+  dde8686b  test_alias.py      [PERFORMANCE]  APPROVE  MEDIUM  L=+1.471  (3s)
+  dde8686b  test_systemone.py  ...
+  dde8686b  test_systemone.py  [PERFORMANCE]  APPROVE  MEDIUM  L=+0.354  (1s)
+  dde8686b  calibration.py     ...
+  dde8686b  calibration.py     [PERFORMANCE]  APPROVE  MEDIUM  L=+1.471  (1s)
+  dde8686b  logger.py          ...
+  dde8686b  logger.py          [LOGIC     ]  APPROVE  MEDIUM  L=+1.471  (2s)
+  dde8686b  orchestrator.py    ...
+  dde8686b  orchestrator.py    [SECURITY  ]  REJECT   MEDIUM  L=-1.879  (2s)  ← REJECT
+  dde8686b  providers.py       ...
+  dde8686b  providers.py       [SECURITY  ]  APPROVE  MEDIUM  L=+1.471  (1s)
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  Range   : f811077..dde8686b  (3 commits, merges left out)
+  Total   : 10
+  APPROVE : 6
+  REJECT  : 4  ← needs review
+Sessions: 10  oracle-labelled: 0
+Written: <home>\dashboard.html
+No oracle sessions found in <home>\sessions.jsonl
+Written: <home>\token_cost_chart.html
+Sessions: 10  |  SPRT early-stop: 0
+No oracle-labelled sessions found.
+Written: <home>\why_not_two_agents.html
+  n=2: max-Λ(rej)=1.253  max-Λ(app)=0.981  can reach: neither
+  n=3: max-Λ(rej)=1.879  max-Λ(app)=1.471  can reach: neither
+  n=4: max-Λ(rej)=2.506  max-Λ(app)=1.962  can reach: REJECT
+  n=5: max-Λ(rej)=3.132  max-Λ(app)=2.452  can reach: REJECT
+  HTML updated -> dashboard + weight_trajectories + token_cost_chart + confidence_calibration + slide06 + why_not_two_agents
+
+  Read in this order, riskiest first (a score for ordering, not a probability)
+     #   risk  lines  verdict          commit    file
+     1  +2.21    274  REJECT  MEDIUM   cf560597  .warf-experiments/2026-12-08_haiku-vs-jev/run_haiku.py
+     2  +0.83    217  REJECT  MEDIUM   cf560597  .warf-experiments/2026-12-08_haiku-vs-jev/score_haiku.py
+     3  +0.72     70  REJECT  MEDIUM   dde8686b  warf/orchestrator.py
+     4  +0.19    247  REJECT  MEDIUM   f0c861e1  .warf-experiments/2026-12-06_label-audit/score_audit.py
+     5  -0.40    247  APPROVE MEDIUM   f0c861e1  .warf-experiments/2026-12-06_label-audit/select_audit.py
+     6  -1.08     20  APPROVE MEDIUM   dde8686b  warf/calibration.py
+     7  -1.20     10  APPROVE MEDIUM   dde8686b  warf/providers.py
+     8  -1.28    212  APPROVE MEDIUM   dde8686b  tools/test_alias.py
+     9  -1.34      5  APPROVE MEDIUM   dde8686b  tools/test_systemone.py
+    10  -2.12      2  APPROVE MEDIUM   dde8686b  warf/logger.py
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  ok    ten changes reviewed, exit code 1, 26 s
+  ok    by three seats each, all on ['jev-1.16']
+  ok    452,341 input tokens, $0.0095 at the list price
+  ok    the list is the end of the output
+  ok    the same command again asks Jev nothing: {'total': 10, 'approve': 6, 'reject': 4, 'error': 0, 'failing': 4, 'reused': 10}, exit code 1, 2 s
+  ok    and gives the same list, in the JSON too
+
+  Read in this order, highest risk per line first (a score for ordering, not a probability)
+     #   risk  lines  verdict          commit    file
+     1  -1.34      5  APPROVE MEDIUM   dde8686b  tools/test_systemone.py
+     2  -2.12      2  APPROVE MEDIUM   dde8686b  warf/logger.py
+     3  +2.21    274  REJECT  MEDIUM   cf560597  .warf-experiments/2026-12-08_haiku-vs-jev/run_haiku.py
+     4  +0.72     70  REJECT  MEDIUM   dde8686b  warf/orchestrator.py
+     5  -1.20     10  APPROVE MEDIUM   dde8686b  warf/providers.py
+     6  -1.08     20  APPROVE MEDIUM   dde8686b  warf/calibration.py
+     7  +0.83    217  REJECT  MEDIUM   cf560597  .warf-experiments/2026-12-08_haiku-vs-jev/score_haiku.py
+     8  +0.19    247  REJECT  MEDIUM   f0c861e1  .warf-experiments/2026-12-06_label-audit/score_audit.py
+     9  -0.40    247  APPROVE MEDIUM   f0c861e1  .warf-experiments/2026-12-06_label-audit/select_audit.py
+    10  -1.28    212  APPROVE MEDIUM   dde8686b  tools/test_alias.py
+
+  ok    --per-line sorts the same reviews
+  ok    control: a review against that address fails, exit code 2
+
+PASSED

@@ -1,0 +1,22 @@
+2. changed lines counted from the stored patches: 8400 of 8400 as in the measurement
+1. risk from the session records: 35.0 / 51.5 / 70.5% of the defects in 5 / 10 / 20% of the changes (measured 35.0 / 51.5 / 70.5)
+   risk per line:                 24.0 / 37.4 / 53.8% in 5 / 10 / 20% of the changed lines (measured 24.0 / 37.4 / 53.8)
+
+3. 200 RocksDB changes, 4 with a known defect (seed 1, the first and only draw)
+     #   risk  lines  verdict          commit   file
+     1  +4.12     99  REJECT  MEDIUM   560906a  examples/rocksdb_backup_restore_example.cc
+     2  +3.61    333  REJECT  MEDIUM   cf3da89  table/cuckoo_table_builder.cc   <- known defect
+     3  +2.66     86  REJECT  MEDIUM   7842920  db/write_controller.cc
+     4  +2.58     54  REJECT  MEDIUM   be7703b  db/experimental.cc
+     5  +2.45      2  REJECT  MEDIUM   ebab2e2  utilities/blob_db/blob_log_writer.cc
+     6  +2.33     32  REJECT  MEDIUM   f2f034e  utilities/blob_db/blob_db_test.cc
+     7  +2.29     51  REJECT  MEDIUM   8aa99fc  table/block_based/filter_policy.cc
+     8  +2.12     19  REJECT  MEDIUM   daa816c  port/port_android.h
+     9  +1.96     26  REJECT  MEDIUM   0c2bd5c  utilities/transactions/transaction_db_impl.cc
+    10  +1.84     10  REJECT  MEDIUM   8f4e1c1  util/options_builder.cc
+    11  +1.84     11  REJECT  MEDIUM   f0fe912  db/write_callback_test.cc
+    12  +1.63     92  REJECT  MEDIUM   fb63d9b  table/table_test.cc
+   the four defects stand at 2, 14, 21, 45; REJECT: 54 changes, 3 of the 4 defects
+
+4. a range with a merge: every commit reviews ['side.cc', 'base.cc', 'side.cc'], without merges ['side.cc', 'base.cc']
+   today, the range in one call: 2 patches, 1 of them with the author line of another commit inside

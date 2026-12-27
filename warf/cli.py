@@ -33,11 +33,12 @@ if __package__ in (None, ""):
 sys.stdout = io.TextIOWrapper(sys.stdout.buffer, encoding="utf-8", errors="replace")
 sys.stderr = io.TextIOWrapper(sys.stderr.buffer, encoding="utf-8", errors="replace")
 
+import functools
 import hashlib
 import re
 import time
 
-from .orchestrator import run_review, apply_oracle, ReviewResult, AGGREGATE_MODES
+from .orchestrator import run_review, apply_oracle, AllAbstained, ReviewResult, AGGREGATE_MODES
 from .state import (
     ORACLE_TIERS, default_profiles, load_profiles, save_profiles, reconcile_profiles,
     profile_path,
@@ -48,10 +49,11 @@ from .logger import (
     SessionNotFound, SessionAmbiguous, AlreadyLabelled, ProfileMismatch, LabelConflict, ProfileNotFound,
 )
 from .detector import detect_domain
-from .vcs import detect_vcs, get_diff, get_message
+from .vcs import detect_vcs, get_diff, get_message, is_range, range_commits
 from .engine import omega_ci
 from .context_extractor import enrich_patch
 from .commit_context import commit_context
+from .ranking import changed_lines, mixed_seats, reading_order
 from .paths import (
     profiles_dir, sessions_path, html_dir, find_context, describe as describe_paths,
 )
@@ -68,6 +70,7 @@ def _profiles_path(name: str) -> Path:
     return profile_path(name)
 DOMAINS = ("LOGIC", "SECURITY", "PERFORMANCE")
 _QUOTA_STOP = 3  # consecutive errors before auto-stopping
+TOP_DEFAULT = 20  # rows of a range's list (review-commit A..B --top)
 
 SUPPORTED_EXTENSIONS = frozenset({
     ".py", ".cpp", ".c", ".cc", ".cxx", ".h", ".hpp",
@@ -91,6 +94,8 @@ class FileSummary:
     error: str | None = None
     record: dict | None = None   # full session dict, for --json
     reused: bool = False         # the verdict of an earlier session on the same input (see _load_reviewed_sessions)
+    commit: str = ""             # review-commit: the commit that made the change
+    lines: int = 0               # review-commit: its added plus removed lines
 
 
 # ── machine-readable output ──────────────────────────────────────────────────
@@ -375,6 +380,23 @@ def _cmd_review_dir(args: argparse.Namespace, directory: Path) -> None:
     sys.exit(2 if any(s.error for s in summaries) else 1 if n_fail else 0)
 
 
+def _asks_first(args: argparse.Namespace, n_files: int) -> bool:
+    """More than 20 files are reviewed only after a question, if someone can answer it: a script or CI job (no
+    terminal) gets the review its command asked for."""
+    return n_files > 20 and not getattr(args, "json", False) and sys.stdin is not None and sys.stdin.isatty()
+
+
+def _declined(n_files: int) -> bool:
+    """Ask whether to go on; anything but y is a no."""
+    try:
+        answer = input("Continue? (y/N) ").strip().lower()
+    except EOFError:
+        answer = "n"                 # no answer: Windows reports stdin from NUL as a terminal
+    if answer != "y":
+        print(f"  {n_files} file(s) not reviewed (exit 2); --json reviews without asking.")
+    return answer != "y"
+
+
 def _review_dir_inner(args: argparse.Namespace, directory: Path) -> list["FileSummary"]:
     """Review every supported file under directory; return one summary each."""
     glob_pat      = getattr(args, "glob", None)
@@ -406,17 +428,10 @@ def _review_dir_inner(args: argparse.Namespace, directory: Path) -> list["FileSu
     if context:
         print(f"  [context] warf_context.md loaded ({len(context)} chars)")
 
-    # Ask only someone who can answer: a script or CI job (no terminal) gets the review its command asked for.
-    if len(all_files) > 20 and not getattr(args, "json", False) and sys.stdin is not None and sys.stdin.isatty():
+    if _asks_first(args, len(all_files)):
         skip_note = f"  ({n_skipped} already reviewed, {len(files)} remaining)" if n_skipped else ""
         print(f"Found {len(all_files)} files in {directory}.{skip_note}")
-        try:
-            answer = input("Continue? (y/N) ").strip().lower()
-        except EOFError:
-            answer = "n"
-        if answer != "y":
-            # Also reached without an answer (EOF): Windows reports stdin from NUL as a terminal
-            print(f"  {len(files)} file(s) not reviewed (exit 2); --json reviews without asking.")
+        if _declined(len(files)):
             # Declined is not reviewed: the files count as errors, so the run exits 2, not 0
             return reused + [FileSummary(path=f, domain="?", decision="ERROR", confidence="?", sprt_lambda=0.0,
                                          error="not reviewed: declined at the prompt") for f in files]
@@ -609,10 +624,10 @@ def _earlier_review(reviewed: dict[str, list[dict]], input_sha256: str | None,
     return next((s for s in reversed(reviewed.get(input_sha256, [])) if artifact in (None, s["artifact"])), None)
 
 
-def _reused(path: Path, session: dict) -> FileSummary:
+def _reused(path: Path, session: dict, commit: str = "", lines: int = 0) -> FileSummary:
     return FileSummary(path=path, domain=session["domain"], decision=session["decision"],
                        confidence=session["confidence"], sprt_lambda=session["sprt_lambda"],
-                       record=session, reused=True)
+                       record=session, reused=True, commit=commit, lines=lines)
 
 
 def _file_sha256(path: Path) -> str | None:
@@ -634,8 +649,8 @@ def _cmd_review_commit(args: argparse.Namespace) -> None:
     if json_mode:
         _emit_json({
             "schema":  JSON_SCHEMA_VERSION,
-            "mode":    "commit",
-            "commit":  args.commit,
+            "mode":    "range" if args.is_range else "commit",
+            "range" if args.is_range else "commit": args.commit,
             "repo":    args.repo,
             "fail_on": fail_on,
             "summary": {
@@ -648,20 +663,63 @@ def _cmd_review_commit(args: argparse.Namespace) -> None:
             },
             "reviews": [
                 s.record if s.record else
-                {"artifact": str(s.path), "decision": "ERROR", "error": s.error}
+                {"artifact": f"{s.commit}:{s.path.as_posix()}" if args.is_range else str(s.path),
+                 "decision": "ERROR", "error": s.error}
                 for s in summaries
             ],
+            **(_ranking_json(summaries, args.per_line) if args.is_range else {}),
         })
 
     # 2 when a file was not reviewed (it errored, or the run stopped before it): unknown is not APPROVE (policy.md §2)
     sys.exit(2 if any(s.error for s in summaries) else 1 if n_fail else 0)
 
 
+def _ranking_json(summaries: list["FileSummary"], per_line: bool) -> dict:
+    """What a range adds to the JSON document: its reviewed changes in reading order (docs/spec/risk-list.md §4)."""
+    return {
+        "sorted_by": "risk_per_line" if per_line else "risk",
+        "ranking": [
+            {"session_id": s.record["session_id"], "commit": s.commit, "file": s.path.as_posix(),
+             "risk": None if risk is None else round(risk, 4), "lines": s.lines,
+             "decision": s.decision, "confidence": s.confidence}
+            for risk, s in reading_order([s for s in summaries if s.record], per_line)
+        ],
+    }
+
+
+def _print_reading_order(summaries: list["FileSummary"], per_line: bool, top: int) -> None:
+    """The end of a range review: its changes in reading order, then those without a risk and those not reviewed.
+    Each part shows at most `top` rows, 0 for all."""
+    def part(title: str, rows: list[str]) -> None:
+        if rows:
+            print(f"\n  {title}", *rows[:top or None], sep="\n")
+            if top and len(rows) > top:
+                print(f"  {len(rows) - top} more: --top 0 shows all")
+
+    def row(rank: object, risk: str, s: FileSummary) -> str:
+        return (f"  {rank:>4}  {risk:>5}  {s.lines:>5}  {s.decision:<7} {s.confidence:<7}  {s.commit[:8]}  "
+                f"{s.path.as_posix()}")
+
+    order = reading_order([s for s in summaries if s.record], per_line)
+    part(f"Read in this order, {'highest risk per line' if per_line else 'riskiest'} first "
+         "(a score for ordering, not a probability)\n"
+         "     #   risk  lines  verdict          commit    file",
+         [row(k, f"{risk:+.2f}", s) for k, (risk, s) in enumerate(order, 1) if risk is not None])
+    mixed = mixed_seats([s.record for _, s in order])
+    if mixed:
+        print(f"\n  Not every review is by the same panel: the model or the persona of {', '.join(mixed)} has changed. "
+              "Such risks are not on one scale; --force reviews all again.")
+    part("Without a risk: no seat stated a probability", [row("-", "-", s) for risk, s in order if risk is None])
+    part("Not reviewed", [f"  {s.commit[:8]}  {s.path.as_posix()}  {s.error.strip().splitlines()[0][:100]}"
+                          for s in summaries if s.error])
+
+
 def _review_commit_inner(args: argparse.Namespace) -> list["FileSummary"]:
-    """Review every supported file changed in one commit; return one summary each."""
-    repo   = Path(args.repo).resolve()
-    commit = args.commit
-    ctx    = args.context
+    """Review every supported file changed in one commit, or in each commit of a git range A..B; return one summary
+    each. A range ends with the list of its changes in reading order (docs/spec/risk-list.md)."""
+    repo     = Path(args.repo).resolve()
+    is_range = args.is_range
+    ctx      = args.context
     domain_arg = (args.domain or "AUTO").upper()
 
     repo_str = str(repo) if repo.exists() else args.repo
@@ -673,63 +731,108 @@ def _review_commit_inner(args: argparse.Namespace) -> list["FileSummary"]:
     profiles_path = _profiles_path(args.profile)
     context       = _find_context(repo) if repo.exists() else None
     try:
-        diff_text = get_diff(repo_str, commit, ctx)
+        commits = range_commits(repo_str, args.commit) if is_range else [args.commit]
+        if is_range:
+            print(f"  Reading {len(commits)} commit(s) of {args.commit} ...", flush=True)
+        # Each commit's own diff: in the diff of a range the next commit's header would follow a commit's last patch
+        supported = [(commit, f, p) for commit in commits for f, p in _parse_diff(get_diff(repo_str, commit, ctx))
+                     if Path(f).suffix in SUPPORTED_EXTENSIONS]
     except RuntimeError as exc:
         print(f"Error getting diff: {exc}", file=sys.stderr)
         raise SystemExit(2)
 
-    patches = _parse_diff(diff_text)
-    supported = [(f, p) for f, p in patches if Path(f).suffix in SUPPORTED_EXTENSIONS]
-
     if not supported:
-        print("No supported source files changed in this commit.")
+        print(f"No supported source files changed in this {'range' if is_range else 'commit'}.")
         return []
 
-    # The rest of the commit for each file's reviewers: every changed file, compact (3 lines of context)
-    compact = _parse_diff(get_diff(repo_str, commit, 3)) if getattr(args, "commit_context", False) else None
-
-    short = commit[:8] if vcs == "git" else f"r{commit}"
-    name_w = max(len(Path(f).name) for f, _ in supported)
-    print(f"\n=== WaRF {vcs.upper()} Review: {short}  [{len(supported)} file(s)]  profile={args.profile} ===\n")
-    if context:
-        print(f"  [context] warf_context.md loaded ({len(context)} chars)\n")
+    def not_reviewed(commit: str, filepath: str, why: str) -> FileSummary:
+        """Counts as an error, so the run exits 2, not 0."""
+        return FileSummary(path=Path(filepath), domain="?", decision="ERROR", confidence="?", sprt_lambda=0.0,
+                           error=why, commit=commit)
 
     reviewed = _load_reviewed_sessions(args.profile, getattr(args, "aggregate", "vote"))
+
+    @functools.cache
+    def the_input(commit: str, filepath: str, patch: str) -> tuple[str, str]:
+        """What the file's reviewers get, and its hash. It is the file's patch (its header names the file): the same
+        commit and --context hash the same, whether named HEAD or by its sha."""
+        enriched = enrich_patch(repo_str, commit, filepath, patch) if vcs == "git" else patch
+        return enriched, hashlib.sha256(enriched.encode("utf-8")).hexdigest()
+
+    def finished(commit: str, filepath: str, patch: str) -> FileSummary | None:
+        """An earlier review of this input, which counts with its verdict; the other options, the --commit-context
+        block included, are not compared (policy.md §1). None as well if the input cannot be prepared: the file's turn
+        in the loop reports that."""
+        if getattr(args, "force", False):
+            return None
+        ending = f":{filepath}"        # a patch names its file, so only a review of that file can be of this input;
+        if not any(s["artifact"].endswith(ending) for same in reviewed.values() for s in same):
+            return None                # without one, no git process prepares the input for nothing
+        try:
+            input_sha256 = the_input(commit, filepath, patch)[1]
+        except Exception:
+            return None
+        earlier = _earlier_review(reviewed, input_sha256)
+        return _reused(Path(filepath), earlier, commit, changed_lines(patch)) if earlier else None
+
+    if is_range and _asks_first(args, len(supported)):
+        done = [finished(*change) for change in supported]
+        n_left = done.count(None)
+        if n_left:
+            note = f"  ({len(done) - n_left} already reviewed, {n_left} remaining)" if n_left < len(done) else ""
+            print(f"Found {len(supported)} changed files in {len(commits)} commits.{note}")
+            if _declined(n_left):
+                return [d or not_reviewed(c, f, "not reviewed: declined at the prompt")
+                        for d, (c, f, _) in zip(done, supported)]
+
+    # The rest of the commit for each file's reviewers: every changed file, compact (3 lines of context)
+    compact = ({c: _parse_diff(get_diff(repo_str, c, 3)) for c in dict.fromkeys(c for c, _, _ in supported)}
+               if getattr(args, "commit_context", False) else None)
+
+    def label(commit: str, filepath: str) -> str:
+        """The file in the progress lines, in a range after its commit."""
+        return (f"{commit[:8]}  " if is_range else "") + Path(filepath).name
+
+    short = args.commit if is_range else args.commit[:8] if vcs == "git" else f"r{args.commit}"
+    name_w = max(len(label(c, f)) for c, f, _ in supported)
+    n_files = f"{len(supported)} file(s)" + (f" in {len(commits)} commit(s)" if is_range else "")
+    print(f"\n=== WaRF {vcs.upper()} Review: {short}  [{n_files}]  profile={args.profile} ===\n")
+    if context:
+        print(f"  [context] warf_context.md loaded ({len(context)} chars)\n")
 
     summaries: list[FileSummary] = []
     consecutive_errors = 0
     stopped_early = False
+    verbose_review = getattr(args, "verbose", False)
+    demo_review    = getattr(args, "demo",    False)
+    rich_output    = verbose_review or demo_review
 
     try:
-        for filepath, patch in supported:
+        for commit, filepath, patch in supported:
             fpath = Path(filepath)
-            # The input is the file's patch (its header names the file): the same commit and --context hash the
-            # same, whether named HEAD or by its sha. An earlier review of it counts with its verdict; the other
-            # options, the --commit-context block included, are not compared (policy.md §1).
-            enriched = enrich_patch(repo_str, commit, filepath, patch) if vcs == "git" else patch
-            input_sha256 = hashlib.sha256(enriched.encode("utf-8")).hexdigest()
-            earlier = None if getattr(args, "force", False) else _earlier_review(reviewed, input_sha256)
-            if earlier:
-                print(f"  {fpath.name:<{name_w}}  [already reviewed: {earlier['decision']} {earlier['confidence']}]")
-                summaries.append(_reused(fpath, earlier))
-                continue
-
-            verbose_review = getattr(args, "verbose", False)
-            demo_review    = getattr(args, "demo",    False)
-            rich_output    = verbose_review or demo_review
-
-            if domain_arg == "AUTO":
-                domain_used, _ = detect_domain(fpath, patch)
-            else:
-                domain_used = domain_arg
-
-            if rich_output:
-                print(f"\n  ── {filepath}  [{domain_used}]")
-            else:
-                print(f"  {fpath.name:<{name_w}}  ...", end="", flush=True)
-
+            name = label(commit, filepath)
+            announced = False          # its input is prepared and its own line is out: an error needs no name in front
             t_file = time.time()
             try:
+                done = finished(commit, filepath, patch)
+                if done:
+                    print(f"  {name:<{name_w}}  [already reviewed: {done.decision} {done.confidence}]")
+                    summaries.append(done)
+                    consecutive_errors = 0
+                    continue
+                enriched, input_sha256 = the_input(commit, filepath, patch)
+
+                if domain_arg == "AUTO":
+                    domain_used, _ = detect_domain(fpath, patch)
+                else:
+                    domain_used = domain_arg
+
+                if rich_output:
+                    print(f"\n  ── {f'{commit[:8]}:' if is_range else ''}{filepath}  [{domain_used}]")
+                else:
+                    print(f"  {name:<{name_w}}  ...", end="", flush=True)
+                announced = True
+
                 result = run_review(
                     enriched, domain_used, profiles_path,
                     verbose=verbose_review,
@@ -742,20 +845,22 @@ def _review_commit_inner(args: argparse.Namespace) -> list["FileSummary"]:
                     agents=getattr(args, "agents", None),
                     max_agents=getattr(args, "max_agents", None),
                     aggregate=getattr(args, "aggregate", "vote"),
-                    commit_context=commit_context(compact, filepath) if compact is not None else None,
+                    commit_context=commit_context(compact[commit], filepath) if compact is not None else None,
                 )
                 consecutive_errors = 0
             except Exception as exc:
                 elapsed = time.time() - t_file
-                if rich_output:
+                if rich_output and announced:
                     print(f"  ERROR ({elapsed:.0f}s): {exc}")
                 else:
-                    print(f"\r  {fpath.name:<{name_w}}  ERROR ({elapsed:.0f}s): {exc}")
-                summaries.append(FileSummary(
-                    path=fpath, domain="?", decision="ERROR",
-                    confidence="?", sprt_lambda=0.0, error=str(exc),
-                ))
-                consecutive_errors += 1
+                    print(f"\r  {name:<{name_w}}  ERROR ({elapsed:.0f}s): {exc}")
+                summaries.append(not_reviewed(commit, filepath, str(exc) if str(exc).strip() else type(exc).__name__))
+                # An error of the file itself comes back on every run. Were it counted in a range, three in a row
+                # would stop each rerun at the same commit; a single commit stops as before.
+                own = (not announced or isinstance(exc, AllAbstained)
+                       or isinstance(exc.__cause__, _providers.InputTooLong))
+                if not (is_range and own):
+                    consecutive_errors += 1
                 if consecutive_errors >= _QUOTA_STOP:
                     stopped_early = True
                     break
@@ -770,7 +875,7 @@ def _review_commit_inner(args: argparse.Namespace) -> list["FileSummary"]:
                 )
             else:
                 print(
-                    f"\r  {fpath.name:<{name_w}}"
+                    f"\r  {name:<{name_w}}"
                     f"  [{domain_used:<10}]"
                     f"  {result.decision.value:<7}"
                     f"  {result.confidence.value:<6}"
@@ -794,12 +899,13 @@ def _review_commit_inner(args: argparse.Namespace) -> list["FileSummary"]:
                            oracle_type=oracle_type_val, x_star=x_star_val,
                            weight_updates=oracle_updates, profile_name=args.profile,
                            input_sha256=input_sha256)
+            reviewed.setdefault(input_sha256, []).append(record)   # a later commit can make the same change again
             summaries.append(FileSummary(
                 path=fpath, domain=domain_used,
                 decision=result.decision.value,
                 confidence=result.confidence.value,
                 sprt_lambda=result.sprt_lambda,
-                record=record,
+                record=record, commit=commit, lines=changed_lines(patch),
             ))
 
     except KeyboardInterrupt:
@@ -807,17 +913,19 @@ def _review_commit_inner(args: argparse.Namespace) -> list["FileSummary"]:
         stopped_early = True
 
     if stopped_early:
-        processed = {s.path for s in summaries}
-        remaining = [Path(f) for f, _ in supported if Path(f) not in processed]
         if consecutive_errors >= _QUOTA_STOP:
-            print(f"\n⚠  Stopped: {consecutive_errors} consecutive errors — quota likely exhausted.")
+            print(f"\n⚠  Stopped: {consecutive_errors} consecutive errors — quota likely exhausted.", flush=True)
         else:
-            print("  Stopped by user.")
-        if remaining:
-            print(f"  {len(remaining)} file(s) not reviewed.")
-        # Not reached is not reviewed: each counts as an error, so the run exits 2
-        summaries += [FileSummary(path=f, domain="?", decision="ERROR", confidence="?", sprt_lambda=0.0,
-                                  error="not reviewed: the run stopped before it") for f in remaining]
+            print("  Stopped by user.", flush=True)
+        # Every change passed so far has its summary. Behind the stop a finished review counts all the same
+        rest = [finished(*change) or not_reviewed(*change[:2], "not reviewed: the run stopped before it")
+                for change in supported[len(summaries):]]
+        n_left = sum(1 for s in rest if s.error)
+        if n_left:
+            print(f"  {n_left} file(s) not reviewed.")
+            if is_range and getattr(args, "aggregate", "vote") != "learned":      # which may log its reviews as logodds
+                print("  The same command goes on from there (without --force): finished reviews are reused.")
+        summaries += rest
 
     n_reject  = sum(1 for s in summaries if s.decision == "REJECT")
     n_approve = sum(1 for s in summaries if s.decision == "APPROVE")
@@ -825,7 +933,10 @@ def _review_commit_inner(args: argparse.Namespace) -> list["FileSummary"]:
     n_reused  = sum(1 for s in summaries if s.reused)
     bar = "━" * 50
     print(f"\n{bar}")
-    print(f"  {'Revision' if vcs == 'svn' else 'Commit':<8}: {short}")
+    if is_range:
+        print(f"  Range   : {short}  ({len(commits)} commits, merges left out)")
+    else:
+        print(f"  {'Revision' if vcs == 'svn' else 'Commit':<8}: {short}")
     print(f"  Total   : {len(summaries)}")
     print(f"  APPROVE : {n_approve}")
     print(f"  REJECT  : {n_reject}" + ("  ← needs review" if n_reject else ""))
@@ -833,12 +944,14 @@ def _review_commit_inner(args: argparse.Namespace) -> list["FileSummary"]:
         print(f"  ERROR   : {n_error}")
     if n_reused:
         print(f"  REUSED  : {n_reused}  (verdicts of earlier sessions on the same input; --force reviews again)")
-    if n_reject:
+    if n_reject and not is_range:
         print("\n  Flagged:")
         for s in summaries:
             if s.decision == "REJECT":
                 print(f"    {s.path}  [{s.domain}]  {s.confidence}  L={s.sprt_lambda:+.3f}")
     _refresh_html()
+    if is_range:
+        _print_reading_order(summaries, args.per_line, TOP_DEFAULT if args.top is None else args.top)
     print(f"{bar}\n")
     return summaries
 
@@ -1120,6 +1233,12 @@ def cmd_init_context(args: argparse.Namespace) -> None:
 
 # ── argument parser ───────────────────────────────────────────────────────────
 
+def _row_count(text: str) -> int:
+    if not text.isdecimal():
+        raise argparse.ArgumentTypeError(f"must be 0 (all) or a larger whole number, not {text}")
+    return int(text)
+
+
 def main() -> None:
     from . import __version__
 
@@ -1235,8 +1354,18 @@ def main() -> None:
               f"(default: {FAIL_ON_DEFAULT}). Use HIGH for CI gates — see warf/policy.md §2."),
     )
 
-    p_commit = sub.add_parser("review-commit", help="Review changed files in a git commit")
-    p_commit.add_argument("commit", help="Commit hash to review")
+    p_commit = sub.add_parser("review-commit",
+                              help="Review changed files in a git commit, or in each commit of a range A..B")
+    p_commit.add_argument("commit", help="Commit to review; or a git range A..B: each of its commits, merges left "
+                                         "out, then the list of their changes sorted by risk")
+    p_commit.add_argument(
+        "--top", type=_row_count, default=None, metavar="N",
+        help=f"Range only: how many rows of the list to print (default: {TOP_DEFAULT}; 0 = all)",
+    )
+    p_commit.add_argument(
+        "--per-line", action="store_true", default=False,
+        help="Range only: sort by risk per changed line, for a reader whose limit is lines, not changes",
+    )
     p_commit.add_argument(
         "--repo", default=".",
         help="Path to the git repository (default: current directory)",
@@ -1475,6 +1604,12 @@ def main() -> None:
 
     if args.command == "label" and not (args.session_id or args.artifact):
         p_label.error("give a session id or --artifact to select the session")
+    if args.command == "review-commit":
+        args.is_range = is_range(args.repo, args.commit)
+        if args.is_range and args.oracle:
+            p_commit.error("--oracle is one verdict and a range has many changes: use `warf label` for each")
+        if not args.is_range and (args.top is not None or args.per_line):
+            p_commit.error("--top and --per-line are for the list of a range A..B; a single commit has none")
     if getattr(args, "aggregate", "vote") != "vote" and getattr(args, "debate", False):
         (p_review if args.command == "review" else p_commit).error(
             f"--debate is not defined for --aggregate {args.aggregate}")

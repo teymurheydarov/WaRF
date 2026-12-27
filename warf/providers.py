@@ -74,6 +74,16 @@ class ProviderError(RuntimeError):
     """A provider could not produce a completion."""
 
 
+class InputTooLong(ProviderError):
+    """The input does not fit the model: it is refused every time, and says nothing about quota or service."""
+
+
+def _too_long(code: int, body: str) -> bool:
+    """Whether an HTTP error says so: max_tokens_exceeded from Jev itself, context_length_exceeded from OpenRouter and
+    OpenAI."""
+    return code == 413 or (code == 400 and ("max_tokens_exceeded" in body or "context_length_exceeded" in body))
+
+
 @dataclass
 class Completion:
     text: str
@@ -241,10 +251,9 @@ class OpenAICompatProvider:
             with urllib.request.urlopen(request, timeout=timeout) as response:
                 body = json.loads(response.read().decode("utf-8"))
         except urllib.error.HTTPError as exc:
-            detail = exc.read().decode("utf-8", errors="replace")[:400]
-            raise ProviderError(
-                f"{self._base_url} returned HTTP {exc.code}: {detail}"
-            ) from exc
+            detail = exc.read().decode("utf-8", errors="replace")
+            kind = InputTooLong if _too_long(exc.code, detail) else ProviderError
+            raise kind(f"{self._base_url} returned HTTP {exc.code}: {detail[:400]}") from exc
         except urllib.error.URLError as exc:
             raise ProviderError(
                 f"Cannot reach {self._base_url}: {exc.reason}. "
@@ -461,12 +470,13 @@ class SystemOneProvider:
                 with urllib.request.urlopen(request, timeout=timeout) as response:
                     raw = response.read().decode("utf-8")
             except urllib.error.HTTPError as exc:
-                detail = exc.read().decode("utf-8", errors="replace")[:400]
+                body = exc.read().decode("utf-8", errors="replace")
                 if exc.code in _RETRY_STATUSES and attempt < _RETRY_ATTEMPTS:
                     time.sleep(delay)
                     delay *= 2
                     continue
-                raise ProviderError(self._explain(exc.code, detail)) from exc
+                kind = InputTooLong if _too_long(exc.code, body) else ProviderError
+                raise kind(self._explain(exc.code, body)) from exc
             except urllib.error.URLError as exc:
                 hint = ("Is laya-serve running?" if self._env_prefix == "LAYA"
                         else f"Check {self._env_prefix}_BASE_URL.")
@@ -479,12 +489,12 @@ class SystemOneProvider:
                 raise ProviderError(f"{self._base_url} returned no JSON: {raw[:200]}") from exc
         raise AssertionError("unreachable")
 
-    def _explain(self, code: int, detail: str) -> str:
-        where = self._base_url
+    def _explain(self, code: int, body: str) -> str:
+        where, detail = self._base_url, body[:400]
         if code == 401:
             return (f"{where} rejected the API key (HTTP 401): {detail} — "
                     f"check {self._env_prefix}_API_KEY.")
-        if code == 400 and "max_tokens_exceeded" in detail:
+        if code == 400 and _too_long(code, body):
             return (f"{where}: the input exceeds the model's context (HTTP 400: {detail}). "
                     "Review a diff or a smaller file.")
         if code == 413:

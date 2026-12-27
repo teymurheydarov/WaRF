@@ -32,7 +32,8 @@ for _var in ("TYPESAFE_API_KEY", "TYPESAFE_BASE_URL", "LAYA_API_KEY", "LAYA_BASE
     os.environ.pop(_var, None)
 
 from warf.providers import (  # noqa: E402
-    SystemOneProvider, ProviderError, get_provider, resolve_model, describe, PROVIDER_NAMES,
+    OpenAICompatProvider, SystemOneProvider, ProviderError, InputTooLong, get_provider, resolve_model, describe,
+    PROVIDER_NAMES,
 )
 from warf.orchestrator import _parse_vote, run_review, REPLY_FORMAT  # noqa: E402
 from warf.state import AgentProfile, persona_hash, save_profiles  # noqa: E402
@@ -126,15 +127,33 @@ before = len(FakeSystemOne.seen)
 jev.complete("q", "s", "jev-latest")
 check(len(FakeSystemOne.seen) == before + 2, "HTTP 429 is retried after a back-off")
 
-for code, msg, needle in ((401, "invalid key", "TYPESAFE_API_KEY"),
-                          (400, "max_tokens_exceeded", "context"),
-                          (422, "bad question", "malformed")):
+# How OpenRouter, in front of Jev, names an input that does not fit (its documentation, "Errors and debugging")
+OPENROUTER = {"code": 400, "message": "The input is longer than the model allows. " * 12,
+              "metadata": {"error_type": "context_length_exceeded"}}
+for code, msg, needle, kind in ((401, "invalid key", "TYPESAFE_API_KEY", ProviderError),
+                                (400, "max_tokens_exceeded", "context", InputTooLong),
+                                (400, OPENROUTER, "exceeds the model's context", InputTooLong),
+                                (413, "body too big", "too large", InputTooLong),
+                                (400, "unknown model", "HTTP 400", ProviderError),
+                                (422, "bad question", "malformed", ProviderError)):
     FakeSystemOne.fail_always = (code, msg)
     try:
         jev.complete("q", "s", "jev-latest")
         check(False, f"HTTP {code} raises ProviderError")
     except ProviderError as exc:
-        check(needle in str(exc), f"HTTP {code} -> {str(exc)[:72]}")
+        check(needle in str(exc) and type(exc) is kind, f"HTTP {code} -> {type(exc).__name__}: {str(exc)[:72]}")
+
+# The same for a text model behind an OpenAI-style endpoint
+words = OpenAICompatProvider(base_url=base, api_key="test-key")
+OPENAI = {"message": "This model's maximum context length is 8192 tokens. " * 12, "code": "context_length_exceeded"}
+for code, msg, kind in ((400, OPENAI, InputTooLong), (413, "body too big", InputTooLong), (400, "unknown model", ProviderError),
+                        (429, "quota", ProviderError)):
+    FakeSystemOne.fail_always = (code, msg)
+    try:
+        words.complete("q", "s", "m")
+        check(False, f"openai_compat: HTTP {code} raises ProviderError")
+    except ProviderError as exc:
+        check(f"HTTP {code}" in str(exc) and type(exc) is kind, f"openai_compat: HTTP {code} -> {type(exc).__name__}: {str(exc)[:60]}")
 FakeSystemOne.fail_always = None
 
 FakeSystemOne.answer = {"choice": "MAYBE", "probabilities": {}}
@@ -186,6 +205,13 @@ check(all(r["body"]["model"] == "jev-latest" for r in FakeSystemOne.seen)
       "jev-latest asked, votes attributed to jev / the version that answered")
 check(all("decision model, no reasoning" in v.reasoning for v in result.votes),
       "votes carry the readout as their reasoning")
+
+FakeSystemOne.fail_always = (413, "body too big")
+try:
+    run_review("def f(a, b):\n    return a / b\n", "LOGIC", profiles_path, verbose=False)
+    check(False, "a review of an input too long for the model raises")
+except RuntimeError as exc:
+    check(isinstance(exc.__cause__, InputTooLong), "a review of an input too long for the model says so to its caller")
 
 server.shutdown()
 print("\nall checks passed")

@@ -1,0 +1,4 @@
+.cc files, review-commit HEAD          exit 0; reviewed 1; inputs with the author, e-mail address and message of another commit: 0
+.cc files, review-commit HEAD~2..HEAD  exit 2; reviewed 0; inputs with the author, e-mail address and message of another commit: 0; IndexError: list index out of range
+.py files, review-commit HEAD          exit 0; reviewed 1; inputs with the author, e-mail address and message of another commit: 0
+.py files, review-commit HEAD~2..HEAD  exit 0; reviewed 2; inputs with the author, e-mail address and message of another commit: 1

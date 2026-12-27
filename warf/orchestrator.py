@@ -61,6 +61,10 @@ def _lambda_bar(lambda_val: float, width: int = 28) -> str:
     return f"◄B {''.join(bar)} A►"
 
 
+class AllAbstained(RuntimeError):
+    """No seat can judge this input, on any run: all of them are locate seats, and it has no added lines."""
+
+
 @dataclass
 class VoteRecord:
     agent_name: str
@@ -761,8 +765,9 @@ def run_review(
 
     if not votes:
         if abstained:
-            raise RuntimeError(f"No votes collected: {len(abstained)} seat(s) abstained "
-                               f"({', '.join(abstained)}: no added lines to locate), the rest timed out")
+            kind = AllAbstained if len(abstained) == len(profiles) else RuntimeError
+            raise kind(f"No votes collected: {len(abstained)} seat(s) abstained "
+                       f"({', '.join(abstained)}: no added lines to locate), the rest timed out")
         raise RuntimeError("All agents timed out — no votes collected")
 
     # ── Time analysis ────────────────────────────────────────────────────────

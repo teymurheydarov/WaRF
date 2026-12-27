@@ -88,9 +88,18 @@ warf review file.py --json                   # machine-readable, stdout only
 warf review file.py --domain SECURITY        # override AUTO detection
 warf review src/                             # every supported file under a directory
 warf review-commit <sha> --repo .            # only the files a commit changed
+warf review-commit main~50..main --repo .    # every commit of a range, then the list: riskiest change first
 ```
 
 A merge commit is reviewed against its first parent: the files it brings into the branch.
+
+**A range of commits** (git only, merges left out) ends with the list of its changes, riskiest
+first, for a reader who cannot read them all. `--top N` sets the number of rows; `--per-line`
+sorts by risk per changed line, for a reader whose limit is lines. The order needs no labels, but
+seats that state a probability (Jev or Laya). In 8,400 stored reviews of six C++ projects, weighted
+to 2% defective changes, the first 10% of the list hold 51% of the defects; with the largest change
+first it is 40%. The list is an order, not a verdict: exit codes do not depend on it
+([spec](docs/spec/risk-list.md)).
 
 **Exit codes** are `0` nothing failed the gate, `1` a REJECT met the `--fail-on`
 threshold, `2` WaRF could not run (bad path, no credentials, quota) or a file of the
