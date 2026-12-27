@@ -25,11 +25,17 @@ from pathlib import Path
 
 # ── diff parsing ──────────────────────────────────────────────────────────────
 
+def _lines(text: str) -> list[str]:
+    """The lines as git and ast number them. str.splitlines() also ends a line at a form feed (a page break in old C
+    and Python files), so that every number behind one is wrong, or past the end of the file."""
+    return text.removesuffix("\n").split("\n")
+
+
 def extract_changed_lines(patch: str) -> list[int]:
     """Return new-file line numbers for every added (+) line in the patch."""
     changed: list[int] = []
     current_line = 0
-    for line in patch.splitlines():
+    for line in _lines(patch):
         m = re.match(r"^@@ -\d+(?:,\d+)? \+(\d+)(?:,\d+)? @@", line)
         if m:
             current_line = int(m.group(1)) - 1
@@ -66,7 +72,7 @@ def _python_functions(source: str, changed_lines: set[int]) -> list[str]:
         tree = ast.parse(source)
     except SyntaxError:
         return []
-    src_lines = source.splitlines()
+    src_lines = _lines(source)
     seen: set[tuple[int, int]] = set()
     results: list[str] = []
     for node in ast.walk(tree):
@@ -105,7 +111,7 @@ _MAX_FUNC_LINES = 300   # cap on function body extraction
 
 def _heuristic_functions(source: str, changed_lines: set[int]) -> list[str]:
     """Brace-depth heuristic for languages without an AST parser."""
-    src_lines = source.splitlines()
+    src_lines = _lines(source)
     n = len(src_lines)
     seen_starts: set[int] = set()
     results: list[str] = []

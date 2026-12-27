@@ -91,7 +91,30 @@ enriched = enrich_patch(str(repo), sha, "tail.cc", patch)
 check(_SEPARATOR in enriched and "return 2;" in enriched.split(_SEPARATOR, 1)[1],
       "enrich_patch gives the new function's context (it raised IndexError past the file's end)")
 
+print("\nfile with a page break (form feed), which str.splitlines takes for a line end and git does not")
+paged = repo / "paged.cc"
+paged.write_bytes(b"int f() {\n    return 1;\n}\n\x0c\nint g() {\n    return 2;\n}\n")
+git("add", "."); git("commit", "-qm", "paged base")
+paged.write_bytes(b"int f() {\n    return 1;\n}\nint g() {\n    return 2;\n}\nint last;\n")      # it goes, line 7 is new
+git("commit", "-qam", "paged change")
+sha = git("rev-parse", "HEAD").decode().strip()
+patch = _parse_diff(get_diff(str(repo), sha, 3))[0][1]
+check(extract_changed_lines(patch) == [7], f"the added line has its number in the file: {extract_changed_lines(patch)}")
+check(enrich_patch(str(repo), sha, "paged.cc", patch).startswith(patch), "enrich_patch does not run past the file's end")
+
+for name, text, last in (
+        ("kept.py", "import os\n\x0c\ndef f():\n    return 1\n\x0c\ndef g():\n    return %d\n", "def g():\n    return 3\n"),
+        ("kept.cc", "int f() {\n    return 1;\n}\n\x0c\n\x0c\nint g() {\n    return %d;\n}\n", "int g() {\n    return 3;\n}\n"),
+        ("plain.h", "int f(int);\nint g(int a%d);\n", "int g(int a3);\n")):      # ends in a declaration, with no page break
+    for number in (2, 3):
+        (repo / name).write_bytes((text % number).encode())
+        git("add", "."); git("commit", "-qm", f"{name} {number}")
+    sha = git("rev-parse", "HEAD").decode().strip()
+    context = enrich_patch(str(repo), sha, name, _parse_diff(get_diff(str(repo), sha, 3))[0][1]).partition(_SEPARATOR)[2]
+    check(context.endswith("\n\n" + last), f"{name}: the changed function is shown, and nothing else: {context[-45:]!r}")
+
 print("\nthe user's git config")
+sha = git("rev-parse", ":/tail change").decode().strip()
 for key, value, shows in [("diff.noprefix", "true", "diff --git tail.cc tail.cc"), ("color.ui", "always", "\x1b[")]:
     os.environ.update(GIT_CONFIG_COUNT="1", GIT_CONFIG_KEY_0=key, GIT_CONFIG_VALUE_0=value)
     check(shows in git("show", sha).decode("utf-8", "replace"), f"{key}={value} changes plain `git show`")
