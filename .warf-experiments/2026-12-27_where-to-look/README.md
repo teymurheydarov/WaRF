@@ -3,7 +3,7 @@
 A trial of the reading list on a real history (54 changes) showed two gaps: a row does not say where to look, and WaRF
 does not keep which question of a checklist was answered with yes. Teymur: "Yes, extend it." This folder holds the
 check made before the list was changed (sections 1 and 2) and the checks of the change (section 3). No model was
-called for them. One paid run followed on 28 December (section 4).
+called for them. Two paid runs followed on 28 December (sections 4 and 5).
 
 ## 1. Is the named line worth showing? Rule, written before anything was computed
 
@@ -91,6 +91,24 @@ trial, \$0.0403. The module and its reviews are private; here are the results.
 - **The same input twice:** 1 of 54 verdicts changed, the rank correlation of the two orders is 0.993, and the number of
   yes answers is equal at every change. LOCATE named the same line in 21 of 27; in five of the other six the old line
   had at most 0.07 less probability.
+
+## 5. Ten questions made from the project's rules (28 December)
+
+The same 54 changes, with ten other questions in the checklist: eight about the project's written rules, two about its
+recorded decisions. The other two seats kept their answers; 64 requests, \$0.0096. Fixed before the run: the questions
+are recommended if at least 8 of 10 planted violations are seen, at least half of the yes answers on the real changes
+are weak points, and at least two of the nine weak points known before are named.
+
+- **Planted violations: 10 of 10 seen** ($p$ from 0.93 to 1.00), one for each question, each in another change. The same
+  question on the ten originals got 0.28 at most. The violations were clear ones, planted by the author of the
+  questions; whether a less obvious one is found is open.
+- **The rule is not met:** 2 of the 18 yes answers are weak points, 12 are true but on purpose, 4 are wrong. Nine of the
+  18 are the question whether the default behaviour changes. Announced changes of it moved to the top of the list, and
+  the eight changes with known weak points fell from row 7.8 to row 11.2 on average.
+- **An independent reading** by a second Claude, which knew neither these weak points nor Jev's answers, found five weak
+  points. Jev says yes to two of them, but all five are among the four highest of the 54 changes for their question ($p$
+  0.83, 0.61, 0.50, 0.42 and 0.41).
+- **So questions about rules belong in a panel of their own** (`--profile`), not in the one that sorts.
 
 ## Found on the way, not changed
 

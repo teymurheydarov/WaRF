@@ -145,7 +145,10 @@ again on the new version; until then the seat is uncalibrated. ADR 0003 says why
 why it names the version instead of `jev-latest`.
 
 A check's question is a project's own; good ones come from the defects of the project's history
-(`.warf-experiments/pooled-dev/history/`). The project context (`warf_context.md`) is shown to every seat.
+(`.warf-experiments/pooled-dev/history/`). Questions about the project's written rules find clear violations, but
+belong in a panel of their own (`--profile`): announced changes break some rules on purpose, and in the panel that
+sorts or decides, such a yes counts as a defect (`.warf-experiments/2026-12-27_where-to-look/`, section 5). The project
+context (`warf_context.md`) is shown to every seat.
 
 ## 8. Properties the tests check (`tools/test_learned.py`)
 

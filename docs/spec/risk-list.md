@@ -160,7 +160,9 @@ changed, and how often at most 5 lines from such a line? In brackets a random ad
 - **The questions were not measured,** because the stored reviews hold only the number of yes answers.
 - **A question that is true of the project on purpose says nothing,** and it comes up again and again. The module of the
   same trial works in two dimensions only: 10 of its 12 yes answers were the question whether a dimension is
-  hard-coded. Reword such a question or leave it out.
+  hard-coded. Reword such a question or leave it out. The same goes for a rule that announced changes break on purpose
+  ("the default behaviour stays as it is"): with ten questions made from the project's rules, it gave 9 of 18 yes
+  answers and moved the announced changes to the top of the list.
 
 ## 6. Limits
 
