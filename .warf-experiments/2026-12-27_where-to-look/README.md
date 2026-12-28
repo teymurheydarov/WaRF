@@ -3,7 +3,7 @@
 A trial of the reading list on a real history (54 changes) showed two gaps: a row does not say where to look, and WaRF
 does not keep which question of a checklist was answered with yes. Teymur: "Yes, extend it." This folder holds the
 check made before the list was changed (sections 1 and 2) and the checks of the change (section 3). No model was
-called.
+called for them. One paid run followed on 28 December (section 4).
 
 ## 1. Is the named line worth showing? Rule, written before anything was computed
 
@@ -77,9 +77,20 @@ all are among the 45 now. My own runs had found three gaps before: the changed p
 `--top` was checked without the lines below its row, and code behind a page break that looked like `[L999]` ended the
 list with an error.
 
-**The questions have not been seen with a real answer of Jev yet.** The stored reviews hold only their number
-(`yes=1/10`), so the tests use made-up probabilities. In the trial 12 of 54 changes had exactly one yes, and 5 more
-were rejected by the checklist without any.
+## 4. The questions with real answers of Jev (28 December)
+
+The checks above use made-up probabilities, because the stored reviews hold only the number of yes answers
+(`yes=1/10`). So the trial's 54 changes were reviewed once more with the committed code: the same 200 requests as in the
+trial, \$0.0403. The module and its reviews are private; here are the results.
+
+- **The list is right.** Worked out again without WaRF, from Jev's raw answers and from git, it has the same 12
+  questions at 12 changes and the same 28 lines.
+- **Ten of the 12 yes answers are one question,** whether a dimension is hard-coded. It is, on purpose: the module works
+  in two dimensions only, and the questions were written from the defects of a library for any dimension. Of the other
+  two, one is right and one is wrong (Claude's reading). The checklist rejected five more changes without a yes.
+- **The same input twice:** 1 of 54 verdicts changed, the rank correlation of the two orders is 0.993, and the number of
+  yes answers is equal at every change. LOCATE named the same line in 21 of 27; in five of the other six the old line
+  had at most 0.07 less probability.
 
 ## Found on the way, not changed
 

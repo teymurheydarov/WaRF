@@ -155,7 +155,12 @@ changed, and how often at most 5 lines from such a line? In brackets a random ad
 - **A LOCATE that finds none** calls no line wrong. The rule looked at the changes with more than 20 added lines, because
   in a small one every line is near. There its likeliest line was not shown to be nearer than a random one (difference
   within 5 lines: 95% $[-9.6, +11.5]$ points, few changes), so the list leaves it out.
+- **Not always the same line:** in a trial of 54 changes the same input was sent twice, and in 6 of 27 changes LOCATE
+  named another line.
 - **The questions were not measured,** because the stored reviews hold only the number of yes answers.
+- **A question that is true of the project on purpose says nothing,** and it comes up again and again. The module of the
+  same trial works in two dimensions only: 10 of its 12 yes answers were the question whether a dimension is
+  hard-coded. Reword such a question or leave it out.
 
 ## 6. Limits
 
