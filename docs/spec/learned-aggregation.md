@@ -148,9 +148,10 @@ A check's question is a project's own; good ones come from the defects of the pr
 (`.warf-experiments/pooled-dev/history/`). Questions about the project's written rules find clear violations, but
 belong in a panel of their own (`--profile`): announced changes break some rules on purpose, and in the panel that
 sorts or decides, such a yes counts as a defect. A NO does not clear a change: 7 of 30 less obvious violations went
-unnoticed. A question should name the forms it is about, not only the rule: 19 of 21 violations of a named form were
-found, 4 of 9 others (`.warf-experiments/2026-12-27_where-to-look/`, sections 5 and 6). The project context
-(`warf_context.md`) is shown to every seat.
+unnoticed. Naming the missed forms in the question, not only the rule, may help, but this is not shown: of 21 new
+violations of these forms 14 were found instead of 8 ($p = 0.07$), with three more false alarms on 54 real changes
+(`.warf-experiments/2026-12-27_where-to-look/`, sections 5 to 7). The project context (`warf_context.md`) is shown to
+every seat.
 
 ## 8. Properties the tests check (`tools/test_learned.py`)
 

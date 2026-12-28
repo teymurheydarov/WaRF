@@ -3,7 +3,7 @@
 A trial of the reading list on a real history (54 changes) showed two gaps: a row does not say where to look, and WaRF
 does not keep which question of a checklist was answered with yes. Teymur: "Yes, extend it." This folder holds the
 check made before the list was changed (sections 1 and 2) and the checks of the change (section 3). No model was
-called for them. Three paid runs followed on 28 December (sections 4 to 6).
+called for them. Four paid runs followed on 28 December (sections 4 to 7).
 
 ## 1. Is the named line worth showing? Rule, written before anything was computed
 
@@ -124,9 +124,39 @@ clear a change; with fewer it is not recommended.
 - **Nothing points to the seven missed ones** ($p$ from 0.00 to 0.43): no other question turns to yes because of them.
 - **Noticed after the result: what the question names is found.** A third Claude, which did not have the answers, sorted
   the 30 by the wording of the questions: violations of a form that the question names were seen in 19 of 21 cases, the
-  others in 4 of 9 (one-sided exact test $p = 0.014$). Named forms may be the easier ones, so this needs a test of its
-  own.
+  others in 4 of 9 (one-sided exact test $p = 0.014$). Named forms may be the easier ones; section 7 tests this.
 - Three violations for each rule are too few for a statement about single rules. All are by one author in one module.
+
+## 7. The missed forms named in their questions (28 December)
+
+If a missed form is added to its question, does Jev find the next violation of that form? The seven forms missed in
+section 6 got a few words each; this changed five of the ten questions. The second Claude of section 6, which knew
+neither wording, planted 21 new violations of these forms, three each, none in the change in which its form was missed.
+They were checked as before, and none was replaced. The old and the new wording were asked on the 21, the new one also
+on the 54 changes as they are and on the 15 violations of section 6 that belong to the five questions. 111 requests with
+the checklist alone, \$0.0219.
+
+Fixed before the run: naming works if (1) the new wording sees more (exact two-sided sign test, $p < 0.05$), (2) it sees
+at least 17 of the 21, and (3) it brings at most three new false yes answers on the 54 changes. If (1) fails, it is not
+shown. Seen means a yes for the planted change and no yes, in the same wording, for the original change.
+
+| | Old wording | New wording | Condition |
+|---|---|---|---|
+| Violations seen | 8 of 21 | 14 of 21 | (1) not met, $p = 0.07$; (2) not met |
+| Yes answers of the five questions on the 54 changes | 5 | 8, three of them new and wrong | (3) met |
+
+- **Not shown, but close.** Seven violations were seen only with the new wording, one only with the old one. In that one
+  the new wording says yes to the original too, and rightly: the original test has the same weakness. Without this case
+  (1) would be met ($p = 0.016$), (2) still not.
+- **For each form, old and new, of three:** a lambda capture with an initialiser 1 and 3, the return value of
+  `emplace_back` 0 and 0, a cast that removes a `const` 1 and 2, results compared only with each other 2 and 1, a check
+  that something is absent 1 and 2, rounding in the plane 2 and 3, a result that each pass of a loop overwrites 1 and 3.
+- **Looked at after the result:** $p$ rises for all 21, by 0.36 on average, and by 0.02 on the 54 changes as they are.
+  With limits that give each wording 5 yes answers there, the old one sees 8 of the 21 and the new one 13.
+- **The three false alarms** come from the question about the size of the geometry: two times numbers of the parameter
+  domain, which does not depend on it, and a comparison with 0. Of the right yes answers one is new and one is lost.
+- **Control:** the five questions that did not change turn in 6 of 450 answers.
+- One module, one author, three cases for each form. The author was told the forms, so these are clear cases of them.
 
 ## Found on the way, not changed
 
