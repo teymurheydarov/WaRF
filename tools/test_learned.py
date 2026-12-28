@@ -111,6 +111,9 @@ check(mark_added_lines("+x = 1\n+y = 2\n")[1] == [], "'+' lines outside a hunk a
 plain = ("--- a/f.c\n+++ b/f.c\n@@ -1,2 +1,2 @@\n a;\n-b;\n+++c;\n--- a/g.c\n+++ b/g.c\n@@ -1 +1,2 @@\n x;\n+y;\n")
 check(mark_added_lines(plain)[1] == ["++c;", "y;"],
       f"hunk line counts decide: an added '++c;' is a line, the next file's headers are not: {mark_added_lines(plain)[1]}")
+indented = "@@ -1 +1,2 @@\n if (a)\n+\t  b;  \n"
+check(mark_added_lines(indented) == ("@@ -1 +1,2 @@\n if (a)\n+[L1] \t  b;  \n", ["b;"]),
+      f"the input keeps the blanks around a line, its option does not: {mark_added_lines(indented)}")
 
 print("\n=== provider: check question ===")
 jev = SystemOneProvider(base_url=base, api_key="test-key")
@@ -180,6 +183,13 @@ check(len(FakeSystemOne.seen) == 1 and [q["instructions"] for q in qs.values()] 
 _, reasoning = _parse_vote(c.text)
 check(close(p_reject_from_text(reasoning), 0.64),
       f"p(REJECT) = 1 - 0.8 x 0.5 x 0.9 = 0.64, the chance of any problem: {c.text!r}")
+check("yes=0/3" in reasoning and "[Q" not in reasoning, "no question of these is answered yes, so the readout names none")
+FakeSystemOne.by_text |= {"Leak?": lambda k: {"YES": 0.6, "NO": 0.4}, "Overflow?": lambda k: {"YES": 0.51, "NO": 0.49}}
+_, reasoning = _parse_vote(jev.complete(system="Leak?\n\n  Race?  \nOverflow?\n", user="s", model="m", question="check").text)
+check("yes=2/3" in reasoning and reasoning.splitlines()[1:] == ["[Q1] Leak?", "[Q3] Overflow?"],
+      f"those answered yes stand below it, with their place in the persona: {reasoning.splitlines()[1:]}")
+_, reasoning = _parse_vote(jev.complete(system="Leak?", user="s", model="m", question="check").text)
+check("answer=YES" in reasoning and reasoning.splitlines()[1:] == ["[Q1] Leak?"], "so does the only question of a seat")
 FakeSystemOne.seen.clear()
 FakeSystemOne.by_text = {
     "Build?": lambda k: {x: ({"NONE": 0.8} if "L1" in k else {"NONE": 0.9}).get(x, 0.001) for x in k},

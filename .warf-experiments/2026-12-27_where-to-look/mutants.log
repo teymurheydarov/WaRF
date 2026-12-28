@@ -1,0 +1,49 @@
+control: the unchanged copy passes both test programs
+
+caught  the line of a LOCATE that finds none is shown: FAIL nothing is named by a LOCATE that finds none (p = 0.50), or a checklist without a yes: {'other.cc': ['line 1: // change V'], 'w.cc': ['line 64: i
+caught  the added line before the named one: FAIL each row names LOCATE's line by its number in the file, whichever added line it is: [(1, ['line 10: int y = 2;'], ['line 64: int y = 2;']), (2, [
+caught  the added line behind the named one: FAIL each row names LOCATE's line by its number in the file, whichever added line it is: [(1, ['line 10: int y = 2;'], ['line 11: int y = 2;']), (2, [
+caught  every hunk starts at line 1: FAIL each row names LOCATE's line by its number in the file, whichever added line it is: [(1, ['line 10: int y = 2;'], ['line 3: int y = 2;']), (2, ['
+caught  a hunk header without a count starts at line 1: FAIL every seat with a question counts, and so does a hunk of one line: ([{'line': 2, 'text': 'first'}, {'line': 1, 'text': 'last'}], ['Leak?', 'Race?
+caught  a removed line moves the number: FAIL each row names LOCATE's line by its number in the file, whichever added line it is: [(4, ['line 51: // change W'], ['line 52: // change W']), (5,
+caught  an added line does not move the number: FAIL each row names LOCATE's line by its number in the file, whichever added line it is: [(2, ['line 11: '], ['line 10: ']), (3, ['line 12: int z = 3;
+caught  a kept line does not move the number: FAIL each row names LOCATE's line by its number in the file, whichever added line it is: [(1, ['line 10: int y = 2;'], ['line 8: int y = 2;']), (2, ['
+caught  removed lines get a number too: FAIL each row names LOCATE's line by its number in the file, whichever added line it is: [(4, ['line 51: // change W'], ['line 33: // change W']), (5,
+caught  an empty line cannot be named: FAIL each row names LOCATE's line by its number in the file, whichever added line it is: [(2, ['line 11: '], [])]
+caught  a text agent's words name a line: FAIL a text agent's words name nothing, whatever they look like
+caught  a text agent's words are a question: FAIL a text agent's words name nothing, whatever they look like
+caught  a seat is known by its name: FAIL each row names LOCATE's line by its number in the file, whichever added line it is: [(1, ['line 10: int y = 2;'], []), (2, ['line 11: '], [])]
+caught  only the last of two LOCATE seats counts: FAIL every seat with a question counts, and so does a hunk of one line: ([{'line': 21, 'text': 'last'}], ['Leak?', 'Race?'])
+caught  code behind a page break names a line as well: FAIL code behind a page break is not taken for another named line: exit 2, ['(set WARF_TRACEBACK=1 for the full traceback)']
+caught  the no-newline mark counts as a line: FAIL three added and two removed, then one of each: 6
+caught  removed lines are not counted: FAIL three added and two removed, then one of each: 4
+caught  added lines are not counted: FAIL three added and two removed, then one of each: 3
+caught  an added line counts for the old side too: FAIL a hunk is read to its last line
+caught  a removed line counts for the new side too: FAIL hunk line counts decide: an added '++c;' is a line, the next file's headers are not: ['y;']
+caught  a header without an old count means none: FAIL one line removed, without context
+caught  a header without a new count means none: FAIL three added and two removed, then one of each: 6
+caught  the model does not see the blanks before a line: FAIL the input keeps the blanks around a line, its option does not: ('@@ -1 +1,2 @@\n if (a)\n+[L1] b;\n', ['b;'])
+caught  lines outside of a hunk are counted: FAIL the added lines of the diff, in order: ['++ b/f.cc', 'int b = 1;', 'int d;']
+caught  a question at 50% counts as a yes: FAIL no question of these is answered yes, so the readout names none
+caught  the questions are numbered from 0: FAIL those answered yes stand below it, with their place in the persona: ['[Q0] Leak?', '[Q2] Overflow?']
+caught  always the first question's text: FAIL those answered yes stand below it, with their place in the persona: ['[Q1] Leak?', '[Q3] Leak?']
+caught  the only question of a seat is not kept: FAIL so does the only question of a seat
+caught  no question is kept: FAIL those answered yes stand below it, with their place in the persona: []
+caught  only the first yes is shown: FAIL then the questions answered yes: {'w.cc': ['line 52: int x = 1;', 'yes: Does it overflow, or wrap around: an index, a size or a counter that grow
+caught  only the last of two checklists counts: FAIL every seat with a question counts, and so does a hunk of one line: ([{'line': 2, 'text': 'first'}, {'line': 21, 'text': 'last'}], ['Race?'])
+caught  a finished review does not know its patch: FAIL HEAD~1..HEAD --json gives a document: exit 2, ['(set WARF_TRACEBACK=1 for the full traceback)']
+caught  a new review does not know its patch: ValueError: substring not found
+caught  a finished review has no lines: FAIL the same for a human: ['three', 'one', 'four', 'five', 'moved.cc', 'two']
+caught  control characters of the code reach the terminal: FAIL a long line is cut, and no control character of the code reaches the terminal (100): 'line 2: int \x1b[31mred\x07\u202e = 1 + 1 + 1 + 1 +'
+caught  only ASCII control characters are replaced: FAIL a long line is cut, and no control character of the code reaches the terminal (100): 'line 2: int [31mred \u202e = 1 + 1 + 1 + 1 +'
+caught  a long line is not cut: FAIL then the questions answered yes: {'w.cc': ['line 52: int x = 1;', 'yes: Does it overflow, or wrap around: an index, a size or a counter that grow
+caught  a cut line does not say so: FAIL then the questions answered yes: {'w.cc': ['line 52: int x = 1;', 'yes: Does it overflow, or wrap around: an index, a size or a counter that grow
+caught  the provider does not cut the line: FAIL --json has it as in the file, up to 120 characters: [{'line': 2, 'text': 'int \x1b[31mred\x07\u202e = 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 +
+caught  the questions stand above the line: FAIL then the questions answered yes: {'w.cc': ['yes: Does it overflow, or wrap around: an index, a size or a counter that grows past the end of i...'
+caught  --top counts the lines below a change: FAIL --top counts changes, not lines of the output: {'w.cc': []}
+caught  --json does not name the line: FAIL --json has both, the questions in full, and a finished review keeps them: [([], ['Does it overflow, or wrap around: an index, a size or a counter
+caught  --json cuts and cleans the line: FAIL --json has it as in the file, up to 120 characters: [{'line': 2, 'text': 'int [31mred = 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1
+caught  --json does not name the questions: FAIL --json has both, the questions in full, and a finished review keeps them: [([{'line': 52, 'text': 'int x = 1;'}], []), ([], [])]
+caught  --json cuts the questions: FAIL --json has both, the questions in full, and a finished review keeps them: [([{'line': 52, 'text': 'int x = 1;'}], ['Does it overflow, or wrap aro
+
+45 of 45 breaks caught

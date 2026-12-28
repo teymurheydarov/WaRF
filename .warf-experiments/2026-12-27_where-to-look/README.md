@@ -1,0 +1,89 @@
+# Where to look: the list shows the line LOCATE names and the questions answered yes (2026-12-27)
+
+A trial of the reading list on a real history (54 changes) showed two gaps: a row does not say where to look, and WaRF
+does not keep which question of a checklist was answered with yes. Teymur: "Yes, extend it." This folder holds the
+check made before the list was changed (sections 1 and 2) and the checks of the change (section 3). No model was
+called.
+
+## 1. Is the named line worth showing? Rule, written before anything was computed
+
+(Later parts were added to this file, so its date does not prove that order.)
+
+- **Data:** the 4,200 defective changes of the six C++ projects with their stored LOCATE answers by Jev 1.16
+  (`../2026-12-25_jev-1.16/`, `full.jsonl` and `new.jsonl`).
+- **The right spot:** the added lines that the later repair removed or changed (`blamed_lines` of each set). Their
+  numbers are those of the file before the repair, so they are carried over to the change by the text of the line; if
+  a text occurs several times, by the shift of the lines whose text occurs once.
+- **A hit:** the named line is at most 5 lines from such a line in the file. Exact hits are reported too.
+- **Compared with** a random added line of the same change (its exact chance, not a simulation). Two pointers that need
+  no model are reported as well: the first added line, and the middle of the longest block of added lines.
+- **Rule:** only changes with more than 20 added lines count, because in a small change every line is near. The list
+  shows the line if it hits at least 5 points more often than a random added line and the 95% interval of this
+  difference lies above 0. This is decided separately for the changes that LOCATE rejects ($p > 0.5$) and for those
+  where it answers NONE ($p \le 0.5$): if only the first group passes, only a rejecting LOCATE gets its line shown.
+
+## 2. Result: yes, if LOCATE itself rejects
+
+`line_check.py` on 4,188 of the 4,200 changes (in 12 the repaired lines were not found again); `line_check.log`.
+
+| Changes with more than 20 added lines | Number | At most 5 lines away: named, random | Difference, 95% interval | Rule |
+|---|---|---|---|---|
+| LOCATE rejects | 1,906 | 45.2%, 27.6% | +17.6 points, $[15.5, 19.7]$ | **passed** |
+| LOCATE answers NONE | 76 | 34.2%, 33.3% | +0.9 points, $[-9.6, +11.5]$ | not passed |
+
+- **The repaired line itself:** 30.9% against 6.9% where LOCATE rejects.
+- **NONE is not shown to be worthless.** 76 changes are few, and there it names the repaired line itself in 22.4%
+  against 10.1% ($[+2.5, +21.9]$). Over all 526 changes with this answer, small ones included, it gains a little within
+  5 lines too: 75.9% against 71.3%. The rule was fixed on the larger changes and on the lines nearby, and it stays.
+- **The two pointers without a model** do less than a rejecting LOCATE: 12.9% for the first added line, 34.6% for the
+  middle of the longest block.
+- **It holds in each of the six projects:** over all 1,982 changes with more than 20 added lines, between +14.9 and
+  +21.5 points.
+- **Control, on the same 1,982 changes:** the line named for another change, at the same relative place, is no better
+  than chance (26.3% against 27.8%).
+- **Rounding:** the rule sorts by the stored probability, which is rounded, WaRF by the verdict. By the verdict (the two
+  rows "by the verdict" of the log) the groups have 1,908 and 74 changes, with +17.6 and +1.5 points
+  ($[-9.3, +12.3]$): the same result.
+
+What this does not show: the repaired lines come from the history of each project, not from a person who marked the
+defect. In a real list most rows are clean changes, and those have no right line. Which questions were answered yes was
+never stored, so their use could not be measured.
+
+## 3. Checks of the change
+
+| Check | Result | Program |
+|---|---|---|
+| New tests fail on the old code for the expected reason | yes: no line, no questions, no field `look_at` | `tools/test_ranking.py`, `tools/test_learned.py` |
+| All 14 test programs pass | yes | `tools/test_*.py` |
+| Deliberate breaks, one at a time | 45 of 45 caught | `mutants.py`, `mutants.log` |
+| The line numbers, against an independent count | equal for all 258,477 added lines of the 8,400 stored changes | `numbers_check.py`, `numbers_check.log` |
+| The list of the trial again, from its stored reviews | 54 changes, 28 name a line, and each is that line of the file in git | the same |
+| Jev's input before and after | equal for the 8,400 stored changes and for 25,200 copies with odd lines put in | `same_input.py`, `same_input.log` |
+| The committed code against the new one on the trial's 54 changes, as JSON | equal except for the two new fields | by hand: the same command with `git archive d67b0bf warf` and with the new code |
+| The same on one commit, `warf review` and errors, with seats from a stub | 60 of 60 cases equal | `../2026-12-26_risk-list/compare.py` with `BEFORE = "d67b0bf"` |
+
+**What the independent review found.** Nothing red, four orange points, all settled:
+
+1. **The list could be lost to one odd file.** LOCATE and the list each had their own reading of a diff. With a lone
+   carriage return followed by the text of a hunk header they counted different added lines, and the list ended as
+   `list index out of range` after every review was paid. Now both use one function (`diff_lines`).
+2. **The output of a single commit does change** in `--verbose`, `--demo --reason` and `--json`: there the vote's text
+   names the questions. The ADR had not said so.
+3. **The reason for hiding the line of a LOCATE that finds none was stated too strongly.** See section 2.
+4. **An empty `yes` or `look_at` does not mean that nothing was found.** `warf/policy.md` now says so to agents.
+
+Eight of its eleven own breaks passed the tests, and three more in a second round, which found nothing red or orange;
+all are among the 45 now. My own runs had found three gaps before: the changed places of the test file lay in one hunk,
+`--top` was checked without the lines below its row, and code behind a page break that looked like `[L999]` ended the
+list with an error.
+
+**The questions have not been seen with a real answer of Jev yet.** The stored reviews hold only their number
+(`yes=1/10`), so the tests use made-up probabilities. In the trial 12 of 54 changes had exactly one yes, and 5 more
+were rejected by the checklist without any.
+
+## Found on the way, not changed
+
+- **`warf/context_extractor.py`, `extract_changed_lines`:** an added line that starts with `++` in the first column, such
+  as `++i;`, is taken for a file header, so the numbers behind it are one too small. This affects only which functions
+  are shown as context.
+- **`warf/cli.py`, `_parse_diff`:** a folder whose name ends in " b" loses its path: `a b/x.cc` is shown as `x.cc`.

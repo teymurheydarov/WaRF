@@ -1,10 +1,11 @@
 # Spec: the reading list of a range (`warf review-commit A..B`)
 
-Status: implemented 2026-12-26. Why this way: [ADR 0004](../adr/0004-risk-list.md).
-Code: `warf/ranking.py` (the order), `warf/cli.py` (`_review_commit_inner`, `_print_reading_order`, `_ranking_json`),
-`warf/vcs.py` (`is_range`, `range_commits`); for the errors `warf/providers.py` (`InputTooLong`), `warf/orchestrator.py`
-(`AllAbstained`) and `warf/context_extractor.py` (`_lines`).
-Tests: `tools/test_ranking.py`; `tools/test_vcs.py` and `tools/test_systemone.py` for their modules.
+Status: implemented 2026-12-26, where to look added 2026-12-27. Why this way: [ADR 0004](../adr/0004-risk-list.md).
+Code: `warf/ranking.py` (the order, `where_to_look`), `warf/cli.py` (`_review_commit_inner`, `_print_reading_order`,
+`_ranking_json`), `warf/vcs.py` (`is_range`, `range_commits`); for the errors `warf/providers.py` (`InputTooLong`),
+`warf/orchestrator.py` (`AllAbstained`) and `warf/context_extractor.py` (`_lines`).
+Tests: `tools/test_ranking.py`; `tools/test_vcs.py`, `tools/test_systemone.py` and `tools/test_learned.py` for their
+modules.
 
 ## 1. What
 
@@ -92,6 +93,23 @@ other `--agents`, or before a seat was added, removed or replaced by one of anot
 number of rows (20 by default, 0 for all). Below it, if there are any, stand the changes without a risk and those not
 reviewed, each group with at most as many rows. The list replaces the block "Flagged" of a single commit.
 
+**Where to look.** Below a change stands what its question seats point at (seats asked `locate` or `check`,
+[learned-aggregation.md](learned-aggregation.md) §2):
+
+- `line N: <code>`, the added line that LOCATE names, by its number in the file as of that commit. If LOCATE finds none
+  ($p \le 0.5$), its likeliest line is not shown (§5).
+- `yes: <question>`, each question of a checklist answered yes. A checklist can reject a change without a single yes,
+  when several questions are close.
+
+These lines do not count for `--top`. Each is cut to 100 characters, and control characters of the code become spaces.
+
+An empty place does not mean that nothing was found. The panel may have no such seat, or the review may have stopped
+before it was asked. A review logged before 2026-12-27 has the line but not the questions, because the log held only
+their number; `--force` reviews it again.
+
+For a single commit or a file the questions stand only in the vote itself, as in the log: in `reasoning` of `--json`,
+and where the text shows the seats' answers (`--verbose`, `warf review <file>`; `--demo --reason` shows the first one).
+
 **JSON.** `mode` is `"range"`, and the envelope carries `range` and `repo`. `reviews` stays in the order of the review. A
 reused session keeps the `artifact` of its first review; `ranking` always names the change itself. The remark on two
 versions of the panel is text only: each vote in `reviews` names its `model` and `persona`. Two fields are new:
@@ -99,7 +117,7 @@ versions of the panel is text only: each vote in `reviews` names its `model` and
 | Field | Content |
 |---|---|
 | `sorted_by` | `"risk"`, or `"risk_per_line"` with `--per-line` |
-| `ranking` | every reviewed change in the order of the list, whatever `--top` says: `session_id`, `commit` (full hash), `file`, `risk` (four decimals; `null` if no seat stated a probability), `lines`, `decision`, `confidence` |
+| `ranking` | every reviewed change in the order of the list, whatever `--top` says: `session_id`, `commit` (full hash), `file`, `risk` (four decimals; `null` if no seat stated a probability), `lines`, `decision`, `confidence`, `look_at` (the named lines, each `line`, its number in the file, and `text`, up to a page break in it and at most 120 characters) and `yes` (the questions answered yes, in full); both can be empty for the reasons above |
 
 `--top` and `--per-line` with a single commit are an error (exit code 2), not ignored.
 
@@ -121,18 +139,39 @@ changes, by the recommended panel (three seats on Jev 1.16) without labels.
 - **A short list gives less:** of 100 changes with 2 defects, the first 10 rows hold 1.05 on average, the first 20 hold
   1.41.
 
+**The named line.** In the defective changes of the same reviews: how often is it one that the later repair removed or
+changed, and how often at most 5 lines from such a line? In brackets a random added line of the same change
+(`.warf-experiments/2026-12-27_where-to-look/`).
+
+| Defective changes | Number | The line itself | At most 5 lines away |
+|---|---|---|---|
+| LOCATE rejects | 3,662 | 47.7% (20.2%) | 63.0% (47.2%) |
+| LOCATE rejects, more than 20 added lines | 1,906 | **30.9%** (6.9%) | **45.2%** (27.6%) |
+| LOCATE finds none | 526 | 61.0% (43.8%) | 75.9% (71.3%) |
+| LOCATE finds none, more than 20 added lines | 76 | 22.4% (10.1%) | 34.2% (33.3%) |
+
+- **A place to start, not the place of the defect:** in a larger change the line is off by more than 5 lines more often
+  than not, and a clean change has no right line.
+- **A LOCATE that finds none** calls no line wrong. The rule looked at the changes with more than 20 added lines, because
+  in a small one every line is near. There its likeliest line was not shown to be nearer than a random one (difference
+  within 5 lines: 95% $[-9.6, +11.5]$ points, few changes), so the list leaves it out.
+- **The questions were not measured,** because the stored reviews hold only the number of yes answers.
+
 ## 6. Limits
 
 - **Exploratory:** these changes have been scored several times, and Jev 1.16 may know later fixes of the six projects
   from its training.
-- **No real sequence of commits was tried.** The defects were sampled apart from the clean changes.
+- **Hardly any real sequence of commits was tried:** in the measurement the defects were sampled apart from the clean
+  changes. One trial, on 54 changes of a private C++ module, had something real in five of the first ten rows, as read
+  by Claude.
 - **Not in the measurement:** files only renamed and changes that only delete lines. LOCATE abstains on them, so their
   risk comes from the other seats.
 - **Refusals of a file too long** were tested on a local stand-in only, for OpenRouter with the name its documentation
   gives.
-- **Lines with a carriage return of their own** (old Mac files, or CR CR LF) are counted wrongly, and so is the risk per
-  line of such a change. A commit that repairs or rewrites them can end as the error `list index out of range` on every
-  run; the other changes of a range are still reviewed.
+- **Lines with a carriage return of their own** (old Mac files, or CR CR LF) are counted wrongly, and so are the risk per
+  line of such a change and the number of its named line; the text of that line is right. A commit that repairs or
+  rewrites them can end as the error `list index out of range` on every run; the other changes of a range are still
+  reviewed.
 - **`warf review src/` gets no list,** because the order was measured on changes, not on whole files. The MCP server has
   no range.
 - **`--aggregate learned` with fewer than 20 labelled sessions per class** runs and is logged as `logodds`, so a rerun

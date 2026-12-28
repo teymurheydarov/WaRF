@@ -408,21 +408,23 @@ class SystemOneProvider:
     def _check(self, system: str, user: str, model: str, timeout: float) -> Completion:
         """
         The persona's questions (persona_questions) as YES/NO in one call. p(REJECT) is the chance that any
-        of them finds the problem, 1 - prod(1 - p(YES)): one question gives its own p(YES).
+        of them finds the problem, 1 - prod(1 - p(YES)): one question gives its own p(YES). Below the readout
+        stands each question answered yes.
         """
         texts = persona_questions(system) or [system]
         body = self._ask(model, user, texts, CHECK_CRITERIA, timeout)
         p_no = 1.0
-        n_yes = 0
-        for probs in self._probabilities(body, len(texts)):
+        yes = []
+        for k, probs in enumerate(self._probabilities(body, len(texts))):
             if not isinstance(probs.get("YES"), (int, float)) or not isinstance(probs.get("NO"), (int, float)):
                 raise ProviderError(f"{self._base_url} returned no YES/NO probabilities: {str(body)[:300]}")
             p_no *= 1.0 - float(probs["YES"])
-            n_yes += float(probs["YES"]) > 0.5
-        detail = (f"answer={'YES' if n_yes else 'NO'}" if len(texts) == 1 else f"yes={n_yes}/{len(texts)}")
+            if float(probs["YES"]) > 0.5:
+                yes.append(f"\n[Q{k + 1}] {texts[k]}")
+        detail = (f"answer={'YES' if yes else 'NO'}" if len(texts) == 1 else f"yes={len(yes)}/{len(texts)}")
         usage = body.get("usage") or {}
         return Completion(
-            text=self._rendered(1.0 - p_no, detail, body.get("model") or model),
+            text=self._rendered(1.0 - p_no, detail, body.get("model") or model) + "".join(yes),
             tokens_in=int(usage.get("input_tokens") or 0),
             tokens_out=int(usage.get("output_tokens") or 0),
             model=body.get("model") or "",

@@ -9,9 +9,10 @@ import re
 
 from .calibration import approve_logodds, p_reject_from_text
 from .engine import logodds_tau
+from .questions import diff_lines
 
 DEFECT_RATE = 0.02   # the share of defective changes risk_per_line assumes; 0.2% to 10% order nearly alike
-_HUNK = re.compile(r"@@ -\d+(?:,(\d+))? \+\d+(?:,(\d+))? @@")
+_NAMED = re.compile(r"^\[[LQ](\d+)\] ?(.*)$", re.M)   # what a question seat found, below its readout (providers.py)
 
 
 def _stated(session: dict) -> list[tuple[dict, float]]:
@@ -47,23 +48,27 @@ def risk_per_line(risk: float, lines: int) -> float:
 
 
 def changed_lines(patch: str) -> int:
-    """Added plus removed lines of a unified diff, within the line counts of its hunk headers."""
-    n = old_left = new_left = 0
-    for line in patch.split("\n"):
-        if old_left <= 0 and new_left <= 0:
-            header = _HUNK.match(line)
-            if header:
-                old_left, new_left = int(header.group(1) or 1), int(header.group(2) or 1)
-        elif line.startswith("+"):
-            new_left -= 1
-            n += 1
-        elif line.startswith("-"):
-            old_left -= 1
-            n += 1
-        elif not line.startswith("\\"):              # "\ No newline at end of file" is a line of neither side
-            old_left -= 1
-            new_left -= 1
-    return n
+    """Added plus removed lines of a unified diff."""
+    return sum(sign != "" for sign, _, _ in diff_lines(patch))
+
+
+def where_to_look(session: dict, patch: str) -> tuple[list[dict], list[str]]:
+    """
+    What the question seats point at in the change `patch`: the line a LOCATE seat names, by its number in the new
+    file, and the questions of a check seat answered yes.
+
+    Only from seats that reject: a LOCATE that finds none calls no line wrong, and in a larger change its likeliest
+    line was not shown to be nearer to the later repair than a random one (docs/spec/risk-list.md §5).
+    """
+    added = [number for sign, number, _ in diff_lines(patch) if sign == "+"]      # counted as LOCATE's lines are
+    look_at, yes = [], []
+    for vote in session["votes"]:                    # question seats never take part in a debate
+        named = _NAMED.findall(vote["reasoning"]) if vote["label"] == "REJECT" else []
+        if vote.get("question") == "locate":         # one line; what may follow it is the reviewed code's own text
+            look_at += [{"line": added[int(k) - 1], "text": text} for k, text in named[:1]]
+        elif vote.get("question") == "check":
+            yes += [question for _, question in named]
+    return look_at, yes
 
 
 def reading_order(changes: list, per_line: bool = False) -> list[tuple[float | None, object]]:

@@ -90,6 +90,7 @@ def fake_refresh(*_):
     print("<dashboards>")
 
 
+real_call_agent = orchestrator._call_agent
 orchestrator._call_agent = fake_call_agent
 cli._refresh_html = fake_refresh
 
@@ -210,6 +211,20 @@ def listed(text):
     return [(m[1], m[2], int(m[3]), name(m[6], m[7])) for m in ROW.finditer(text)]
 
 
+def pointed_at(text):
+    """What the printed list says below each of its rows: file -> lines."""
+    found, below = {}, None
+    for line in text[text.index("riskiest first"):].split("\n"):
+        row = ROW.match(line)
+        if row:
+            below = found.setdefault(row[7], [])
+        elif below is not None and line.startswith(" " * 8):
+            below.append(line[8:])
+        else:
+            below = None
+    return found
+
+
 # ─────────────────────────────────────────────────────────────────────────────
 
 print("\na range is reviewed commit by commit")
@@ -328,6 +343,8 @@ index 1111111..2222222 100644
 check(ranking.changed_lines(PATCH) == 7, f"three added and two removed, then one of each: {ranking.changed_lines(PATCH)}")
 check(ranking.changed_lines("diff --git a/x.cc b/y.cc\nsimilarity index 100%\nrename from x.cc\nrename to y.cc\n") == 0,
       "a pure rename changes no line")
+check(ranking.changed_lines("@@ -1,6 +1,4 @@\n+new\n kept\n kept\n kept\n-old\n-old\n-old\n") == 4, "a hunk is read to its last line")
+check(ranking.changed_lines("@@ -3 +2,0 @@\n-old\n") == 1, "one line removed, without context")
 check(close(ranking.risk_per_line(0.0, 9), .002), "risk 0 on nine lines: 2% over ten")
 check(close(ranking.risk_per_line(math.log(49), 1), .25), "risk ln 49 on one line: even odds over two")
 
@@ -536,6 +553,108 @@ code, doc = warf("HEAD~1..HEAD", "--profile", "mixed")
 check("Z" not in changes_asked() and doc["summary"]["error"] == 4,
       f"but three on which one seat abstains and the other times out do: the next run may get its answer ({doc['summary']})")
 cli.enrich_patch = real_enrich
+
+print("\nwhere to look")
+# Here the seats are real, from Jev's probabilities to the list; only the request is not sent.
+QUESTIONS = ("Does it leak?", "Does it overflow, or wrap around: an index, a size or a counter that grows past the end of its type, or below 0?",
+             "Does it race?")
+save_profiles(profile_path("default", create=False), [
+    AgentProfile(name=n, persona=text, provider="jev", model="m", question=q, persona_hash=persona_hash(text))
+    for n, text, q in (("BOUNDARY", "BOUNDARY", None), ("WHERE", "Which added line is wrong?", "locate"),
+                       ("ASK", "\n".join(QUESTIONS), "check"))])        # the question decides, not the seat's name
+finds = {}                                             # change -> (LOCATE's line, its p(REJECT), p(YES) per question)
+
+
+def fake_ask(self, model, state, instructions, criteria, timeout):
+    change = re.search(r"^\+(?:\[L\d+\] )?// change (\w+)", state, re.M)[1]
+    asked.append((change, "/".join(criteria)[:7]))
+    k, p, yes = finds[change]
+    answers_ = ([{"YES": y, "NO": 1 - y} for y in yes] if "YES" in criteria else
+                [{**dict.fromkeys(criteria, 0.0), f"L{k}": p, "NONE": 1 - p}] if "NONE" in criteria else
+                [{"APPROVE": .5, "REJECT": .5}])
+    ids = self._question_ids(len(answers_))
+    return {"model": "jev-1.16.0", "answers": {i: {"choice": max(a, key=a.get), "probabilities": a}
+                                               for i, a in zip(ids, answers_)}}
+
+
+orchestrator._call_agent = real_call_agent
+os.environ.update(TYPESAFE_API_KEY="none", TYPESAFE_BASE_URL="http://127.0.0.1:9")   # nobody listens there
+SystemOneProvider._ask = fake_ask
+new_repo()
+old_text = [f"int a{k} = {k};" for k in range(1, 61)]
+new_text = old_text[:]
+new_text[49:50] = ["// change W", "    int x = 1;", "++a50;"]          # one line becomes three, the last a "+++a50;"
+new_text[29:31] = []                                                    # two lines go
+new_text[9:9] = ["int y = 2;", "", "\tint z = 3;\f"]                    # three are new, one of them empty
+new_text.append("int last = 4;")                                        # and one without a newline behind it
+commit({"w.cc": "".join(f"{line}\n" for line in old_text), "other.cc": ("base", 2)})
+commit({"w.cc": "\n".join(new_text), "other.cc": ("V", 3)})
+finds.update(W=(1, .9, (.1, .1, .1)), V=(1, .5, (.4, .4, .4)))
+wrong = []
+for k, number in enumerate((10, 11, 12, 51, 52, 53, 64), 1):
+    finds["W"] = (k, .9, (.1, .1, .1))
+    code, text, _ = run("HEAD~1..HEAD", "--force", "--context", "2")    # each place is a hunk of its own
+    want = [f"line {number}: {new_text[number - 1].strip()}"]
+    if [line.rstrip() for line in pointed_at(text).get("w.cc", [])] != [line.rstrip() for line in want]:
+        wrong.append((k, want, pointed_at(text).get("w.cc")))
+check(wrong == [], f"each row names LOCATE's line by its number in the file, whichever added line it is: {wrong[:2]}")
+check(pointed_at(text)["other.cc"] == [],
+      f"nothing is named by a LOCATE that finds none (p = 0.50), or a checklist without a yes: {pointed_at(text)}")
+finds.update(W=(5, .51, (.2, .6, .9)), V=(2, .4, (.51, .1, .1)))
+code, text, _ = run("HEAD~1..HEAD", "--force")
+WANT = {"w.cc": ["line 52: int x = 1;", "yes: Does it overflow, or wrap around: an index, a size or a counter that grows past the end of i...",
+                 "yes: Does it race?"], "other.cc": ["yes: Does it leak?"]}
+check(pointed_at(text) == WANT, f"then the questions answered yes: {pointed_at(text)}")
+code, doc = warf("HEAD~1..HEAD")
+check(asked == [] and {r["file"]: (r["look_at"], r["yes"]) for r in doc["ranking"]}
+      == {"w.cc": ([{"line": 52, "text": "int x = 1;"}], list(QUESTIONS[1:])), "other.cc": ([], [QUESTIONS[0]])},
+      f"--json has both, the questions in full, and a finished review keeps them: "
+      f"{[(r['look_at'], r['yes']) for r in doc['ranking']]}")
+code, text, _ = run("HEAD")
+code, doc = warf("HEAD")
+check(asked == [] and "line 52" not in text and "yes:" not in text
+      and f"\n[Q2] {QUESTIONS[1]}\n[Q3] {QUESTIONS[2]}" in "".join(v["reasoning"] for r in doc["reviews"] for v in r["votes"]),
+      "a single commit prints neither; the questions stand in its votes, as in the log")
+code, text, _ = run("HEAD~1..HEAD", "--top", "1")
+check(pointed_at(text) == {"w.cc": WANT["w.cc"]} and "1 more: --top 0 shows all" in text,
+      f"--top counts changes, not lines of the output: {pointed_at(text)}")
+log = Path(os.environ["WARF_HOME"], "sessions.jsonl")
+log.write_text(re.sub(r"\\n\[Q\d+\] [^\\\"]*", "", log.read_text(encoding="utf-8")), encoding="utf-8")
+code, text, _ = run("HEAD~1..HEAD")
+check(asked == [] and pointed_at(text) == {"w.cc": WANT["w.cc"][:1], "other.cc": []},
+      f"a review logged before the questions were kept names its line only: {pointed_at(text)}")
+LONG = f"int \x1b[31mred\x07\u202e = {'1 + ' * 60}1;"                     # U+202E turns the text behind it around
+commit({"long.cc": f"// change U\n{LONG}\n"})
+finds["U"] = (2, .9, (.1, .1, .1))
+code, text, _ = run("HEAD~1..HEAD")
+row = pointed_at(text)["long.cc"][0]
+check(row.startswith("line 2: int  [31mred   = 1 + 1") and row.endswith("...") and len(row) == 100
+      and "\x1b" not in text and "\u202e" not in text,
+      f"a long line is cut, and no control character of the code reaches the terminal ({len(row)}): {row[:40]!r}")
+code, doc = warf("HEAD~1..HEAD")
+check(doc["ranking"][0]["look_at"] == [{"line": 2, "text": LONG[:120]}],
+      f"--json has it as in the file, up to 120 characters: {doc['ranking'][0]['look_at']}")
+commit({"feed.cc": "// change T\nint a;\f[L999] int b;\n"})               # the log breaks a line at a page break too
+finds["T"] = (2, .9, (.1, .1, .1))
+code, text, err = run("HEAD~1..HEAD")
+check(code != 2 and pointed_at(text) == {"feed.cc": ["line 2: int a;"]},
+      f"code behind a page break is not taken for another named line: exit {code}, {err.strip().splitlines()[-1:]}")
+commit({"mac.cc": "// change S\nint a; /* x\r@@ -1,30 +1,30 @@\r+b\r*/\nint c;\nint d;\n"})
+finds["S"] = (5, .9, (.1, .1, .1))
+code, text, err = run("HEAD~1..HEAD")
+check(code != 2 and [line.split(": ")[1] for line in pointed_at(text)["mac.cc"]] == ["int d;"],
+      f"LOCATE and the list count the added lines alike, however odd the diff: exit {code}, {err.strip().splitlines()[-1:]}")
+votes = [{"label": "REJECT", "question": q, "reasoning": f"p(REJECT)=0.9000\n{found}"} for q, found in
+         (("locate", "[L1] first"), ("locate", "[L4] last"), ("check", "[Q1] Leak?"), ("check", "[Q1] Race?"))]
+check(ranking.where_to_look({"votes": votes}, PATCH)
+      == ([{"line": 2, "text": "first"}, {"line": 21, "text": "last"}], ["Leak?", "Race?"]),
+      f"every seat with a question counts, and so does a hunk of one line: {ranking.where_to_look({'votes': votes}, PATCH)}")
+check(ranking.where_to_look({"votes": [{"label": "REJECT", "reasoning": "[L1] is wrong\n[Q1] and so on"}]}, PATCH) == ([], []),
+      "a text agent's words name nothing, whatever they look like")
+orchestrator._call_agent = fake_call_agent
+for _var in ("TYPESAFE_API_KEY", "TYPESAFE_BASE_URL"):
+    del os.environ[_var]
+panel("default", ("BOUNDARY", "jev", None), ("LOCATE", "jev", "locate"), ("CHECKLIST", "jev", "check"))
 
 print("\nreruns")
 new_repo()

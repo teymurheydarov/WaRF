@@ -52,8 +52,9 @@ proposed.
 - **Readout:** the provider renders every answer in the verdict's shape, so §7 of the log-odds spec reads
   it unchanged: `REJECT|APPROVE` (REJECT when `p > 0.5`), then
   `p(APPROVE)=…  p(REJECT)=…  answer=YES|yes=k/n|line=Lk  [model: decision model, no reasoning]`
-  (`answer` for one check question, `yes=k/n` for several: how many have p(YES) > 0.5), and for `locate` a
-  last line `[Lk] <line>` with the likeliest line over all questions and windows.
+  (`answer` for one check question, `yes=k/n` for several: how many have p(YES) > 0.5). Below it stands, for
+  `locate`, a line `[Lk] <line>` with the likeliest line over all questions and windows, and for `check` a line
+  `[Qk] <question>` for each question with p(YES) > 0.5 (since 2026-12-27).
 - **Refusals (`ValueError`, before anything is asked):** an unknown question; a question seat on a text
   provider (only `jev` and `laya` can answer a typed question); a question seat in a debate round.
 - **Abstention:** a `locate` seat whose input has no added lines (a file review, or a pure deletion) is
@@ -153,7 +154,8 @@ A check's question is a project's own; good ones come from the defects of the pr
    outside a hunk; the hunk's line counts decide (an added `++c;` is a line, a second file's `+++` header
    in a plain `diff -u` is not).
 2. **`check`:** one YES/NO choice question with the persona as instructions; YES 0.8 is REJECT at
-   p 0.80, NO 0.7 is APPROVE at p 0.30.
+   p 0.80, NO 0.7 is APPROVE at p 0.30. The questions answered yes stand below the readout with their place
+   in the persona; at p(YES) 0.5 none does.
 3. **`locate`:** options L1…Ln then NONE, naming their line; p(NONE) 0.3 is REJECT at 0.70 and the
    readout names the line; 70 lines are asked in two windows on one state, `p = 1 − min(0.8, 0.6) = 0.40`
    (a product would give 0.52); the readout names the likeliest line over both windows, numbered across

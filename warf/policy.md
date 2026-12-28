@@ -111,10 +111,14 @@ Files that errored appear in `reviews` as `{"artifact": ..., "decision": "ERROR"
 (`"error": "not reviewed: the run stopped before it"`).
 
 A range (`review-commit A..B`) adds **`ranking`**: every reviewed change, riskiest first, as
-`{session_id, commit, file, risk, lines, decision, confidence}`. `sorted_by` is `"risk"`, or
-`"risk_per_line"` with `--per-line`. Use it to tell a human what to read first. It is not a
-verdict: `risk` is a score for ordering, not a probability, and neither §2 nor the exit code
-depends on it. `risk` is `null` when no seat stated a probability; these changes stand last.
+`{session_id, commit, file, risk, lines, decision, confidence, look_at, yes}`. `sorted_by` is
+`"risk"`, or `"risk_per_line"` with `--per-line`. Use it to tell a human what to read first, and
+where: `look_at` holds the added lines a LOCATE seat names, as `{line, text}` with the number in the
+file of that commit, `yes` the checklist questions answered yes. Never read an empty one as "nothing
+found": the panel may have no such seat, the review may have stopped before it was asked, and before
+2026-12-27 the log did not keep the questions. The ranking is not a verdict: `risk` is a score for
+ordering, not a probability, and neither §2 nor the exit code depends on it. `risk` is `null` when no
+seat stated a probability; these changes stand last.
 `reviews` stays in the order of the review.
 
 A rerun does not review a file again when an earlier session reviewed the same input

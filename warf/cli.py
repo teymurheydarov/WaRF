@@ -53,7 +53,7 @@ from .vcs import detect_vcs, get_diff, get_message, is_range, range_commits
 from .engine import omega_ci
 from .context_extractor import enrich_patch
 from .commit_context import commit_context
-from .ranking import changed_lines, mixed_seats, reading_order
+from .ranking import changed_lines, mixed_seats, reading_order, where_to_look
 from .paths import (
     profiles_dir, sessions_path, html_dir, find_context, describe as describe_paths,
 )
@@ -96,6 +96,7 @@ class FileSummary:
     reused: bool = False         # the verdict of an earlier session on the same input (see _load_reviewed_sessions)
     commit: str = ""             # review-commit: the commit that made the change
     lines: int = 0               # review-commit: its added plus removed lines
+    patch: str = ""              # review-commit: the change itself
 
 
 # ── machine-readable output ──────────────────────────────────────────────────
@@ -624,10 +625,10 @@ def _earlier_review(reviewed: dict[str, list[dict]], input_sha256: str | None,
     return next((s for s in reversed(reviewed.get(input_sha256, [])) if artifact in (None, s["artifact"])), None)
 
 
-def _reused(path: Path, session: dict, commit: str = "", lines: int = 0) -> FileSummary:
+def _reused(path: Path, session: dict, commit: str = "", patch: str = "") -> FileSummary:
     return FileSummary(path=path, domain=session["domain"], decision=session["decision"],
                        confidence=session["confidence"], sprt_lambda=session["sprt_lambda"],
-                       record=session, reused=True, commit=commit, lines=lines)
+                       record=session, reused=True, commit=commit, lines=changed_lines(patch), patch=patch)
 
 
 def _file_sha256(path: Path) -> str | None:
@@ -676,20 +677,27 @@ def _cmd_review_commit(args: argparse.Namespace) -> None:
 
 def _ranking_json(summaries: list["FileSummary"], per_line: bool) -> dict:
     """What a range adds to the JSON document: its reviewed changes in reading order (docs/spec/risk-list.md §4)."""
+    def row(risk: float | None, s: FileSummary) -> dict:
+        look_at, yes = where_to_look(s.record, s.patch)
+        return {"session_id": s.record["session_id"], "commit": s.commit, "file": s.path.as_posix(),
+                "risk": None if risk is None else round(risk, 4), "lines": s.lines,
+                "decision": s.decision, "confidence": s.confidence, "look_at": look_at, "yes": yes}
+
     return {
         "sorted_by": "risk_per_line" if per_line else "risk",
-        "ranking": [
-            {"session_id": s.record["session_id"], "commit": s.commit, "file": s.path.as_posix(),
-             "risk": None if risk is None else round(risk, 4), "lines": s.lines,
-             "decision": s.decision, "confidence": s.confidence}
-            for risk, s in reading_order([s for s in summaries if s.record], per_line)
-        ],
+        "ranking": [row(risk, s) for risk, s in reading_order([s for s in summaries if s.record], per_line)],
     }
+
+
+def _one_line(text: str, width: int = 100) -> str:
+    """Text of a reviewed file for the terminal: no control characters, and at most `width` characters."""
+    text = "".join(c if c.isprintable() else " " for c in text)
+    return text if len(text) <= width else text[:width - 3] + "..."
 
 
 def _print_reading_order(summaries: list["FileSummary"], per_line: bool, top: int) -> None:
     """The end of a range review: its changes in reading order, then those without a risk and those not reviewed.
-    Each part shows at most `top` rows, 0 for all."""
+    Each part shows at most `top` rows, 0 for all. Below a change stands where to look in it."""
     def part(title: str, rows: list[str]) -> None:
         if rows:
             print(f"\n  {title}", *rows[:top or None], sep="\n")
@@ -697,8 +705,10 @@ def _print_reading_order(summaries: list["FileSummary"], per_line: bool, top: in
                 print(f"  {len(rows) - top} more: --top 0 shows all")
 
     def row(rank: object, risk: str, s: FileSummary) -> str:
-        return (f"  {rank:>4}  {risk:>5}  {s.lines:>5}  {s.decision:<7} {s.confidence:<7}  {s.commit[:8]}  "
-                f"{s.path.as_posix()}")
+        look_at, yes = where_to_look(s.record, s.patch)
+        below = [f"line {x['line']}: {x['text']}" for x in look_at] + [f"yes: {question}" for question in yes]
+        return "\n".join([f"  {rank:>4}  {risk:>5}  {s.lines:>5}  {s.decision:<7} {s.confidence:<7}  {s.commit[:8]}  "
+                          f"{s.path.as_posix()}", *(" " * 8 + _one_line(x) for x in below)])
 
     order = reading_order([s for s in summaries if s.record], per_line)
     part(f"Read in this order, {'highest risk per line' if per_line else 'riskiest'} first "
@@ -773,7 +783,7 @@ def _review_commit_inner(args: argparse.Namespace) -> list["FileSummary"]:
         except Exception:
             return None
         earlier = _earlier_review(reviewed, input_sha256)
-        return _reused(Path(filepath), earlier, commit, changed_lines(patch)) if earlier else None
+        return _reused(Path(filepath), earlier, commit, patch) if earlier else None
 
     if is_range and _asks_first(args, len(supported)):
         done = [finished(*change) for change in supported]
@@ -905,7 +915,7 @@ def _review_commit_inner(args: argparse.Namespace) -> list["FileSummary"]:
                 decision=result.decision.value,
                 confidence=result.confidence.value,
                 sprt_lambda=result.sprt_lambda,
-                record=record, commit=commit, lines=changed_lines(patch),
+                record=record, commit=commit, lines=changed_lines(patch), patch=patch,
             ))
 
     except KeyboardInterrupt:
