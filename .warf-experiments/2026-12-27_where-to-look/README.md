@@ -3,7 +3,7 @@
 A trial of the reading list on a real history (54 changes) showed two gaps: a row does not say where to look, and WaRF
 does not keep which question of a checklist was answered with yes. Teymur: "Yes, extend it." This folder holds the
 check made before the list was changed (sections 1 and 2) and the checks of the change (section 3). No model was
-called for them. Two paid runs followed on 28 December (sections 4 and 5).
+called for them. Three paid runs followed on 28 December (sections 4 to 6).
 
 ## 1. Is the named line worth showing? Rule, written before anything was computed
 
@@ -101,7 +101,7 @@ are weak points, and at least two of the nine weak points known before are named
 
 - **Planted violations: 10 of 10 seen** ($p$ from 0.93 to 1.00), one for each question, each in another change. The same
   question on the ten originals got 0.28 at most. The violations were clear ones, planted by the author of the
-  questions; whether a less obvious one is found is open.
+  questions; section 6 is about less obvious ones.
 - **The rule is not met:** 2 of the 18 yes answers are weak points, 12 are true but on purpose, 4 are wrong. Nine of the
   18 are the question whether the default behaviour changes. Announced changes of it moved to the top of the list, and
   the eight changes with known weak points fell from row 7.8 to row 11.2 on average.
@@ -109,6 +109,24 @@ are weak points, and at least two of the nine weak points known before are named
   points. Jev says yes to two of them, but all five are among the four highest of the 54 changes for their question ($p$
   0.83, 0.61, 0.50, 0.42 and 0.41).
 - **So questions about rules belong in a panel of their own** (`--profile`), not in the one that sorts.
+
+## 6. Thirty less obvious violations of these rules (28 December)
+
+How far can a NO to these questions be trusted? A second Claude, which did not know the questions, planted 30
+violations that look like ordinary code, three for each rule, each in a copy of one of the 54 changes. Each was checked
+before the run: it breaks its rule, and one can tell so from what the seat sees. One was replaced, because the original
+change had a yes to that question already. 30 requests with the checklist alone, \$0.0054. Fixed before the run: with
+24 or more seen, the rule check is worth a panel of its own; with 15 to 23 a yes is worth reading but a NO does not
+clear a change; with fewer it is not recommended.
+
+- **23 of 30 seen** (95% interval 58% to 90%), so the middle case holds. Seen means a yes to the question of the rule;
+  the original change got a no to it in all 30 cases.
+- **Nothing points to the seven missed ones** ($p$ from 0.00 to 0.43): no other question turns to yes because of them.
+- **Noticed after the result: what the question names is found.** A third Claude, which did not have the answers, sorted
+  the 30 by the wording of the questions: violations of a form that the question names were seen in 19 of 21 cases, the
+  others in 4 of 9 (one-sided exact test $p = 0.014$). Named forms may be the easier ones, so this needs a test of its
+  own.
+- Three violations for each rule are too few for a statement about single rules. All are by one author in one module.
 
 ## Found on the way, not changed
 
