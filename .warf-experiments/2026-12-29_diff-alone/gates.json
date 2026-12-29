@@ -1,0 +1,13 @@
+{
+ "pass": true,
+ "gates": {
+  "P1": true,
+  "P2": true,
+  "P3": true,
+  "P4": true,
+  "P5": true
+ },
+ "full_usd": 1.6060240128238241,
+ "differ": 0.07,
+ "half": 0.49909340029920474
+}

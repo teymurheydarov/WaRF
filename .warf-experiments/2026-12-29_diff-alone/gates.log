@@ -1,0 +1,13 @@
+P1: 600 of 600 reviews with the diff alone and 60 of 60 control reviews complete: PASS
+P2: answers from typesafe/jev-1.16-20261216; stored typesafe/jev-1.16-20261216: PASS
+P3: control reviews with the stored number of tokens 180 of 180; $0.1622 spent; charged 1.00 times the listed price; the diff alone needs 80.9% of the tokens (expected 81.4%), so the whole test $1.61: PASS
+  the ordinary input again, BOUNDARY: correlation 0.992, mean |dp| 0.028, up 21, down 27, Holm p 1
+  the ordinary input again, LOCATE: correlation 0.990, mean |dp| 0.036, up 26, down 21, Holm p 1
+  the ordinary input again, CHECKLIST: correlation 0.990, mean |dp| 0.030, up 19, down 21, Holm p 1
+P4: Jev answers the ordinary input as on 25 December: PASS
+  diff alone against ordinary input, BOUNDARY: correlation 0.934, mean p(REJECT) 0.428 against 0.442, other own verdict on 9.5%
+  diff alone against ordinary input, LOCATE: correlation 0.978, mean p(REJECT) 0.642 against 0.618, other own verdict on 5.3%
+  diff alone against ordinary input, CHECKLIST: correlation 0.953, mean p(REJECT) 0.560 against 0.564, other own verdict on 7.5%
+P5: if both panels reject half of the changes, they disagree on 7.0% of them; expected interval +-0.50 points: PASS
+
+PROBE PASS

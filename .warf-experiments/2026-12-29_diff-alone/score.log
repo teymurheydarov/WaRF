@@ -1,0 +1,44 @@
+G1: the stored answers give the known numbers ((3191, 952), (3418, 1224), 51.5): PASS
+G2: same changes, labels, folds and sizes in both arms on 8400 of 8400; stored answers kept on 1864 of 1864: PASS
+G3: a second program's calibration gives the same verdicts and margins in both arms, largest difference 9.3e-07: PASS
+G4: permuted labels: 50.11% on average over 40 shuffles (50 +- 0.6): PASS
+
+PRIMARY: the panel with labels, 8400 changes (with the context -> diff alone; balanced accuracy)
+  panel                                           76.65% ->  76.94%  +0.29 [-0.16, +0.73]  right alone 194 : 170, p 0.228
+  defects found and false alarms, of 4,200 each: (3191, 952) -> (3213, 950); AUC 0.8485 -> 0.8488
+
+LIST without labels: share of the defects in the riskiest 10% of the changes, 2% defects
+  51.5% -> 52.4%  +1.0 [-0.6, +2.5]
+
+DECISION by the rule of 2026-12-29: leave the function context out (panel: no loss of more than 0.75 points; list: no loss of more than 2.5 points)
+
+DESCRIPTIVE
+  panel without labels                            76.12% ->  75.88%  -0.24 [-0.70, +0.22]  right alone 184 : 204, p 0.335
+  BOUNDARY alone, calibrated                      75.11% ->  75.70%  +0.60 [+0.05, +1.14]  right alone 295 : 245, p 0.0349
+      AUC 0.8299 -> 0.8337; within-class correlation of the answers on the changes with a context 0.924
+  LOCATE alone, calibrated                        76.55% ->  76.07%  -0.48 [-0.95, -0.01]  right alone 182 : 222, p 0.0522
+      AUC 0.8391 -> 0.8377; within-class correlation of the answers on the changes with a context 0.967
+  CHECKLIST alone, calibrated                     74.75% ->  74.86%  +0.11 [-0.39, +0.61]  right alone 234 : 225, p 0.709
+      AUC 0.8209 -> 0.8227; within-class correlation of the answers on the changes with a context 0.947
+  list, riskiest 5%: 35.0% -> 35.6%
+  list, riskiest 20%: 70.5% -> 70.3%
+  list by risk per changed line, 10% of the lines: 37.4% -> 38.4%
+  changes without a function context              76.07% ->  76.07%  +0.00 [-0.36, +0.36]  right alone 6 : 6, p 1
+  context only repeats the diff                   77.31% ->  77.77%  +0.46 [-0.32, +1.24]  right alone 103 : 87, p 0.276
+  context adds lines                              76.27% ->  76.53%  +0.26 [-0.55, +1.08]  right alone 85 : 77, p 0.582
+  context at least half of the text               74.49% ->  74.18%  -0.31 [-1.94, +1.33]  right alone 32 : 35, p 0.807
+  header files                                    76.58% ->  76.53%  -0.05 [-1.09, +0.98]  right alone 47 : 48, p 1
+  header files with a context                     77.34% ->  77.06%  -0.28 [-1.62, +1.05]  right alone 44 : 48, p 0.755
+  blender                                         76.70% ->  76.35%  -0.35 [-1.26, +0.56]  right alone 40 : 47, p 0.52
+  krita                                           75.50% ->  75.70%  +0.20 [-0.77, +1.17]  right alone 51 : 47, p 0.762
+  cataclysm                                       77.80% ->  78.65%  +0.85 [-0.01, +1.71]  right alone 47 : 30, p 0.0675
+  rdb                                             77.50% ->  77.12%  -0.38 [-1.94, +1.19]  right alone 19 : 22, p 0.755
+  ddb                                             75.25% ->  75.50%  +0.25 [-1.30, +1.80]  right alone 21 : 19, p 0.875
+  pp                                              77.12% ->  78.50%  +1.38 [+0.26, +2.49]  right alone 16 : 5, p 0.0266
+  0 to 3 changed lines                            81.09% ->  80.88%  -0.21 [-0.99, +0.56]  right alone 26 : 30, p 0.689
+  4 to 10 changed lines                           74.47% ->  74.29%  -0.18 [-1.13, +0.76]  right alone 54 : 58, p 0.777
+  11 to 30 changed lines                          69.99% ->  70.42%  +0.43 [-0.62, +1.47]  right alone 54 : 46, p 0.484
+  31 to 100 changed lines                         77.52% ->  78.74%  +1.22 [+0.20, +2.25]  right alone 51 : 30, p 0.0257
+  more than 100 changed lines                     86.88% ->  87.29%  +0.41 [-0.63, +1.46]  right alone 9 : 6, p 0.607
+  without the 150 changes of the hint             76.70% ->  77.01%  +0.30 [-0.15, +0.75]  right alone 193 : 168, p 0.206
+  the three projects the hint never saw           76.67% ->  76.90%  +0.23 [-0.30, +0.76]  right alone 138 : 124, p 0.422

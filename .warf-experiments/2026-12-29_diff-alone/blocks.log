@@ -1,0 +1,2 @@
+function context only repeats the diff: 3473 changes; in 3406 of them every function stands in the diff as a complete block, in 67 this test does not find it
+function context adds lines: 3063 changes, of which 0 pass the same test

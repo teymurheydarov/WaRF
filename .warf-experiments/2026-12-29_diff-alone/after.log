@@ -1,0 +1,26 @@
+Was the shorter input used?
+  builds of the new answers: {'typesafe/jev-1.16-20261216': 19608}
+  fewer tokens than with the context in 19,608 of 19,608 answers; per character of the missing text 0.292 tokens
+  tokens of the 6,536 changes 92,519,435 -> 75,532,454; all 8,400 changes $2.29 -> $1.94, 15.5% less
+
+Without labels, with the context -> diff alone: order of the list (AUC: chance that a change with a defect stands above one without) and accuracy
+of the panel. Ten kinds of changes, no correction for looking at so many
+  all changes                            4200 + 4200   AUC 0.8439 -> 0.8447  +0.0008 [-0.0013, +0.0030]   76.12% -> 75.88%  -0.24 [-0.70, +0.22] p 0.33
+  context only repeats the diff          1854 + 1619   AUC 0.8467 -> 0.8506  +0.0039 [+0.0002, +0.0077]   76.82% -> 77.08%  +0.26 [-0.52, +1.04] p 0.56
+  context adds lines                     1631 + 1432   AUC 0.8358 -> 0.8328  -0.0029 [-0.0071, +0.0012]   76.07% -> 75.12%  -0.95 [-1.84, -0.05] p 0.045
+  context only repeats, less than half   1735 + 1525   AUC 0.8495 -> 0.8539  +0.0044 [+0.0005, +0.0084]   77.09% -> 77.42%  +0.34 [-0.48, +1.15] p 0.46
+  context only repeats, half or more      119 +   94   AUC 0.8043 -> 0.8063  +0.0020 [-0.0141, +0.0180]   72.77% -> 71.83%  -0.94 [-3.85, +1.97] p 0.75
+  context adds lines, less than half     1320 +  976   AUC 0.8358 -> 0.8342  -0.0016 [-0.0058, +0.0026]   76.70% -> 76.26%  -0.44 [-1.37, +0.50] p 0.41
+  context adds lines, half or more        311 +  456   AUC 0.8111 -> 0.8045  -0.0065 [-0.0196, +0.0066]   74.19% -> 71.71%  -2.48 [-4.68, -0.27] p 0.037
+  header files with a context             386 + 1022   AUC 0.7883 -> 0.7852  -0.0031 [-0.0137, +0.0075]   75.71% -> 74.86%  -0.85 [-2.26, +0.55] p 0.28
+  header files, only repeats              256 +  589   AUC 0.7904 -> 0.7923  +0.0019 [-0.0110, +0.0148]   74.08% -> 74.08%  +0.00 [-1.77, +1.77] p 1
+  header files, adds lines                130 +  433   AUC 0.7800 -> 0.7682  -0.0117 [-0.0299, +0.0064]   78.15% -> 76.02%  -2.13 [-4.43, +0.17] p 0.096
+
+Dropping the context only where every line of it is in the diff already (chosen after seeing the answers)
+  mixed against with: panel 76.65% -> 76.76%  +0.11 [-0.23, +0.45] p 0.59; without labels 76.12% -> 76.23%  +0.11 [-0.22, +0.43] p 0.56
+      list, riskiest tenth 51.5% -> 52.8%; AUC 0.8439 -> 0.8455  +0.0017 [-0.0000, +0.0034]
+  mixed against alone: panel 76.94% -> 76.76%  -0.18 [-0.49, +0.13] p 0.29; without labels 75.88% -> 76.23%  +0.35 [+0.02, +0.67] p 0.045
+      list, riskiest tenth 52.4% -> 52.8%; AUC 0.8447 -> 0.8455  +0.0008 [-0.0006, +0.0023]
+  alone against with: panel 76.65% -> 76.94%  +0.29 [-0.16, +0.73] p 0.23; without labels 76.12% -> 75.88%  -0.24 [-0.70, +0.22] p 0.33
+      list, riskiest tenth 51.5% -> 52.4%; AUC 0.8439 -> 0.8447  +0.0008 [-0.0014, +0.0031]
+  tokens saved by it on the 8,400 changes: 6.7% (diff alone everywhere: 15.5%)

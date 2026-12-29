@@ -1,0 +1,2 @@
+{"mode": "probe", "requests": 2131, "tokens": 7723782, "spent": 0.1621994219999998, "without cost": 0, "reviews": 660, "errors": [], "stopped": false}
+{"mode": "full", "requests": 19255, "tokens": 68694746, "spent": 1.442589665999991, "without cost": 0, "reviews": 5936, "errors": [], "stopped": false}

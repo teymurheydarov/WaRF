@@ -1,0 +1,7 @@
+none / repeats / adds: 1864 3473 3063
+mixed: panel 76.65 -> 76.76
+   other fold splits -0.01 to +0.19
+   without labels 76.12 -> 76.23; list 51.5 -> 52.8
+alone: panel 76.65 -> 76.94
+   other fold splits +0.18 to +0.24
+   without labels 76.12 -> 75.88; list 51.5 -> 52.4

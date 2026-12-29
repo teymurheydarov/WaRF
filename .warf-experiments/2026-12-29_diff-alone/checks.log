@@ -1,0 +1,112 @@
+Checks before the first call, 2026-12-29. Nothing here asked Jev.
+
+== run_alone.py dry
+{
+ "changes": 8400,
+ "without a context": 1864,
+ "equal there": 1864,
+ "with a context": 6536,
+ "equal except for the context": 6536
+}
+dry run PASS
+
+== same_today.py
+660 reviews, 2131 requests with the frozen copy
+today's WaRF sends the same requests for 660 of 660 reviews
+
+== price.py
+check: 22 changes without a context took the same number of tokens in both measurements; on 128 with one the context takes 99,696 tokens, estimated 97,921 (-1.8%)
+stored answers: 109,282,806 tokens, $2.29 for all 8,400 changes; the 6,536 with a function context $1.94
+the same 6,536 with the diff alone: 76,002,276 tokens in 21,191 requests, $1.60
+what WaRF would save on these 8,400 changes: $0.35 of $2.29, 15%
+probe: 600 with the diff alone $0.144, 60 control reviews $0.019; the rest $1.45; together $1.61
+saved per project: cataclysm 13%, blender 12%, krita 19%, rdb 17%, ddb 17%, pp 13%
+
+== power_alone.py
+control: the panel on the stored answers finds 3191 defects with 952 false alarms (known: 3191 and 952); 6536 of 8400 changes have a function context
+within-class correlation of the seats' stored answers: 0.81, 0.86, 0.83
+The panel with labels, the list without labels (limits of the rule: 0.75 and 2.5 points), and how often the rule leaves the context out
+  rho  shift | decided differently   gain  interval  better  worse  loss excluded |  gain  interval  loss excluded | context left out
+ 0.97  +0.00 |                4.6%  +0.03    +-0.46      0%     0%            97% |  +0.4     +-1.5            99% |              96%
+ 0.94  +0.00 |                6.5%  +0.03    +-0.54      1%     0%            86% |  +0.6     +-1.8            95% |              82%
+ 0.90  +0.00 |                8.4%  +0.03    +-0.62      1%     1%            71% |  +0.8     +-2.0            95% |              68%
+ 0.94  +0.03 |                6.5%  +0.40    +-0.54     25%     0%           100% |  +1.5     +-1.8           100% |             100%
+ 0.94  +0.06 |                6.4%  +0.78    +-0.54     87%     0%           100% |  +2.4     +-1.8           100% |             100%
+ 0.94  -0.03 |                6.5%  -0.36    +-0.55      0%    19%            26% |  -0.3     +-1.8            73% |              20%
+ 0.94  -0.06 |                6.6%  -0.76    +-0.55      0%    79%             1% |  -1.2     +-1.8            24% |               1%
+shift: log-odds by which each seat's answers move towards the truth (+) or away from it (-); 100 simulated tests per row
+
+== gates_alone.py --selftest
+the stored answers                                   fails: nothing
+small differences of the diff alone                  fails: nothing
+large differences of the diff alone                  fails: P5
+one seat shifted by 0.06 in the control              fails: P4
+another build                                        fails: P2
+10 answers missing                                   fails: P1
+20% more tokens                                      fails: P3
+twice the listed price                               fails: P3
+selftest PASS
+
+== score_alone.py --rule
+(1.0, 0.5, 0.001, 0.0) -> leave the function context out; better; no loss of more than 2.5 points
+(1.0, 0.5, 0.001, -3.0) -> keep the function context; better; a loss of more than 2.5 points is not excluded
+(0.1, -0.44, 0.7, -1.0) -> leave the function context out; no loss of more than 0.75 points; no loss of more than 2.5 points
+(0.1, -0.44, 0.7, -2.6) -> keep the function context; no loss of more than 0.75 points; a loss of more than 2.5 points is not excluded
+(-0.3, -0.84, 0.28, 0.0) -> keep the function context; a loss of more than 0.75 points is not excluded; no loss of more than 2.5 points
+(-0.8, -1.34, 0.004, 1.0) -> keep the function context; worse; no loss of more than 2.5 points
+(-0.4, -0.7, 0.01, 0.0) -> keep the function context; worse; no loss of more than 2.5 points
+(0.2, -0.8, 0.7, 0.0) -> keep the function context; a loss of more than 0.75 points is not excluded; no loss of more than 2.5 points
+rule PASS
+
+== rehearse.py
+the stand-in knows 21355 requests of 6596 reviews
+another build answers: exit 1; STOPPED. 6 reviews done, 0 errors, $0.0016
+four times the price: exit 1; STOPPED. 195 reviews done, 0 errors, $0.2092
+full before the probe: exit 1; the probe is not complete or did not pass its gates
+probe with failing requests: exit 1; 616 reviews done, 44 errors, $0.1543
+probe resumed: exit 0; 44 reviews done, 0 errors, $0.1667
+full before the gates: exit 1; the probe is not complete or did not pass its gates
+gates: exit 0; PROBE PASS
+full until the credit ends: exit 1; STOPPED. 305 reviews done, 6 errors, $0.0741
+full resumed: exit 0; 5631 reviews done, 0 errors, $1.4367
+the stand-in charged $1.60
+rows: exit 0; rows_alone.jsonl: 8400 rows
+score: exit 0;   the three projects the hint never saw           76.67% ->  76.67%  +0.00 [+0.00, +0.00]  right alone 0 : 0, p 1
+second program: exit 0; list without labels, riskiest tenth: 51.5% -> 51.5%, +0.0 points
+REHEARSAL PASS
+
+== answers moved towards the truth: score_alone.py, then recompute_alone.py
+G1: the stored answers give the known numbers ((3191, 952), (3418, 1224), 51.5): PASS
+G2: same changes, labels, folds and sizes in both arms on 8400 of 8400; stored answers kept on 1864 of 1864: PASS
+G3: a second program's calibration gives the same verdicts and margins in both arms, largest difference 5.7e-07: PASS
+G4: permuted labels: 50.11% on average over 40 shuffles (50 +- 0.6): PASS
+
+PRIMARY: the panel with labels, 8400 changes (with the context -> diff alone; balanced accuracy)
+  panel                                           76.65% ->  77.90%  +1.25 [+1.01, +1.49]  right alone 107 : 2, p 1.85e-29
+  defects found and false alarms, of 4,200 each: (3191, 952) -> (3249, 905); AUC 0.8485 -> 0.8614
+
+LIST without labels: share of the defects in the riskiest 10% of the changes, 2% defects
+  51.5% -> 54.2%  +2.7 [+1.9, +3.5]
+
+DECISION by the rule of 2026-12-29: leave the function context out (panel: better; list: no loss of more than 2.5 points)
+panel: with the context 3191 / 952, diff alone 3249 / 905; right alone 107 : 2, +1.25 points, p 1.85e-29
+twelve other fold splits: gain +1.07 to +1.27, mean +1.18
+list without labels, riskiest tenth: 51.5% -> 54.2%, +2.7 points
+
+== answers moved away from the truth: score_alone.py, then recompute_alone.py
+G1: the stored answers give the known numbers ((3191, 952), (3418, 1224), 51.5): PASS
+G2: same changes, labels, folds and sizes in both arms on 8400 of 8400; stored answers kept on 1864 of 1864: PASS
+G3: a second program's calibration gives the same verdicts and margins in both arms, largest difference 3.6e-07: PASS
+G4: permuted labels: 50.12% on average over 40 shuffles (50 +- 0.6): PASS
+
+PRIMARY: the panel with labels, 8400 changes (with the context -> diff alone; balanced accuracy)
+  panel                                           76.65% ->  75.57%  -1.08 [-1.30, -0.86]  right alone 0 : 91, p 8.08e-28
+  defects found and false alarms, of 4,200 each: (3191, 952) -> (3146, 998); AUC 0.8485 -> 0.8347
+
+LIST without labels: share of the defects in the riskiest 10% of the changes, 2% defects
+  51.5% -> 48.4%  -3.1 [-3.9, -2.3]
+
+DECISION by the rule of 2026-12-29: keep the function context (panel: worse; list: a loss of more than 2.5 points is not excluded)
+panel: with the context 3191 / 952, diff alone 3146 / 998; right alone 0 : 91, -1.08 points, p 8.08e-28
+twelve other fold splits: gain -1.19 to -1.11, mean -1.15
+list without labels, riskiest tenth: 51.5% -> 48.4%, -3.1 points
