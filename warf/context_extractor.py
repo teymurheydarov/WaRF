@@ -7,6 +7,10 @@ then see not just the ±N context lines from the diff but the full body of
 the function being modified — guard clauses, early returns, and sibling
 branches that live outside the diff window.
 
+A diff that already shows all these functions whole stays as it is (since
+2026-12-29): a second copy adds nothing, and without it Jev's panel judged
+8,400 changes no worse (.warf-experiments/2026-12-29_diff-alone/).
+
 Supported languages:
   Python  — exact, via ast (FunctionDef / AsyncFunctionDef / class methods)
   Others  — heuristic: backward scan for a function-declaration line, then
@@ -156,7 +160,8 @@ def enrich_patch(repo: str, commit: str, filepath: str, patch: str) -> str:
     """
     Append complete enclosing function bodies to a unified-diff patch.
 
-    Returns the original patch unchanged on any retrieval or parse error.
+    Returns the original patch unchanged if it shows all of them whole, and
+    on any retrieval or parse error.
     Only works for git repos; silently skips SVN.
     """
     changed_lines = extract_changed_lines(patch)
@@ -175,6 +180,11 @@ def enrich_patch(repo: str, commit: str, filepath: str, patch: str) -> str:
         functions = _heuristic_functions(source, set(changed_lines))
 
     if not functions:
+        return patch
+
+    # Whole: one piece of the diff's added and unchanged lines. If one function is cut, all are appended, as measured.
+    new_side = "\n".join(line[1:] for line in _lines(patch) if not line.startswith(("-", "\\"))) + "\n"
+    if all(f"\n{func}\n" in new_side for func in functions):
         return patch
 
     block = _SEPARATOR + _HEADER

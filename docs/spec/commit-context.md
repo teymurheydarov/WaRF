@@ -18,8 +18,9 @@ is also shown the commit's other files, so that a defect that only shows with an
   files by `_parse_diff`; every changed file counts, also those WaRF does not review (build files, resources).
   The file under review is left out.
 - **Budget:** at most `COMMIT_CONTEXT_CHARS = 8000` characters in all, about the median reviewed input of the
-  fresh test sets (DuckDB 7,614, PPSSPP 6,944 characters), so that the other files do not outweigh the file
-  under review. It is not the model's limit: Jev took contexts of up to 76,381 characters in the test.
+  fresh test sets in November 2026 (DuckDB 7,614, PPSSPP 6,944 characters), so that the other files do not
+  outweigh the file under review. It is not the model's limit: Jev took contexts of up to 76,381 characters
+  in the test.
   - If every other patch fits, all of them, in diff order.
   - Else `NAMES_MAX = 400` characters (about 20 paths) are kept for a closing line
     `Also changed (diff not shown): a, b, and N more`; in the rest the patches come whole while they fit, the

@@ -1,0 +1,13 @@
+6,536 of 8,400 changes carry function text; for 6,333 of them WaRF before the change (6eb446c) gives exactly the stored input
+  the other 203 have a line in it that stands nowhere in the diff, so the new code keeps it whatever the rest of the file is
+  text only repeats lines of the diff: dropped by the new code in 3,451, kept in 22
+  text adds lines: dropped in 0, kept in 2,860
+  lines of the dropped texts that the diff does not show at their place: 0
+  in each of the 22 kept though they only repeat, the diff shows 1 to 5 lines elsewhere but not at their place
+
+Stored answers under the new code, which drops the text in 3,451 changes
+  panel with labels 76.65% -> 76.76%  +0.11 [-0.23, +0.45]
+  the same, calibrated on answers from before the change 76.65% -> 76.92%  +0.26 [-0.07, +0.59]
+  panel without labels 76.12% -> 76.24%  +0.12 [-0.20, +0.44]
+  list, defects in the riskiest tenth 51.5% -> 52.7%
+  tokens sent: 6.7% less

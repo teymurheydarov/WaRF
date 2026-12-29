@@ -39,7 +39,8 @@ going:
     the marker since. The 61 records of the 2026-11 sweep with `enrich_error`
     IndexError would therefore get another input in a rerun, and a rerun also
     detects some domains differently (path keywords only at word starts since
-    2026-11-18, policy.md §6);
+    2026-11-18, policy.md §6). Nor would it repeat functions that the diff
+    already shows whole (enrich_patch leaves them out since 2026-12-29);
   * every record carries a `sweep` block: repository, commit metadata, the cut,
     Laya's own truncation report and its probabilities at full precision.
 Merge commits are skipped. (review-commit used to skip them too, as its diff split

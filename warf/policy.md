@@ -122,8 +122,8 @@ seat stated a probability; these changes stand last.
 `reviews` stays in the order of the review.
 
 A rerun does not review a file again when an earlier session reviewed the same input
-(its `input_sha256`: the same file bytes, or for a commit the same patch) with the same
-profile and aggregation. That session appears in `reviews` and counts in every number
+(its `input_sha256`: the same file bytes, or for a commit the same patch and function context)
+with the same profile and aggregation. That session appears in `reviews` and counts in every number
 of `summary`, `failing` included, so a rerun cannot turn a failed gate into a pass;
 `summary.reused` counts these files. `review-commit --force` reviews them again.
 The other options are not compared: an earlier session counts whatever `--domain`,

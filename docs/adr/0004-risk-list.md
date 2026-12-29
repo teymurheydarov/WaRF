@@ -57,6 +57,9 @@ Shares of the defects at 2% defective changes. Sources: the recheck above, and `
   lines, so the price of a change grows with its added lines times its length. In the last 100 changes of gismo6, four
   files with about 5,000 added lines each cost about \$1.66, the other 96 changes about \$0.12
   (`.warf-experiments/2026-12-26_risk-list/cost.log`).
+- **Cheaper since 2026-12-29:** functions that the diff already shows whole no longer follow it a second time. By the
+  same estimate the last 100 changes of gismo6 then cost about \$0.84, the four large files \$0.74 of it, and 1,000
+  changes like those of the six projects about \$0.25.
 - **Added 2026-12-27, where to look.** A trial on 54 real changes showed that a reader needs a place to start in each of
   them. A row now names LOCATE's line and the checklist questions answered yes; neither needs another request. LOCATE's
   line stands there only if LOCATE rejects (spec §5). For this the text of a checklist's vote names these questions, in

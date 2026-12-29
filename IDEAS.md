@@ -149,6 +149,7 @@
 - Lightweight fix: expand diff to include the full enclosing function body (not just N lines)
 - Sits between current line-based context and full MCP navigation — no infrastructure change, just smarter context assembly
 - Implementation: parse diff hunks, find enclosing `def`/`class` boundaries in the original file, include full body
+- Since 2026-12-29 the functions are left out if the diff already shows all of them whole; the second copy cost tokens and brought no better verdicts (`.warf-experiments/2026-12-29_diff-alone/`)
 
 ### 💡 Review online repositories by URL *(added 2026-09-26)*
 - **Today:** `warf review` needs a local file or directory, and `warf review-commit` needs a local clone for git. Only SVN accepts a server address (`svn://`, `svn+ssh://`, `https://`, see `warf/vcs.py`).

@@ -31,7 +31,9 @@ single commits. The list takes no extra model call and no labels.
   a line too. The numbers behind it were then wrong, and such a C++ file could end the run with an `IndexError`, for a
   single commit too.
 - **Nothing is reviewed twice:** an earlier session on the same input counts, as for one commit (policy.md §1), and so
-  does a review earlier in the same range (a change applied, reverted and applied again).
+  does a review earlier in the same range (a change applied, reverted and applied again). One exception: until
+  2026-12-29 the changed functions followed the diff even if it showed them whole. A change reviewed with such a
+  repetition has another input now and is reviewed once more.
 - **More than 20 changes:** at a terminal WaRF asks before it starts, as for a directory. The question counts changes,
   not their size, and says how many are already reviewed; if all are, there is no question. A Windows job whose input is
   `NUL` looks like a terminal: nobody answers, nothing is reviewed, and the exit code is 2. Such a job needs `--json`.

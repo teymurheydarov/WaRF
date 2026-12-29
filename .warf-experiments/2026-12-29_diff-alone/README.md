@@ -14,6 +14,7 @@ Done 2026-12-29. Teymur: "Plan the test", then "Yes, run it". The rule was fixed
   without labels was 0.95 points worse without them. This is a hint, not a proof.
 - **Recommendation:** drop the function context only where it merely repeats the diff. Jev then loses only second
   copies of lines, and on the stored answers all main numbers are at least as good as today.
+- **Built the same day,** as recommended: see [below](#built-the-last-column).
 - **Price of the test:** \$1.60 of the approved \$1.80. \$3.52 are left.
 
 ## Result by the rule
@@ -63,7 +64,25 @@ The panel without labels, which is the one for projects that have no calibration
 - **Not measured:** sending only the added lines. It would save almost as much as the middle column. A test would cost
   about \$0.76. I do not recommend it now, because at most a few tenths of a point are at stake.
 
-The change would be a few lines in `warf/context_extractor.py` and a test. Nothing in WaRF has been changed yet.
+## Built: the last column
+
+Teymur decided the same day: "Yes, change it". `enrich_patch` in `warf/context_extractor.py` now leaves the function
+context out if the diff shows every one of these functions in one piece. If one of them is cut, all follow as before,
+because that is what was measured.
+
+- **On the 8,400 changes** the context goes in 3,451 and stays in 3,085. No dropped text has a line that the diff does
+  not show. Of the 3,473 repetitions 22 stay: one to five of their lines stand in the diff, but at another place.
+- **Quality on the stored answers:** 76.76% with labels, 76.24% without, 52.7% of the defects in the riskiest tenth of
+  the list.
+- **Price:** 6.7% less on these changes. Code with large headers saves more: the last 100 changes of gismo6 would cost
+  \$0.84 instead of \$1.78, estimated as in `.warf-experiments/2026-12-26_risk-list/cost.py`.
+- **For every model, not only Jev.** The plan wanted a removal for Jev panels only, because the test says nothing about
+  other models. That was meant for the middle column. Here every line is still in the diff, so WaRF does it for all
+  panels. How other models judge without the second copy is not measured.
+- **Old labels stay valid.** After a full removal the plan asked for a new calibration. Here the panel judges 76.92%
+  correctly even if it is calibrated on answers from before the change.
+- **Some changes are reviewed once more:** WaRF recognizes a reviewed change by its input, and that is shorter now
+  where the diff shows the functions whole.
 
 ## What this does not show
 
@@ -84,7 +103,8 @@ The change would be a few lines in `warf/context_extractor.py` and a test. Nothi
 | Would the evaluation notice a difference? | yes: before the run, answers moved slightly towards or away from the truth gave $+1.25$ and $-1.08$ points |
 | Second program | the same counts; twelve other fold splits give $+0.10$ to $+0.24$ points |
 | Last column of the table above | recomputed by a separate program: the same three numbers |
-| Is it really repetition there? | every line stands in the diff in all 3,473 changes, and every function as one complete block in at least 3,406 |
+| Is it really repetition there? | every line stands in the diff in all 3,473 changes, and every function in one piece in 3,451 |
+| Does the built code do the same? | `built.py` rebuilds each file from the stored input and runs the old and the new code on it. The old code gives exactly the stored input for all 3,473 repetitions and 2,860 other changes. For the last 203 a line stands nowhere in the diff, so their text stays in any case |
 
 ## Files
 
@@ -94,5 +114,6 @@ The change would be a few lines in `warf/context_extractor.py` and a test. Nothi
 | `new.jsonl`, `again.jsonl`, `usage.jsonl`, `FROZEN_answers` | the 6,536 new reviews, the 60 control reviews, the cost, and their checksums before the evaluation |
 | `gates.log`, `score.log`, `recompute.log` | part 1; the evaluation by the rule with all breakdowns; the second program |
 | `after.py`, `mixed_second.py`, `blocks.py` and their logs | what was looked at afterwards, and the two checks of the last column |
+| `built.py`, `built.log` | the built code on the 8,400 changes |
 | `rows_alone.jsonl`, `score.json`, `gates.json` | rows and numbers for the evaluation |
 | the other programs, `checks.log` | described in the plan |

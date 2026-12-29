@@ -6,9 +6,9 @@ change (a declaration changed in a header, a caller adapted in another file) is 
 With --commit-context each file's review also gets the other files' diff, compact (3 lines of context), in at
 most COMMIT_CONTEXT_CHARS characters in all.
 """
-# About the median reviewed input of the fresh test sets (DuckDB 7,614, PPSSPP 6,944 characters), so that the
-# other files do not outweigh the file under review. Not the model's limit: Jev took contexts of up to 76,381
-# characters in the commit-context test (before the closing line was budgeted).
+# About the median reviewed input of the fresh test sets in November 2026 (DuckDB 7,614, PPSSPP 6,944 characters),
+# so that the other files do not outweigh the file under review. Not the model's limit: Jev took contexts of up to
+# 76,381 characters in the commit-context test (before the closing line was budgeted).
 COMMIT_CONTEXT_CHARS = 8000
 MIN_CUT = 500       # about six diff lines: less shows a patch's header and little of its change, so it is named
 NAMES_MAX = 400     # room kept for the closing line of named files when not every patch fits (about 20 paths)
