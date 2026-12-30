@@ -16,9 +16,9 @@ verdicts of the Claude judges. All six natural-mix sets have been scored before,
 2. **Second: labels from git history instead of judged labels.** In a simulation, a recalibration on filtered git labels
    gains 2.0 points over WaRF without labels and equals WaRF today, which needs judged labels. The result depends on how the
    wrongly blamed changes look to Jev, which nobody has measured: it lies between $-1.4$ and $+3.1$ points.
-3. **Useful now, without a better model: sort instead of reject.** Only about 2% of the drawn changes carry a defect. At
-   that rate a REJECT is right 6 to 7 times in 100, for every rule and for Haiku. As a sorted list WaRF does better: the
-   riskiest 10% of the changes hold 48% of the defects today, 54% recalibrated, and 35% with Haiku.
+3. **Useful now, without a better model: sort instead of reject.** By our estimate only about 2% of all changes carry a
+   defect (check 5). At that rate a REJECT is right 6 to 7 times in 100, for every rule and for Haiku. As a sorted list
+   WaRF does better: the riskiest 10% of the changes hold 48% of the defects today, 54% recalibrated, and 35% with Haiku.
 4. **No gain:** the words of the diff, and the earlier fixes of the file.
 5. **The panel still pays, but little:** in the recalibrated last step three seats beat the best single seat by 0.4 points
    ($p = 0.048$).
@@ -149,10 +149,13 @@ points ($p = 10^{-4}$) at a quarter of the price.
 
 ### Check 5: a real defect rate
 
-Of 4,341 randomly drawn changes, 85 (2.0%) are blamed by a fix within 180 days. The rule misses some defects, so the
-true rate is somewhat higher.
+The rate of 2% is an estimate, not a measurement. Of 4,341 randomly drawn changes, 85 (2.0%) are blamed by a fix within
+180 days, but 15,683 commits already known to be blamed had been set aside before the draw (`candidates.jsonl` of the six
+defect sets). Counted with them, about 4% of all changes are blamed. The judges confirmed 44% of the blamed changes they
+read (check 1), which leaves a little less than 2%, and some defects are never repaired. (Corrected on 2026-12-30: until
+then the 2.0% stood here as the rate itself.)
 
-| At 2% defects | One seat | WaRF today | Recalibrated | Size and type only | Haiku |
+| At 2% defects | One seat | WaRF today | Recalibrated | Size, file type and token counts only | Haiku |
 |---|---|---|---|---|---|
 | REJECT is right | 6% | 6% | 7% | 6% | 7% |
 | defects among the riskiest 5% of the changes | 29% | 31% | 37% | 32% | 18% |
@@ -160,8 +163,10 @@ true rate is somewhat higher.
 | among the riskiest 20% | 67% | 69% | 74% | 67% | 63% |
 | defects found in 10% of the changed lines, best risk per line first | 31% | 30% | 34% | 22% | 30% |
 
-- **Counted per change, much of this is size:** sorting by size and file type alone comes close to WaRF today. Counted per
-  line read, Jev adds clearly more.
+- **Counted per change, much of this needs no Jev:** sorting by size, file type and token counts alone comes close to WaRF
+  today. Counted per line read, Jev adds clearly more. Token counts say how often eight kinds of code elements, such as
+  conditions, loops and calls, occur in the added lines. (Name corrected on 2026-12-30: until then the table said "size and
+  type only".)
 - **Haiku gives only yes or no,** so its list is in random order inside each group. Asked for a score it might do better.
 
 ### Check 6: Jev 1.16

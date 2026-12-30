@@ -9,8 +9,8 @@ old versions. All sets have been scored before, so every result here is **explor
 
 1. **A list sorted by risk: the rule is met, so it is worth a plan.** Without any labels, the riskiest 10% of the changes hold 51%
    of the defects on 1.16 (46% on the old versions, 40% if the largest changes come first, 35% with Haiku). Sorted by risk per
-   changed line, the first 10% of the changed lines hold 37% of the defects (size and file type without Jev: 22%). Both parts of
-   the rule hold in all six projects.
+   changed line, the first 10% of the changed lines hold 37% of the defects (size, file type and token counts without Jev: 22%).
+   Both parts of the rule hold in all six projects.
 2. **Labels from git history: the rule is not met, so I recommend to drop them. It is close.** On 1.16 the simulated gain over WaRF
    without labels is 1.21 points instead of 1.96; the rule asked for 1.5. With the real sizes of the wrongly blamed changes it is
    1.61.
@@ -22,9 +22,11 @@ person can stop at any point.
 
 ## The list sorted by risk (idea 2 of the plan)
 
-All shares are for the measured defect rate of 2%. A change is one file of one commit. The risk of the first two rows is the mean
+All shares are for an estimated defect rate of 2%. A change is one file of one commit. The risk of the first two rows is the mean
 log-odds of the three seats, $\frac{1}{3}\sum_s \ln\frac{1-p_s}{p_s} - \tau$, lowest first. The last column is a second order of the
-same risks: by risk per changed line.
+same risks: by risk per changed line. The row "size, file type and token counts" was called "size and file type" until 2026-12-30, and
+still is in `PLAN.md`. Its token counts say how often eight kinds of code elements, such as conditions, loops and calls, occur in the
+added lines.
 
 | Rule | Needs labels | Riskiest 5% | 10% | 20% | 10% of the lines |
 |---|---|---|---|---|---|
@@ -33,7 +35,7 @@ same risks: by risk per changed line.
 | WaRF without labels, by its $\Lambda$, 1.16 | no | 27.2% | 51.7% | 70.4% | 34.3% |
 | WaRF with labels (PANEL3), 1.16 | yes | 36.0% | 52.3% | 71.0% | 35.4% |
 | recalibrated (MOS), 1.16 | yes | 40.4% | 56.7% | 76.9% | 38.8% |
-| size and file type, no Jev | yes | 31.8% | 46.9% | 66.8% | 22.4% |
+| size, file type and token counts, no Jev | yes | 31.8% | 46.9% | 66.8% | 22.4% |
 | largest change first | no | 26.4% | 40.1% | 58.5% | |
 | smallest change first | no | 0.9% | 1.9% | 3.8% | 16.4% |
 | Haiku (only yes or no) | no | 17.5% | 35.1% | 63.2% | 30.2% |
@@ -46,16 +48,19 @@ its sorted list, the first 50 changes already hold 7 of the 20, the first 100 ho
 | Comparison | Gain in points | Ahead in |
 |---|---|---|
 | riskiest 10% of the changes, against largest first | $+11.4$ $[+8.0, +14.9]$ | 6 of 6 projects |
-| 10% of the lines, against size and file type | $+15.0$ $[+10.0, +19.2]$ | 6 of 6 |
+| 10% of the lines, against size, file type and token counts | $+15.0$ $[+10.0, +19.2]$ | 6 of 6 |
 | 10% of the lines, against smallest first | $+21.0$ $[+17.7, +24.4]$ | 6 of 6 |
+
+`PLAN.md` words the second row without the token counts: against size and file type alone the gain is $+14.5$ $[+10.7, +18.0]$, ahead
+in 6 of 6 projects, so the rule is met that way too (`size116.py`, added on 2026-12-30).
 
 **Further findings (descriptive):**
 
 - **1.16 sorts better than the old versions:** $+5.0$ points $[+2.6, +7.8]$ in the riskiest 10%, $+5.3$ $[+2.6, +8.2]$ by lines, ahead in
   all six projects.
-- **Counted per change, much of it is size:** against size and file type (which needs labels) the gain is $+4.5$ $[+1.1, +8.1]$, and only
-  in four of six projects: in Blender size sorts better (7 points), in DuckDB about equally well. Counted per line, Jev adds clearly
-  more.
+- **Counted per change, much of it needs no Jev:** against size, file type and token counts (a fit that needs labels) the gain is
+  $+4.5$ $[+1.1, +8.1]$, and only in four of six projects: in Blender that fit sorts better (7 points), in DuckDB about equally
+  well. Counted per line, Jev adds clearly more.
 - **Labels:** PANEL3 $+0.8$ $[-1.0, +2.2]$. Only the recalibrated panel sorts better by change, $+5.3$ $[+2.6, +7.9]$, in four of
   six projects; by lines this is not shown, $+1.4$ $[-2.5, +5.2]$.
 - **Sort by the seats' answers, not by $\Lambda$.** Without labels the evidence of a seat is capped. 7.2% of all changes, with 39% of
@@ -114,7 +119,8 @@ therefore scatters with a standard deviation of 1.22 points, and 20% of them fal
 
 - **Exploratory:** these 8,400 changes have been scored several times, and all six projects are C++.
 - **Jev 1.16 may know later fixes** of these projects from its training. This would help the list as well.
-- **The defect rate of 2%** comes from later fixes and misses some defects; the true rate is somewhat higher.
+- **The defect rate of 2%** is an estimate, not a measurement. Check 5 of `../2026-12-24_exploration/README.md` says how it
+  comes about (corrected on 2026-12-30).
 - **The defects are sampled apart from the clean changes** and weighted down to 2%. No list was made of a project's real sequence of commits.
 
 ## Files
@@ -126,6 +132,7 @@ therefore scatters with a standard deviation of 1.22 points, and 20% of them fal
 | `second.py` | the main numbers again with other code | 50 s |
 | `ties116.py` | changes with equal risk; the list against REJECT at the same length | 2 s |
 | `shuffles116.py` | permuted labels, 200 shuffles | 80 s |
+| `size116.py` | the second row of the rule against size and file type alone | 8 s |
 
 Each writes a `.log`, the first two also a `.json`. Run with `py` (Python 3.9 with numpy).
 
@@ -135,3 +142,4 @@ Each writes a `.log`, the first two also a `.json`. Run with `py` (Python 3.9 wi
   after a result.
 - Added after these results, while writing them up: `ties116.py` (two statements of this file had no program behind them) and
   `shuffles116.py` (reason above). Neither changes a result.
+- Added on 2026-12-30: `size116.py`, because the fit without Jev in `list116.py` has the token counts too. It changes no result.

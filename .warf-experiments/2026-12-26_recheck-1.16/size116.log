@@ -1,0 +1,15 @@
+control: columns 3 to 7 are size and file type, columns 8 to 15 the token counts
+control: the comparison recorded in list116.json comes out again, largest difference 1e-12 points
+
+Share of the defects in the riskiest 5 / 10 / 20% of the changes, and in 10% of the changed lines; 2% of the changes carry a defect
+  list without labels, mean log-odds, 1.16  35.0 / 51.5 / 70.5%   lines 37.4%
+  size, file type and token counts          31.8 / 46.9 / 66.8%   lines 22.4%
+  size and file type alone                  30.6 / 45.7 / 65.2%   lines 22.9%
+
+What the list finds more, in points, with the 95% bootstrap interval
+  10% of the lines    against size, file type and token counts  +15.0 [+10.0, +19.2], ahead in 6 of 6 projects (+11 / +7 / +28 / +23 / +15 / +15)
+  10% of the changes  against size, file type and token counts  +4.5 [+1.1, +8.1], ahead in 4 of 6 projects (-7 / +4 / +18 / +14 / -1 / +4)
+  10% of the lines    against size and file type alone          +14.5 [+10.7, +18.0], ahead in 6 of 6 projects (+10 / +10 / +23 / +25 / +8 / +26)
+  10% of the changes  against size and file type alone          +5.8 [+2.8, +9.4], ahead in 5 of 6 projects (+1 / +4 / +19 / +12 / -2 / +2)
+
+RULE, second part, against size and file type alone: met

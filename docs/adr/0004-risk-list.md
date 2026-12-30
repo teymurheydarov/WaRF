@@ -41,7 +41,8 @@ Shares of the defects at 2% defective changes. Sources: the recheck above, and `
 
 - **A separate command on the session log:** it would need new log fields (repository, full commit, size), and it could
   not name what was never reviewed.
-- **Weights learned with size and file type:** the first 10% then hold 56.7%, but it needs labels of the project.
+- **Weights learned with size, file type and token counts:** the first 10% then hold 56.7%, but it needs labels of the
+  project. Token counts say how often code elements such as conditions, loops and calls occur in the added lines.
 - **Size alone, without a model:** 40.1% in the first 10% of the changes, but 4.7% in the first 10% of the lines.
 - **Verdicts of text agents as a score:** a bare yes or no sorts worse than size (Haiku 35.1%). Such changes are named
   below the list.
