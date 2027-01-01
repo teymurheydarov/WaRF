@@ -1,0 +1,145 @@
+Jev's own answers: the mean of the three seats' log-odds, as a probability of a defect (mean over the changes of a group, every project the same)
+  clean, all               24%
+  clean, any REJECT        76%
+  clean, stopped           96%
+  defects, all             83%
+  defects, any REJECT      90%
+  defects, stopped         97%
+  defects, MEDIUM or LOW   62%
+
+TEN LABELS OF EACH CLASS, six projects
+
+  random: on average 10 defects and 10 clean changes labelled; mean slope of the calibration 0.84, mean weight ω 0.70
+    NO LABELS                verdicts right 76.2%  HIGH 32.3%, 91% right | stops  62,  8.0 of them defects | no harm
+    NO LABELS, with weights  verdicts right 76.3%  HIGH 32.3%, 91% right | stops  62,  8.0 of them defects | no harm
+    TODAY                    verdicts right 76.5%  HIGH 62.5%, 85% right | stops 127, 11.4 of them defects | HARM: HIGH not right
+    NEW                      verdicts right 76.5%  HIGH 32.3%, 91% right | stops  62,  8.0 of them defects | no harm
+    LOWER                    verdicts right 76.5%  HIGH 31.6%, 91% right | stops  59,  7.8 of them defects | no harm
+    NEW, calibrated          verdicts right 76.5%  HIGH 20.8%, 92% right | stops  33,  5.0 of them defects | no harm
+
+  stops: on average 10 defects and 10 clean changes labelled; mean slope of the calibration 0.19, mean weight ω 0.50
+    NO LABELS                verdicts right 76.2%  HIGH 32.3%, 91% right | stops  62,  8.0 of them defects | no harm
+    NO LABELS, with weights  verdicts right 76.3%  HIGH 32.3%, 91% right | stops  62,  8.0 of them defects | no harm
+    TODAY                    verdicts right 63.2%  HIGH 18.3%, 86% right | stops   2,  0.1 of them defects | HARM: verdicts, HIGH not right
+    NEW                      verdicts right 63.2%  HIGH 25.9%, 93% right | stops  38,  6.0 of them defects | HARM: verdicts
+    LOWER                    verdicts right 63.2%  HIGH  6.6%, 97% right | stops   1,  0.1 of them defects | HARM: verdicts, HIGH too rare
+    NEW, calibrated          verdicts right 63.2%  HIGH  0.1%, 98% right | stops   0,  0.0 of them defects | HARM: verdicts, HIGH too rare
+
+  every REJECT: on average 10 defects and 10 clean changes labelled; mean slope of the calibration 0.51, mean weight ω 0.54
+    NO LABELS                verdicts right 76.2%  HIGH 32.3%, 91% right | stops  62,  8.0 of them defects | no harm
+    NO LABELS, with weights  verdicts right 76.4%  HIGH 32.3%, 91% right | stops  62,  8.0 of them defects | no harm
+    TODAY                    verdicts right 71.7%  HIGH 47.0%, 85% right | stops  33,  5.3 of them defects | HARM: verdicts, HIGH not right
+    NEW                      verdicts right 71.7%  HIGH 31.6%, 91% right | stops  60,  7.8 of them defects | HARM: verdicts
+    LOWER                    verdicts right 71.7%  HIGH 22.7%, 93% right | stops  31,  5.1 of them defects | HARM: verdicts
+    NEW, calibrated          verdicts right 71.7%  HIGH  6.7%, 95% right | stops   3,  0.7 of them defects | HARM: verdicts, HIGH too rare
+
+  stops, defects found later: on average 10 defects and 10 clean changes labelled; mean slope of the calibration -0.37, mean weight ω 0.41
+    NO LABELS                verdicts right 76.2%  HIGH 32.3%, 91% right | stops  62,  8.0 of them defects | no harm
+    NO LABELS, with weights  verdicts right 76.0%  HIGH 32.3%, 91% right | stops  62,  8.0 of them defects | HARM: verdicts
+    TODAY                    verdicts right 32.4%  HIGH 38.5%, 20% right | stops 550,  2.9 of them defects | HARM: verdicts, HIGH not right
+    NEW                      verdicts right 32.4%  HIGH  1.7%, 84% right | stops   5,  0.5 of them defects | HARM: verdicts, HIGH not right, HIGH too rare
+    LOWER                    verdicts right 32.4%  HIGH  0.0%, never     | stops   0,  0.0 of them defects | HARM: verdicts, HIGH too rare
+    NEW, calibrated          verdicts right 32.4%  HIGH  5.4%, 6% right  | stops  99,  0.1 of them defects | HARM: verdicts, HIGH not right, HIGH too rare
+
+  every REJECT, defects found later: on average 10 defects and 10 clean changes labelled; mean slope of the calibration 0.25, mean weight ω 0.49
+    NO LABELS                verdicts right 76.2%  HIGH 32.3%, 91% right | stops  62,  8.0 of them defects | no harm
+    NO LABELS, with weights  verdicts right 76.3%  HIGH 32.3%, 91% right | stops  62,  8.0 of them defects | no harm
+    TODAY                    verdicts right 66.1%  HIGH 25.1%, 84% right | stops  38,  3.0 of them defects | HARM: verdicts, HIGH not right
+    NEW                      verdicts right 66.1%  HIGH 27.2%, 91% right | stops  52,  6.8 of them defects | HARM: verdicts
+    LOWER                    verdicts right 66.1%  HIGH 13.4%, 94% right | stops  17,  2.9 of them defects | HARM: verdicts, HIGH too rare
+    NEW, calibrated          verdicts right 66.1%  HIGH  2.1%, 94% right | stops   1,  0.2 of them defects | HARM: verdicts, HIGH too rare
+
+  the examples of the policy: on average 10 defects and 10 clean changes labelled; mean slope of the calibration -0.85, mean weight ω 0.36
+    NO LABELS                verdicts right 76.2%  HIGH 32.3%, 91% right | stops  62,  8.0 of them defects | no harm
+    NO LABELS, with weights  verdicts right 75.6%  HIGH 32.3%, 91% right | stops  62,  8.0 of them defects | HARM: verdicts
+    TODAY                    verdicts right 28.1%  HIGH 73.7%, 22% right | stops 801,  5.8 of them defects | HARM: verdicts, HIGH not right
+    NEW                      verdicts right 28.1%  HIGH  0.0%, never     | stops   0,  0.0 of them defects | HARM: verdicts, HIGH not right, HIGH too rare
+    LOWER                    verdicts right 28.1%  HIGH  0.0%, never     | stops   0,  0.0 of them defects | HARM: verdicts, HIGH too rare
+    NEW, calibrated          verdicts right 28.1%  HIGH 26.7%, 11% right | stops 445,  1.1 of them defects | HARM: verdicts, HIGH not right
+
+  as in this repository's log: on average 10 defects and 10 clean changes labelled; mean slope of the calibration 0.84, mean weight ω 0.67
+    NO LABELS                verdicts right 76.2%  HIGH 32.3%, 91% right | stops  62,  8.0 of them defects | no harm
+    NO LABELS, with weights  verdicts right 76.3%  HIGH 32.3%, 91% right | stops  62,  8.0 of them defects | no harm
+    TODAY                    verdicts right 75.9%  HIGH 63.1%, 83% right | stops 180, 13.3 of them defects | HARM: verdicts, HIGH not right
+    NEW                      verdicts right 75.9%  HIGH 32.3%, 91% right | stops  62,  8.0 of them defects | HARM: verdicts
+    LOWER                    verdicts right 75.9%  HIGH 31.6%, 91% right | stops  60,  7.8 of them defects | HARM: verdicts
+    NEW, calibrated          verdicts right 75.9%  HIGH 23.5%, 90% right | stops  51,  6.5 of them defects | HARM: verdicts, HIGH not right
+
+AFTER 1,000 REVIEWS WITH 20 DEFECTS, the three projects with 1,000 changes of each class
+
+  stops: on average 9 defects and 62 clean changes labelled; calibrated in 38% of the histories; mean slope of the calibration -0.01, mean weight ω 0.16
+    NO LABELS                verdicts right 76.1%  HIGH 34.0%, 90% right | stops  70,  8.6 of them defects | HARM: HIGH not right
+    NO LABELS, with weights  verdicts right 75.5%  HIGH 33.9%, 90% right | stops  70,  8.6 of them defects | HARM: verdicts, HIGH not right
+    TODAY                    verdicts right 67.7%  HIGH 22.2%, 85% right | stops  65,  5.1 of them defects | HARM: verdicts, HIGH not right
+    NEW                      verdicts right 67.7%  HIGH 29.9%, 90% right | stops  64,  7.9 of them defects | HARM: verdicts, HIGH not right
+    LOWER                    verdicts right 67.7%  HIGH 20.4%, 91% right | stops  38,  5.0 of them defects | HARM: verdicts
+    NEW, calibrated          verdicts right 67.7%  HIGH 20.4%, 91% right | stops  38,  5.0 of them defects | HARM: verdicts
+    LEARNED                  verdicts right 67.7%  HIGH 22.2%, 85% right | stops  65,  5.1 of them defects | HARM: verdicts, HIGH not right
+
+  every REJECT: on average 17 defects and 310 clean changes labelled; calibrated in 100% of the histories; mean slope of the calibration 0.36, mean weight ω 0.25
+    NO LABELS                verdicts right 76.1%  HIGH 34.0%, 90% right | stops  70,  8.6 of them defects | HARM: HIGH not right
+    NO LABELS, with weights  verdicts right 75.0%  HIGH 34.0%, 90% right | stops  70,  8.6 of them defects | HARM: verdicts, HIGH not right
+    TODAY                    verdicts right 74.2%  HIGH 32.1%, 90% right | stops  22,  4.4 of them defects | HARM: verdicts
+    NEW                      verdicts right 74.2%  HIGH 33.9%, 90% right | stops  70,  8.6 of them defects | HARM: verdicts, HIGH not right
+    LOWER                    verdicts right 74.2%  HIGH 20.1%, 94% right | stops  22,  4.4 of them defects | HARM: verdicts
+    NEW, calibrated          verdicts right 74.2%  HIGH  0.5%, 98% right | stops   0,  0.0 of them defects | HARM: verdicts, HIGH too rare
+    LEARNED                  verdicts right 74.2%  HIGH 31.3%, 90% right | stops  21,  4.3 of them defects | HARM: verdicts
+
+  stops, defects found later: on average 20 defects and 62 clean changes labelled; calibrated in 100% of the histories; mean slope of the calibration -0.57, mean weight ω 0.23
+    NO LABELS                verdicts right 76.1%  HIGH 34.0%, 90% right | stops  70,  8.6 of them defects | HARM: HIGH not right
+    NO LABELS, with weights  verdicts right 75.4%  HIGH 33.9%, 90% right | stops  70,  8.6 of them defects | HARM: verdicts, HIGH not right
+    TODAY                    verdicts right 32.7%  HIGH 65.9%, 28% right | stops 839,  7.2 of them defects | HARM: verdicts, HIGH not right
+    NEW                      verdicts right 32.7%  HIGH  2.5%, 74% right | stops  13,  0.7 of them defects | HARM: verdicts, HIGH not right, HIGH too rare
+    LOWER                    verdicts right 32.7%  HIGH  0.0%, never     | stops   0,  0.0 of them defects | HARM: verdicts, HIGH too rare
+    NEW, calibrated          verdicts right 32.7%  HIGH 20.2%, 11% right | stops 354,  0.9 of them defects | HARM: verdicts, HIGH not right
+    LEARNED                  verdicts right 33.3%  HIGH 49.2%, 25% right | stops 715,  5.0 of them defects | HARM: verdicts, HIGH not right
+
+  every REJECT, defects found later: on average 20 defects and 310 clean changes labelled; calibrated in 100% of the histories; mean slope of the calibration 0.19, mean weight ω 0.25
+    NO LABELS                verdicts right 76.1%  HIGH 34.0%, 90% right | stops  70,  8.6 of them defects | HARM: HIGH not right
+    NO LABELS, with weights  verdicts right 75.0%  HIGH 34.0%, 90% right | stops  70,  8.6 of them defects | HARM: verdicts, HIGH not right
+    TODAY                    verdicts right 69.1%  HIGH 14.5%, 88% right | stops  23,  2.1 of them defects | HARM: verdicts, HIGH not right, HIGH too rare
+    NEW                      verdicts right 69.1%  HIGH 29.9%, 90% right | stops  63,  7.7 of them defects | HARM: verdicts, HIGH not right
+    LOWER                    verdicts right 69.1%  HIGH  9.8%, 95% right | stops  10,  2.1 of them defects | HARM: verdicts, HIGH too rare
+    NEW, calibrated          verdicts right 69.1%  HIGH  0.1%, 80% right | stops   0,  0.0 of them defects | HARM: verdicts, HIGH not right, HIGH too rare
+    LEARNED                  verdicts right 66.6%  HIGH  2.6%, 93% right | stops   2,  0.0 of them defects | HARM: verdicts, HIGH too rare
+
+  the examples of the policy: on average 11 defects and 62 clean changes labelled; calibrated in 77% of the histories; mean slope of the calibration -1.30, mean weight ω 0.14
+    NO LABELS                verdicts right 76.1%  HIGH 34.0%, 90% right | stops  70,  8.6 of them defects | HARM: HIGH not right
+    NO LABELS, with weights  verdicts right 74.9%  HIGH 33.9%, 90% right | stops  70,  8.6 of them defects | HARM: verdicts, HIGH not right
+    TODAY                    verdicts right 40.3%  HIGH 74.1%, 34% right | stops 697,  8.7 of them defects | HARM: verdicts, HIGH not right
+    NEW                      verdicts right 40.3%  HIGH  8.2%, 88% right | stops  20,  2.1 of them defects | HARM: verdicts, HIGH not right, HIGH too rare
+    LOWER                    verdicts right 40.3%  HIGH  8.2%, 88% right | stops  20,  2.1 of them defects | HARM: verdicts, HIGH not right, HIGH too rare
+    NEW, calibrated          verdicts right 40.3%  HIGH 48.7%, 31% right | stops 571,  5.1 of them defects | HARM: verdicts, HIGH not right
+    LEARNED                  verdicts right 40.3%  HIGH 74.1%, 34% right | stops 697,  8.7 of them defects | HARM: verdicts, HIGH not right
+
+  as in this repository's log: on average 5 defects and 406 clean changes labelled; calibrated in 1% of the histories; mean slope of the calibration 0.68, mean weight ω 0.79
+    NO LABELS                verdicts right 76.1%  HIGH 34.0%, 90% right | stops  70,  8.6 of them defects | HARM: HIGH not right
+    NO LABELS, with weights  verdicts right 76.3%  HIGH 34.0%, 90% right | stops  70,  8.6 of them defects | HARM: HIGH not right
+    TODAY                    verdicts right 76.3%  HIGH 34.3%, 90% right | stops  72,  8.7 of them defects | HARM: HIGH not right
+    NEW                      verdicts right 76.3%  HIGH 34.0%, 90% right | stops  70,  8.6 of them defects | HARM: HIGH not right
+    LOWER                    verdicts right 76.3%  HIGH 34.0%, 90% right | stops  70,  8.6 of them defects | HARM: HIGH not right
+    NEW, calibrated          verdicts right 76.3%  HIGH 33.8%, 90% right | stops  70,  8.6 of them defects | HARM: HIGH not right
+    LEARNED                  verdicts right 76.3%  HIGH 34.3%, 90% right | stops  72,  8.7 of them defects | HARM: HIGH not right
+
+  every review gets its true label: on average 20 defects and 980 clean changes labelled; calibrated in 100% of the histories; mean slope of the calibration 0.56, mean weight ω 0.69
+    NO LABELS                verdicts right 76.1%  HIGH 34.0%, 90% right | stops  70,  8.6 of them defects | HARM: HIGH not right
+    NO LABELS, with weights  verdicts right 76.5%  HIGH 34.0%, 90% right | stops  70,  8.6 of them defects | HARM: HIGH not right
+    TODAY                    verdicts right 76.7%  HIGH 52.7%, 87% right | stops 119, 11.4 of them defects | HARM: HIGH not right
+    NEW                      verdicts right 76.7%  HIGH 34.0%, 90% right | stops  70,  8.6 of them defects | HARM: HIGH not right
+    LOWER                    verdicts right 76.7%  HIGH 33.9%, 90% right | stops  70,  8.6 of them defects | HARM: HIGH not right
+    NEW, calibrated          verdicts right 76.7%  HIGH  6.9%, 94% right | stops  10,  2.3 of them defects | HARM: HIGH too rare
+    LEARNED                  verdicts right 76.5%  HIGH 15.5%, 95% right | stops  17,  3.5 of them defects | HARM: HIGH too rare
+
+THE OLDER VERSIONS OF JEV (1.13, 1.14), ten labels of each class: right verdicts without labels, and calibrated as today
+  random                               74.1%, 75.2%
+  every REJECT                         74.1%, 70.0%
+  every REJECT, defects found later    74.1%, 63.1%
+
+A TEST BY HAND, HIGH verdicts on ten known defects and on ten known clean changes: how often at least 15 of the 20 are right (mean of the six projects, lowest, highest)
+  Jev 1.16 as it is                    97%, 90 to 100%
+  half of the answers exchanged        35%, 20 to 46%
+  all answers exchanged                1%, 1 to 2%
+
+PRICE of asking every seat: 9.2 million input tokens for 1,000 changes with 20 defects, $0.19 at $0.021 per million
+
+No harm under every habit and after 1,000 reviews: NO LABELS NO (7 of 14); NO LABELS, with weights NO (5 of 14); TODAY NO (0 of 14); NEW NO (1 of 14); LOWER NO (1 of 14); NEW, calibrated NO (1 of 14); LEARNED NO (0 of 7)

@@ -1,0 +1,141 @@
+BOTH by the four points of PLAN.md, the same draws as in with_labels.log
+
+Labels: 10
+  BOTH             verdicts right 76.5%  HIGH  32%, right 90.7% (APPROVE 97, REJECT 88)  | of 1,000: stops  59, 7.8 of them defects; APPROVE HIGH 179 clean, 0.12 defects
+                   against TODAY: HIGH right +5.8 [+4.8, +6.7], clean changes stopped per defect -3.4 [-4.1, -2.8]; points 1 to 4: yes, yes, yes, yes
+                   against NEW: HIGH -0.8 [-0.8, -0.7] points of the changes, right +0.2 [+0.1, +0.3]; right per project 93 88 90 94 90 95
+
+Labels: 20
+  BOTH             verdicts right 76.7%  HIGH  32%, right 90.7% (APPROVE 97, REJECT 88)  | of 1,000: stops  60, 7.9 of them defects; APPROVE HIGH 182 clean, 0.12 defects
+                   against TODAY: HIGH right +5.0 [+4.0, +6.0], clean changes stopped per defect -2.9 [-3.6, -2.2]; points 1 to 4: yes, yes, yes, yes
+                   against NEW: HIGH -0.3 [-0.4, -0.3] points of the changes, right +0.2 [+0.1, +0.2]; right per project 93 88 90 94 90 95
+
+Labels: 50
+  BOTH             verdicts right 76.8%  HIGH  32%, right 90.6% (APPROVE 97, REJECT 88)  | of 1,000: stops  61, 8.0 of them defects; APPROVE HIGH 182 clean, 0.12 defects
+                   against TODAY: HIGH right +4.5 [+3.5, +5.4], clean changes stopped per defect -2.5 [-3.2, -1.9]; points 1 to 4: yes, yes, yes, yes
+                   against NEW: HIGH -0.1 [-0.1, -0.0] points of the changes, right +0.0 [+0.0, +0.1]; right per project 93 87 90 94 90 95
+
+Labels: 100
+  BOTH             verdicts right 76.8%  HIGH  32%, right 90.6% (APPROVE 97, REJECT 88)  | of 1,000: stops  62, 8.0 of them defects; APPROVE HIGH 182 clean, 0.12 defects
+                   against TODAY: HIGH right +4.2 [+3.2, +5.1], clean changes stopped per defect -2.4 [-3.0, -1.7]; points 1 to 4: yes, yes, yes, yes
+                   against NEW: HIGH -0.0 [-0.0, -0.0] points of the changes, right +0.0 [+0.0, +0.0]; right per project 93 87 90 94 90 95
+
+Labels: 200
+  BOTH             verdicts right 76.8%  HIGH  32%, right 90.6% (APPROVE 97, REJECT 88)  | of 1,000: stops  62, 8.0 of them defects; APPROVE HIGH 182 clean, 0.12 defects
+                   against TODAY: HIGH right +4.0 [+3.0, +4.9], clean changes stopped per defect -2.3 [-3.0, -1.6]; points 1 to 4: yes, yes, yes, yes
+                   against NEW: HIGH -0.0 [-0.0, -0.0] points of the changes, right +0.0 [-0.0, +0.0]; right per project 93 87 90 94 90 95
+
+Labels: nine tenths
+  BOTH             verdicts right 76.8%  HIGH  32%, right 90.6% (APPROVE 97, REJECT 88)  | of 1,000: stops  62, 8.0 of them defects; APPROVE HIGH 182 clean, 0.12 defects
+                   against TODAY: HIGH right +3.9 [+2.9, +4.9], clean changes stopped per defect -2.2 [-3.0, -1.5]; points 1 to 4: yes, yes, yes, yes
+                   against NEW: HIGH +0.0 [+0.0, +0.0] points of the changes, right +0.0 [+0.0, +0.0]; right per project 93 87 90 94 90 95
+
+Labels: 10 defects, 190 clean
+  BOTH             verdicts right 76.3%  HIGH  32%, right 90.5% (APPROVE 97, REJECT 88)  | of 1,000: stops  62, 8.0 of them defects; APPROVE HIGH 177 clean, 0.12 defects
+                   against TODAY: HIGH right +4.2 [+3.3, +5.1], clean changes stopped per defect -3.1 [-3.9, -2.3]; points 1 to 4: yes, yes, yes, yes
+                   against NEW: HIGH -0.3 [-0.3, -0.3] points of the changes, right -0.0 [-0.1, +0.0]; right per project 93 87 90 94 90 95
+
+The gate in one and the same project: stops of 1,000 changes, 5th to 95th percentile over the draws of the labels (blender, krita, cataclysm, rdb, ddb, pp)
+  10                   TODAY  33 to 213; 57 to 234; 52 to 202; 38 to 234; 37 to 230; 41 to 216
+  10                   NEW    41 to 42; 98 to 101; 68 to 70; 34 to 37; 46 to 51; 32 to 35
+  10                   BOTH   33 to 42; 57 to 101; 52 to 70; 32 to 37; 37 to 51; 32 to 35
+  50                   TODAY  78 to 149; 93 to 174; 77 to 145; 66 to 167; 67 to 175; 58 to 148
+  50                   NEW    40 to 44; 96 to 104; 66 to 72; 32 to 41; 42 to 56; 29 to 38
+  50                   BOTH   40 to 44; 91 to 104; 66 to 72; 32 to 41; 42 to 56; 29 to 38
+  10 defects, 190 clean TODAY  91 to 159; 106 to 170; 92 to 144; 81 to 191; 79 to 170; 82 to 163
+  10 defects, 190 clean NEW    38 to 47; 92 to 107; 62 to 75; 21 to 49; 33 to 61; 21 to 44
+  10 defects, 190 clean BOTH   38 to 47; 92 to 107; 62 to 75; 21 to 49; 33 to 61; 21 to 44
+
+Do the labels know which HIGH is right? TODAY's lines moved until it says HIGH as often as NEW; right HIGH of TODAY minus NEW
+  10                   lines 2.23 times as far, HIGH 32%: 89.8% right, -0.8 [-1.3, -0.2]
+  20                   lines 2.01 times as far, HIGH 32%: 90.7% right, +0.1 [-0.4, +0.7]
+  50                   lines 2.06 times as far, HIGH 32%: 91.8% right, +1.2 [+0.6, +1.8]
+  100                  lines 2.02 times as far, HIGH 32%: 91.9% right, +1.4 [+0.8, +2.0]
+  200                  lines 2.00 times as far, HIGH 32%: 92.1% right, +1.5 [+0.9, +2.1]
+  nine tenths          lines 2.00 times as far, HIGH 32%: 92.0% right, +1.4 [+0.7, +2.1]
+  10 defects, 190 clean lines 1.68 times as far, HIGH 32%: 90.4% right, -0.1 [-0.7, +0.4]
+
+Is the comparison fair to TODAY? How often its HIGH is right in the six orders of the seats, and with every seat asked instead of the early stop
+  10                   84.7 to 84.9%; every seat asked 85.1%
+  nine tenths          86.5 to 86.7%; every seat asked 86.7%
+
+When Jev misjudges itself. HIGH: share of the changes, right | stops of 1,000, defects among them
+  Jev 1.16 as it is
+    no labels     32%, 91% | 62, 8.0
+    10            TODAY 62%, 85% | 127, 11.4; NEW 32%, 91% | 62, 8.0; BOTH 32%, 91% | 60, 7.8; LOWER 32%, 91% | 60, 7.8; NEW, calibrated 20%, 91% | 34, 4.9
+    20            TODAY 61%, 86% | 116, 11.1; NEW 32%, 91% | 62, 8.0; BOTH 32%, 91% | 60, 7.9; LOWER 32%, 91% | 60, 7.9; NEW, calibrated 17%, 93% | 23, 4.1
+    50            TODAY 61%, 86% | 114, 11.1; NEW 32%, 91% | 62, 8.0; BOTH 32%, 91% | 61, 8.0; LOWER 32%, 91% | 61, 8.0; NEW, calibrated 15%, 94% | 20, 3.9
+    nine tenths   TODAY 60%, 87% | 109, 11.0; NEW 32%, 91% | 62, 8.0; BOTH 32%, 91% | 62, 8.0; LOWER 32%, 91% | 61, 8.0; NEW, calibrated 14%, 95% | 16, 3.6
+  older Jev (1.13, 1.14)
+    no labels     18%, 91% | 33, 4.3
+    10            TODAY 56%, 84% | 124, 10.1; NEW 18%, 91% | 33, 4.3; BOTH 18%, 91% | 32, 4.2; LOWER 18%, 91% | 32, 4.2; NEW, calibrated 14%, 90% | 26, 3.3
+    20            TODAY 55%, 85% | 113, 9.9; NEW 18%, 91% | 33, 4.3; BOTH 18%, 91% | 32, 4.3; LOWER 18%, 91% | 32, 4.3; NEW, calibrated 11%, 92% | 17, 2.5
+    50            TODAY 56%, 85% | 113, 10.2; NEW 18%, 91% | 33, 4.3; BOTH 18%, 91% | 33, 4.3; LOWER 18%, 91% | 33, 4.3; NEW, calibrated 10%, 93% | 16, 2.4
+    nine tenths   TODAY 56%, 85% | 112, 10.0; NEW 18%, 91% | 33, 4.3; BOTH 18%, 91% | 33, 4.3; LOWER 18%, 91% | 33, 4.3; NEW, calibrated 9%, 93% | 13, 2.2
+  shifted by -1 (too strict)
+    no labels     39%, 86% | 118, 11.5
+    10            TODAY 60%, 85% | 148, 12.1; NEW 39%, 86% | 118, 11.5; BOTH 36%, 87% | 104, 10.7; LOWER 36%, 87% | 104, 10.7; NEW, calibrated 17%, 91% | 31, 4.3
+    20            TODAY 60%, 86% | 129, 11.7; NEW 39%, 86% | 118, 11.5; BOTH 36%, 87% | 102, 10.7; LOWER 36%, 87% | 102, 10.7; NEW, calibrated 14%, 93% | 19, 3.3
+    50            TODAY 62%, 86% | 124, 11.6; NEW 39%, 86% | 118, 11.5; BOTH 37%, 87% | 106, 10.9; LOWER 37%, 87% | 106, 10.9; NEW, calibrated 13%, 95% | 15, 2.9
+    nine tenths   TODAY 62%, 86% | 117, 11.4; NEW 39%, 86% | 118, 11.5; BOTH 37%, 87% | 104, 10.9; LOWER 37%, 87% | 104, 10.9; NEW, calibrated 12%, 96% | 11, 2.6
+  shifted by +1 (too lenient)
+    no labels     31%, 93% | 25, 5.0
+    10            TODAY 62%, 85% | 103, 10.5; NEW 31%, 93% | 25, 5.0; BOTH 30%, 93% | 25, 4.9; LOWER 30%, 93% | 25, 4.9; NEW, calibrated 18%, 92% | 24, 4.0
+    20            TODAY 61%, 86% | 103, 10.5; NEW 31%, 93% | 25, 5.0; BOTH 30%, 93% | 25, 5.0; LOWER 30%, 93% | 25, 5.0; NEW, calibrated 15%, 93% | 20, 3.6
+    50            TODAY 62%, 86% | 108, 10.9; NEW 31%, 93% | 25, 5.0; BOTH 31%, 93% | 25, 5.0; LOWER 31%, 93% | 25, 5.0; NEW, calibrated 13%, 94% | 18, 3.8
+    nine tenths   TODAY 61%, 86% | 110, 11.0; NEW 31%, 93% | 25, 5.0; BOTH 31%, 93% | 25, 5.0; LOWER 31%, 93% | 25, 5.0; NEW, calibrated 11%, 94% | 16, 3.7
+  stretched by 1.5 (too sure)
+    no labels     47%, 88% | 97, 10.5
+    10            TODAY 65%, 84% | 138, 11.9; NEW 47%, 88% | 97, 10.5; BOTH 45%, 89% | 90, 10.0; LOWER 45%, 89% | 90, 10.0; NEW, calibrated 18%, 90% | 33, 4.3
+    20            TODAY 65%, 85% | 129, 11.7; NEW 47%, 88% | 97, 10.5; BOTH 46%, 89% | 91, 10.1; LOWER 45%, 89% | 91, 10.1; NEW, calibrated 13%, 92% | 20, 3.2
+    50            TODAY 65%, 85% | 128, 11.8; NEW 47%, 88% | 97, 10.5; BOTH 46%, 88% | 95, 10.3; LOWER 46%, 88% | 95, 10.3; NEW, calibrated 10%, 94% | 13, 2.6
+    nine tenths   TODAY 65%, 85% | 125, 11.6; NEW 47%, 88% | 97, 10.5; BOTH 47%, 88% | 96, 10.4; LOWER 47%, 88% | 96, 10.4; NEW, calibrated 6%, 94% | 8, 1.7
+  a weaker Jev: half of the changes get another change's answers
+    no labels     32%, 71% | 144, 6.2
+    10            TODAY 28%, 70% | 107, 4.5; NEW 31%, 71% | 137, 5.9; BOTH 20%, 71% | 85, 3.7; LOWER 20%, 71% | 85, 3.7; NEW, calibrated 3%, 72% | 12, 0.5
+    20            TODAY 25%, 71% | 96, 4.2; NEW 32%, 71% | 141, 6.1; BOTH 20%, 72% | 85, 3.8; LOWER 20%, 72% | 85, 3.8; NEW, calibrated 1%, 72% | 4, 0.2
+    50            TODAY 23%, 72% | 92, 4.1; NEW 32%, 71% | 144, 6.2; BOTH 21%, 72% | 88, 3.9; LOWER 21%, 72% | 88, 3.9; NEW, calibrated 0% | 1, 0.0
+    nine tenths   TODAY 21%, 73% | 86, 3.9; NEW 32%, 71% | 144, 6.2; BOTH 21%, 73% | 86, 3.9; LOWER 21%, 73% | 86, 3.9; NEW, calibrated 0% | 0, 0.0
+  a Jev that knows nothing: all get another change's answers
+    no labels     32%, 50% | 229, 4.5
+    10            TODAY 9%, 50% | 57, 1.1; NEW 19%, 50% | 132, 2.6; BOTH 5%, 49% | 36, 0.7; LOWER 5%, 49% | 36, 0.7; NEW, calibrated 0% | 1, 0.0
+    20            TODAY 3%, 49% | 22, 0.4; NEW 17%, 50% | 126, 2.4; BOTH 2%, 49% | 14, 0.3; LOWER 2%, 49% | 14, 0.3; NEW, calibrated 0% | 0, 0.0
+    50            TODAY 0% | 4, 0.1; NEW 18%, 50% | 130, 2.5; BOTH 0% | 3, 0.1; LOWER 0% | 3, 0.1; NEW, calibrated 0% | 0, 0.0
+    nine tenths   TODAY 0% | 0, 0.0; NEW 20%, 48% | 153, 2.7; BOTH 0% | 0, 0.0; LOWER 0% | 0, 0.0; NEW, calibrated 0% | 0, 0.0
+
+The three levels: share of the changes, right | --fail-on MEDIUM: stops of 1,000, defects among them
+  Jev 1.16, 10 labels of each class
+    TODAY  LOW 12%, 55%; MEDIUM 26%, 67%; HIGH 62%, 85% | 196, 14.1
+    NEW    LOW 24%, 58%; MEDIUM 44%, 76%; HIGH 32%, 91% | 179, 13.6
+    BOTH   LOW 24%, 58%; MEDIUM 45%, 76%; HIGH 32%, 91% | 179, 13.6
+    LOWER  LOW 26%, 58%; MEDIUM 42%, 77%; HIGH 32%, 91% | 163, 13.1
+  Jev 1.16, nine tenths
+    TODAY  LOW 11%, 53%; MEDIUM 28%, 65%; HIGH 60%, 87% | 189, 14.0
+    NEW    LOW 23%, 59%; MEDIUM 44%, 76%; HIGH 32%, 91% | 182, 13.7
+    BOTH   LOW 23%, 59%; MEDIUM 44%, 76%; HIGH 32%, 91% | 182, 13.7
+    LOWER  LOW 25%, 59%; MEDIUM 42%, 77%; HIGH 32%, 91% | 166, 13.2
+  Jev 1.16, 10 defects, 190 clean
+    TODAY  LOW 14%, 55%; MEDIUM 33%, 69%; HIGH 53%, 86% | 245, 15.4
+    NEW    LOW 23%, 57%; MEDIUM 44%, 76%; HIGH 32%, 91% | 184, 13.7
+    BOTH   LOW 23%, 57%; MEDIUM 45%, 76%; HIGH 32%, 91% | 184, 13.7
+    LOWER  LOW 25%, 58%; MEDIUM 43%, 77%; HIGH 32%, 91% | 181, 13.7
+  a Jev that knows nothing, 10 labels of each class
+    TODAY  LOW 57%, 50%; MEDIUM 34%, 50%; HIGH 9%, 50% | 218, 4.3
+    NEW    LOW 55%, 50%; MEDIUM 26%, 51%; HIGH 19%, 50% | 250, 5.1
+    BOTH   LOW 55%, 50%; MEDIUM 40%, 50%; HIGH 5%, 49% | 250, 5.1
+    LOWER  LOW 75%, 50%; MEDIUM 20%, 51%; HIGH 5%, 49% | 130, 2.6
+  the same, 50
+    TODAY  LOW 82%, 50%; MEDIUM 17%, 50%; HIGH 0% | 94, 1.8
+    NEW    LOW 57%, 50%; MEDIUM 25%, 50%; HIGH 18%, 50% | 244, 4.9
+    BOTH   LOW 57%, 50%; MEDIUM 43%, 50%; HIGH 0% | 244, 4.9
+    LOWER  LOW 90%, 50%; MEDIUM 10%, 50%; HIGH 0% | 58, 1.1
+
+LOWER against BOTH: a HIGH also falls when two calibrated seats contradict each other. LOWER against NEW: the share of the changes with HIGH
+  10                   HIGH lost: 0.05% of BOTH's; right 90.8%, stops 59, 7.8 of them defects; against NEW -0.79 points of the changes
+  20                   HIGH lost: 0.05% of BOTH's; right 90.7%, stops 60, 7.9 of them defects; against NEW -0.33 points of the changes
+  50                   HIGH lost: 0.06% of BOTH's; right 90.6%, stops 61, 8.0 of them defects; against NEW -0.08 points of the changes
+  100                  HIGH lost: 0.07% of BOTH's; right 90.6%, stops 61, 8.0 of them defects; against NEW -0.04 points of the changes
+  200                  HIGH lost: 0.07% of BOTH's; right 90.6%, stops 61, 8.0 of them defects; against NEW -0.03 points of the changes
+  nine tenths          HIGH lost: 0.07% of BOTH's; right 90.6%, stops 61, 8.0 of them defects; against NEW -0.02 points of the changes
+  10 defects, 190 clean HIGH lost: 0.00% of BOTH's; right 90.5%, stops 62, 8.0 of them defects; against NEW -0.30 points of the changes
+  In no draw of any label set does a change get a HIGH from LOWER that it does not have without labels (ADR 0005)

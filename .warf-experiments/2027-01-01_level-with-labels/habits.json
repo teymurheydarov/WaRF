@@ -1,0 +1,1232 @@
+{
+ "10, random": {
+  "labels": [
+   10.0,
+   10.0
+  ],
+  "slope": 0.8394715003966551,
+  "calibrated": 1.0,
+  "omega": 0.7019785075141884,
+  "NO LABELS": {
+   "high": 32.29761904761906,
+   "right": 90.56395134537412,
+   "right REJECT": 87.93284365162644,
+   "right APPROVE": 96.77819083023545,
+   "stop defects": 7.980952380952386,
+   "stop clean": 53.66666666666667,
+   "clean per defect": 6.724343675417657,
+   "pass clean": 182.2333333333333,
+   "pass defects": 0.12380952380952381,
+   "verdicts": 76.23809523809535
+  },
+  "TODAY": {
+   "high": 62.494463323160346,
+   "right": 84.88574566208767,
+   "right REJECT": 82.8686978302211,
+   "right APPROVE": 87.36347055628903,
+   "stop defects": 11.41924513827532,
+   "stop clean": 115.67335631788224,
+   "clean per defect": 10.129685011329277,
+   "pass clean": 480.21525553644653,
+   "pass defects": 1.4175481123290443,
+   "verdicts": 76.5117350816041
+  },
+  "NEW": {
+   "high": 32.29761904761906,
+   "right": 90.56395134537412,
+   "right REJECT": 87.93284365162644,
+   "right APPROVE": 96.77819083023545,
+   "stop defects": 7.980952380952386,
+   "stop clean": 53.66666666666667,
+   "clean per defect": 6.724343675417657,
+   "pass clean": 182.2333333333333,
+   "pass defects": 0.12380952380952381,
+   "verdicts": 76.51419885434412
+  },
+  "LOWER": {
+   "high": 31.587977397279808,
+   "right": 90.73158255795006,
+   "right REJECT": 88.13749649935018,
+   "right APPROVE": 96.81252012506746,
+   "stop defects": 7.806248974363043,
+   "stop clean": 51.4818472693334,
+   "clean per defect": 6.5949532788933505,
+   "pass clean": 179.23512735196178,
+   "pass defects": 0.1204322984,
+   "verdicts": 76.51419885434412
+  },
+  "NEW, calibrated": {
+   "high": 20.833201837124303,
+   "right": 91.6927488434878,
+   "right REJECT": 89.67415311053584,
+   "right APPROVE": 95.71192061775804,
+   "stop defects": 4.974431771252549,
+   "stop clean": 28.067126741275484,
+   "clean per defect": 5.6422779589573615,
+   "pass clean": 130.66253776542212,
+   "pass defects": 0.11946805529722208,
+   "verdicts": 76.51419885434412
+  },
+  "NO LABELS, with weights": {
+   "high": 32.29761904761906,
+   "right": 90.56395134537412,
+   "right REJECT": 87.93284365162644,
+   "right APPROVE": 96.77819083023545,
+   "stop defects": 7.980952380952386,
+   "stop clean": 53.66666666666667,
+   "clean per defect": 6.724343675417657,
+   "pass clean": 182.2333333333333,
+   "pass defects": 0.12380952380952381,
+   "verdicts": 76.30717084884378
+  }
+ },
+ "10, stops": {
+  "labels": [
+   10.0,
+   10.0
+  ],
+  "slope": 0.19451118666787684,
+  "calibrated": 1.0,
+  "omega": 0.5046533068340191,
+  "NO LABELS": {
+   "high": 32.29761904761906,
+   "right": 90.56395134537412,
+   "right REJECT": 87.93284365162644,
+   "right APPROVE": 96.77819083023545,
+   "stop defects": 7.980952380952386,
+   "stop clean": 53.66666666666667,
+   "clean per defect": 6.724343675417657,
+   "pass clean": 182.2333333333333,
+   "pass defects": 0.12380952380952381,
+   "verdicts": 76.23809523809535
+  },
+  "TODAY": {
+   "high": 18.258887135536128,
+   "right": 85.79028431937535,
+   "right REJECT": 75.13740073020499,
+   "right APPROVE": 85.9864808334606,
+   "stop defects": 0.09924047485211786,
+   "stop clean": 1.6090712554210624,
+   "clean per defect": 16.213860905228465,
+   "pass clean": 302.15849999999995,
+   "pass defects": 1.0049761904761905,
+   "verdicts": 63.195337131925065
+  },
+  "NEW": {
+   "high": 25.94939561084495,
+   "right": 92.65028041696874,
+   "right REJECT": 90.36406038842507,
+   "right APPROVE": 96.78475027217853,
+   "stop defects": 6.039779881887332,
+   "stop clean": 31.55843976008174,
+   "clean per defect": 5.225097665350718,
+   "pass clean": 175.27766666666662,
+   "pass defects": 0.11883333333333335,
+   "verdicts": 63.195337131925065
+  },
+  "LOWER": {
+   "high": 6.592721903966246,
+   "right": 96.74804245253341,
+   "right REJECT": 91.22664219951206,
+   "right APPROVE": 96.98001731080419,
+   "stop defects": 0.09699842123736005,
+   "stop clean": 0.4570933437744756,
+   "clean per defect": 4.712379211368245,
+   "pass clean": 120.26233333333332,
+   "pass defects": 0.07642857142857143,
+   "verdicts": 63.195337131925065
+  },
+  "NEW, calibrated": {
+   "high": 0.08702380952380953,
+   "right": 98.08481532147742,
+   "right REJECT": NaN,
+   "right APPROVE": 98.08481532147742,
+   "stop defects": 0.0,
+   "stop clean": 0.0,
+   "clean per defect": NaN,
+   "pass clean": 1.6730000000000003,
+   "pass defects": 0.0006666666666666668,
+   "verdicts": 63.195337131925065
+  },
+  "NO LABELS, with weights": {
+   "high": 32.29761904761906,
+   "right": 90.56395134537412,
+   "right REJECT": 87.93284365162644,
+   "right APPROVE": 96.77819083023545,
+   "stop defects": 7.980952380952386,
+   "stop clean": 53.66666666666667,
+   "clean per defect": 6.724343675417657,
+   "pass clean": 182.2333333333333,
+   "pass defects": 0.12380952380952381,
+   "verdicts": 76.29101190476202
+  }
+ },
+ "10, every REJECT": {
+  "labels": [
+   10.0,
+   10.0
+  ],
+  "slope": 0.5115588301604306,
+  "calibrated": 1.0,
+  "omega": 0.543112169256976,
+  "NO LABELS": {
+   "high": 32.29761904761906,
+   "right": 90.56395134537412,
+   "right REJECT": 87.93284365162644,
+   "right APPROVE": 96.77819083023545,
+   "stop defects": 7.980952380952386,
+   "stop clean": 53.66666666666667,
+   "clean per defect": 6.724343675417657,
+   "pass clean": 182.2333333333333,
+   "pass defects": 0.12380952380952381,
+   "verdicts": 76.23809523809535
+  },
+  "TODAY": {
+   "high": 46.99764652828327,
+   "right": 85.13324307663716,
+   "right REJECT": 90.20596253654429,
+   "right APPROVE": 82.84770051113948,
+   "stop defects": 5.2672679516618,
+   "stop clean": 28.022572917605807,
+   "clean per defect": 5.3201343039259665,
+   "pass clean": 526.1120352893253,
+   "pass defects": 2.222921104408017,
+   "verdicts": 71.71611784738971
+  },
+  "NEW": {
+   "high": 31.631170153067174,
+   "right": 90.6045020548833,
+   "right REJECT": 87.98287267484058,
+   "right APPROVE": 96.78291464269698,
+   "stop defects": 7.815658065480134,
+   "stop clean": 52.30752312492344,
+   "clean per defect": 6.692657571081965,
+   "pass clean": 178.75433333333325,
+   "pass defects": 0.12126190476190477,
+   "verdicts": 71.71680385628936
+  },
+  "LOWER": {
+   "high": 22.654283103311883,
+   "right": 93.05460680548316,
+   "right REJECT": 90.69450690497351,
+   "right APPROVE": 96.84031911545357,
+   "stop defects": 5.062436864650391,
+   "stop clean": 25.45154245704374,
+   "clean per defect": 5.027527875905946,
+   "pass clean": 165.12533333333334,
+   "pass defects": 0.10995238095238097,
+   "verdicts": 71.71680385628936
+  },
+  "NEW, calibrated": {
+   "high": 6.676859053907605,
+   "right": 94.78171682791368,
+   "right REJECT": 93.39405596790547,
+   "right APPROVE": 95.29697025873261,
+   "stop defects": 0.6753876282922394,
+   "stop clean": 2.34080283252758,
+   "clean per defect": 3.4658657258002323,
+   "pass clean": 90.94346238656328,
+   "pass defects": 0.09159547859547859,
+   "verdicts": 71.71680385628936
+  },
+  "NO LABELS, with weights": {
+   "high": 32.29761904761906,
+   "right": 90.56395134537412,
+   "right REJECT": 87.93284365162644,
+   "right APPROVE": 96.77819083023545,
+   "stop defects": 7.980952380952386,
+   "stop clean": 53.66666666666667,
+   "clean per defect": 6.724343675417657,
+   "pass clean": 182.2333333333333,
+   "pass defects": 0.12380952380952381,
+   "verdicts": 76.35837967329533
+  }
+ },
+ "10, stops, defects found later": {
+  "labels": [
+   10.0,
+   10.0
+  ],
+  "slope": -0.36856316313222093,
+  "calibrated": 1.0,
+  "omega": 0.41138510503093695,
+  "NO LABELS": {
+   "high": 32.29761904761906,
+   "right": 90.56395134537412,
+   "right REJECT": 87.93284365162644,
+   "right APPROVE": 96.77819083023545,
+   "stop defects": 7.980952380952386,
+   "stop clean": 53.66666666666667,
+   "clean per defect": 6.724343675417657,
+   "pass clean": 182.2333333333333,
+   "pass defects": 0.12380952380952381,
+   "verdicts": 76.23809523809535
+  },
+  "TODAY": {
+   "high": 38.530701858092556,
+   "right": 19.76541725997964,
+   "right REJECT": 20.897174780754643,
+   "right APPROVE": 7.502749455801522,
+   "stop defects": 2.9485966274097715,
+   "stop clean": 546.91,
+   "clean per defect": 185.48145748930037,
+   "pass clean": 4.787543567755329,
+   "pass defects": 1.2045505736281605,
+   "verdicts": 32.42667537961819
+  },
+  "NEW": {
+   "high": 1.6593792087016759,
+   "right": 84.18492343812434,
+   "right REJECT": 81.77620489222164,
+   "right APPROVE": 96.99781723583524,
+   "stop defects": 0.4568978941765113,
+   "stop clean": 4.9891562877181945,
+   "clean per defect": 10.919630734368752,
+   "pass clean": 4.992166666666667,
+   "pass defects": 0.003153320847325049,
+   "verdicts": 32.42667537961819
+  },
+  "LOWER": {
+   "high": 0.013215488215488215,
+   "right": 99.09008189262967,
+   "right REJECT": NaN,
+   "right APPROVE": 99.09008189262967,
+   "stop defects": 0.0,
+   "stop clean": 0.0,
+   "clean per defect": NaN,
+   "pass clean": 0.25666666666666665,
+   "pass defects": 4.8100048100048105e-05,
+   "verdicts": 32.42667537961819
+  },
+  "NEW, calibrated": {
+   "high": 5.371849930033397,
+   "right": 5.794307958234851,
+   "right REJECT": 5.793673972002885,
+   "right APPROVE": 6.0255467911944915,
+   "stop defects": 0.12415060545485442,
+   "stop clean": 98.91699999999999,
+   "clean per defect": 796.7500411101074,
+   "pass clean": 0.017346281519157233,
+   "pass defects": 0.005521075098930125,
+   "verdicts": 32.42667537961819
+  },
+  "NO LABELS, with weights": {
+   "high": 32.29761904761906,
+   "right": 90.56395134537412,
+   "right REJECT": 87.93284365162644,
+   "right APPROVE": 96.77819083023545,
+   "stop defects": 7.980952380952386,
+   "stop clean": 53.66666666666667,
+   "clean per defect": 6.724343675417657,
+   "pass clean": 182.2333333333333,
+   "pass defects": 0.12380952380952381,
+   "verdicts": 76.01796236872444
+  }
+ },
+ "10, every REJECT, defects found later": {
+  "labels": [
+   10.0,
+   10.0
+  ],
+  "slope": 0.24531223332812682,
+  "calibrated": 1.0,
+  "omega": 0.48620305088212246,
+  "NO LABELS": {
+   "high": 32.29761904761906,
+   "right": 90.56395134537412,
+   "right REJECT": 87.93284365162644,
+   "right APPROVE": 96.77819083023545,
+   "stop defects": 7.980952380952386,
+   "stop clean": 53.66666666666667,
+   "clean per defect": 6.724343675417657,
+   "pass clean": 182.2333333333333,
+   "pass defects": 0.12380952380952381,
+   "verdicts": 76.23809523809535
+  },
+  "TODAY": {
+   "high": 25.102377018519125,
+   "right": 83.60519552706224,
+   "right REJECT": 80.94978036861288,
+   "right APPROVE": 85.1563558054245,
+   "stop defects": 2.9972192106263797,
+   "stop clean": 34.56200270471912,
+   "clean per defect": 11.531356325951254,
+   "pass clean": 264.4793298894631,
+   "pass defects": 0.9408472581244897,
+   "verdicts": 66.05407207052072
+  },
+  "NEW": {
+   "high": 27.24752938447525,
+   "right": 90.56319876301384,
+   "right REJECT": 88.00405090432983,
+   "right APPROVE": 96.83830702637785,
+   "stop defects": 6.813041296836787,
+   "stop clean": 45.50604081791249,
+   "clean per defect": 6.679255098459538,
+   "pass clean": 149.81516666666667,
+   "pass defects": 0.09982336543128847,
+   "verdicts": 66.05433122180028
+  },
+  "LOWER": {
+   "high": 13.365953985602225,
+   "right": 93.58153018131057,
+   "right REJECT": 91.16919074417945,
+   "right APPROVE": 97.06034985357176,
+   "stop defects": 2.87832094331781,
+   "stop clean": 13.66116390833156,
+   "clean per defect": 4.746226768090872,
+   "pass clean": 104.12033333333332,
+   "pass defects": 0.06435662558298001,
+   "verdicts": 66.05433122180028
+  },
+  "NEW, calibrated": {
+   "high": 2.1100442726119786,
+   "right": 94.44971020022521,
+   "right REJECT": 90.69859961297949,
+   "right APPROVE": 96.24429976660718,
+   "stop defects": 0.24771989927900473,
+   "stop clean": 1.2448147696443284,
+   "clean per defect": 5.025089923205178,
+   "pass clean": 26.923166666666656,
+   "pass defects": 0.021441045759440093,
+   "verdicts": 66.05433122180028
+  },
+  "NO LABELS, with weights": {
+   "high": 32.29761904761906,
+   "right": 90.56395134537412,
+   "right REJECT": 87.93284365162644,
+   "right APPROVE": 96.77819083023545,
+   "stop defects": 7.980952380952386,
+   "stop clean": 53.66666666666667,
+   "clean per defect": 6.724343675417657,
+   "pass clean": 182.2333333333333,
+   "pass defects": 0.12380952380952381,
+   "verdicts": 76.34002265280043
+  }
+ },
+ "10, the examples of the policy": {
+  "labels": [
+   10.0,
+   10.0
+  ],
+  "slope": -0.8467874248609468,
+  "calibrated": 1.0,
+  "omega": 0.3580328451640154,
+  "NO LABELS": {
+   "high": 32.29761904761906,
+   "right": 90.56395134537412,
+   "right REJECT": 87.93284365162644,
+   "right APPROVE": 96.77819083023545,
+   "stop defects": 7.980952380952386,
+   "stop clean": 53.66666666666667,
+   "clean per defect": 6.724343675417657,
+   "pass clean": 182.2333333333333,
+   "pass defects": 0.12380952380952381,
+   "verdicts": 76.23809523809535
+  },
+  "TODAY": {
+   "high": 73.74684515551535,
+   "right": 22.179259310085527,
+   "right REJECT": 26.276969050339368,
+   "right APPROVE": 10.125972510212756,
+   "stop defects": 5.784753711484369,
+   "stop clean": 795.259500000001,
+   "clean per defect": 137.47508358414404,
+   "pass clean": 37.134546930226286,
+   "pass defects": 6.7263507399008,
+   "verdicts": 28.11700414628302
+  },
+  "NEW": {
+   "high": 0.0004883820998278829,
+   "right": 85.3157121879589,
+   "right REJECT": 85.3157121879589,
+   "right APPROVE": NaN,
+   "stop defects": 0.0001666666666666667,
+   "stop clean": 0.0014056224899598394,
+   "clean per defect": 8.433734939759038,
+   "pass clean": 0.0,
+   "pass defects": 0.0,
+   "verdicts": 28.115114725566286
+  },
+  "LOWER": {
+   "high": 0.0,
+   "right": NaN,
+   "right REJECT": NaN,
+   "right APPROVE": NaN,
+   "stop defects": 0.0,
+   "stop clean": 0.0,
+   "clean per defect": NaN,
+   "pass clean": 0.0,
+   "pass defects": 0.0,
+   "verdicts": 28.115114725566286
+  },
+  "NEW, calibrated": {
+   "high": 26.712348665789126,
+   "right": 10.564147819530875,
+   "right REJECT": 10.723867300808395,
+   "right APPROVE": 7.505073239378558,
+   "stop defects": 1.0889811723248066,
+   "stop clean": 444.22233333333355,
+   "clean per defect": 407.924714056339,
+   "pass clean": 1.9497897388844327,
+   "pass defects": 0.4904047619047618,
+   "verdicts": 28.115114725566286
+  },
+  "NO LABELS, with weights": {
+   "high": 32.29761904761906,
+   "right": 90.56395134537412,
+   "right REJECT": 87.93284365162644,
+   "right APPROVE": 96.77819083023545,
+   "stop defects": 7.980952380952386,
+   "stop clean": 53.66666666666667,
+   "clean per defect": 6.724343675417657,
+   "pass clean": 182.2333333333333,
+   "pass defects": 0.12380952380952381,
+   "verdicts": 75.56368982171968
+  }
+ },
+ "10, as in this repository's log": {
+  "labels": [
+   10.0,
+   10.0
+  ],
+  "slope": 0.844461712337435,
+  "calibrated": 1.0,
+  "omega": 0.674473663910501,
+  "NO LABELS": {
+   "high": 32.29761904761906,
+   "right": 90.56395134537412,
+   "right REJECT": 87.93284365162644,
+   "right APPROVE": 96.77819083023545,
+   "stop defects": 7.980952380952386,
+   "stop clean": 53.66666666666667,
+   "clean per defect": 6.724343675417657,
+   "pass clean": 182.2333333333333,
+   "pass defects": 0.12380952380952381,
+   "verdicts": 76.23809523809535
+  },
+  "TODAY": {
+   "high": 63.08622338771027,
+   "right": 83.28926170623261,
+   "right REJECT": 79.63307698943193,
+   "right APPROVE": 90.46965666463883,
+   "stop defects": 13.315090501487404,
+   "stop clean": 166.86764137932204,
+   "clean per defect": 12.532219841891543,
+   "pass clean": 377.42393950730053,
+   "pass defects": 0.811407406930939,
+   "verdicts": 75.8568445141135
+  },
+  "NEW": {
+   "high": 32.27848871770666,
+   "right": 90.56298778100103,
+   "right REJECT": 87.93299325782517,
+   "right APPROVE": 96.77767721196943,
+   "stop defects": 7.977414393778224,
+   "stop clean": 53.642119706275494,
+   "clean per defect": 6.7242488679179395,
+   "pass clean": 182.06102505371325,
+   "pass defects": 0.12371283289650636,
+   "verdicts": 75.86240381641754
+  },
+  "LOWER": {
+   "high": 31.597776985730576,
+   "right": 90.60325645650722,
+   "right REJECT": 88.00437826530259,
+   "right APPROVE": 96.83614475115385,
+   "stop defects": 7.849871830930941,
+   "stop clean": 52.429670605998396,
+   "clean per defect": 6.679047981319791,
+   "pass clean": 176.47713265634295,
+   "pass defects": 0.11767154984411954,
+   "verdicts": 75.86240381641754
+  },
+  "NEW, calibrated": {
+   "high": 23.54514100474379,
+   "right": 89.74408809177204,
+   "right REJECT": 87.86520242612283,
+   "right APPROVE": 96.68442548684045,
+   "stop defects": 6.51221090678352,
+   "stop clean": 44.06970663675627,
+   "clean per defect": 6.767241919460956,
+   "pass clean": 95.05695842634005,
+   "pass defects": 0.06652579994876462,
+   "verdicts": 75.86240381641754
+  },
+  "NO LABELS, with weights": {
+   "high": 32.29761904761906,
+   "right": 90.56395134537412,
+   "right REJECT": 87.93284365162644,
+   "right APPROVE": 96.77819083023545,
+   "stop defects": 7.980952380952386,
+   "stop clean": 53.66666666666667,
+   "clean per defect": 6.724343675417657,
+   "pass clean": 182.2333333333333,
+   "pass defects": 0.12380952380952381,
+   "verdicts": 76.2833686445334
+  }
+ },
+ "1000, stops": {
+  "labels": [
+   8.660833333333333,
+   61.781666666666666
+  ],
+  "slope": -0.007680569648656534,
+  "calibrated": 0.38416666666666666,
+  "omega": 0.1588914583949933,
+  "NO LABELS": {
+   "high": 33.98333333333333,
+   "right": 89.79892103972534,
+   "right REJECT": 87.1864406779661,
+   "right APPROVE": 96.63120567375887,
+   "stop defects": 8.57333333333333,
+   "stop clean": 61.74,
+   "clean per defect": 7.201399688958012,
+   "pass clean": 178.0333333333333,
+   "pass defects": 0.12666666666666665,
+   "verdicts": 76.10000000000008
+  },
+  "TODAY": {
+   "high": 22.151879458276742,
+   "right": 85.19468066881751,
+   "right REJECT": 80.73654352155997,
+   "right APPROVE": 96.45901465349688,
+   "stop defects": 5.125372519981434,
+   "stop clean": 59.92190056980058,
+   "clean per defect": 11.691228361683576,
+   "pass clean": 118.75231666666664,
+   "pass defects": 0.08896666666666667,
+   "verdicts": 67.70187415299125
+  },
+  "NEW": {
+   "high": 29.9139515986937,
+   "right": 89.60526424403584,
+   "right REJECT": 87.33690558706986,
+   "right APPROVE": 96.57655101982922,
+   "stop defects": 7.884773483670323,
+   "stop clean": 56.0179673012173,
+   "clean per defect": 7.1045753460429415,
+   "pass clean": 139.01381666666666,
+   "pass defects": 0.10056666666666667,
+   "verdicts": 67.70187415299125
+  },
+  "LOWER": {
+   "high": 20.438337791610078,
+   "right": 90.78982591025961,
+   "right REJECT": 88.30880744386248,
+   "right APPROVE": 96.51751025253616,
+   "stop defects": 5.037489186648102,
+   "stop clean": 32.678717236467236,
+   "clean per defect": 6.487104195296813,
+   "pass clean": 116.85928333333332,
+   "pass defects": 0.08605,
+   "verdicts": 67.70187415299125
+  },
+  "NEW, calibrated": {
+   "high": 20.362921124943416,
+   "right": 90.72911422315198,
+   "right REJECT": 88.2613584428676,
+   "right APPROVE": 96.50695327562867,
+   "stop defects": 5.037489186648102,
+   "stop clean": 32.8289839031339,
+   "clean per defect": 6.5169338705773,
+   "pass clean": 115.27495000000002,
+   "pass defects": 0.08514999999999998,
+   "verdicts": 67.70187415299125
+  },
+  "NO LABELS, with weights": {
+   "high": 33.91533333333332,
+   "right": 89.77846794959997,
+   "right REJECT": 87.1864406779661,
+   "right APPROVE": 96.60665809401344,
+   "stop defects": 8.57333333333333,
+   "stop clean": 61.74,
+   "clean per defect": 7.201399688958012,
+   "pass clean": 176.7005333333333,
+   "pass defects": 0.12666666666666665,
+   "verdicts": 75.50241666666675
+  },
+  "LEARNED": {
+   "high": 22.151879458276742,
+   "right": 85.19468066881751,
+   "right REJECT": 80.73654352155997,
+   "right APPROVE": 96.45901465349688,
+   "stop defects": 5.125372519981434,
+   "stop clean": 59.92190056980058,
+   "clean per defect": 11.691228361683576,
+   "pass clean": 118.75231666666664,
+   "pass defects": 0.08896666666666667,
+   "verdicts": 67.70187415299125
+  }
+ },
+ "1000, every REJECT": {
+  "labels": [
+   16.7425,
+   310.0391666666667
+  ],
+  "slope": 0.35650877301053463,
+  "calibrated": 1.0,
+  "omega": 0.2481526147976693,
+  "NO LABELS": {
+   "high": 33.98333333333333,
+   "right": 89.79892103972534,
+   "right REJECT": 87.1864406779661,
+   "right APPROVE": 96.63120567375887,
+   "stop defects": 8.57333333333333,
+   "stop clean": 61.74,
+   "clean per defect": 7.201399688958012,
+   "pass clean": 178.0333333333333,
+   "pass defects": 0.12666666666666665,
+   "verdicts": 76.10000000000008
+  },
+  "TODAY": {
+   "high": 32.134818684943426,
+   "right": 90.28772590421615,
+   "right REJECT": 92.5033458129969,
+   "right APPROVE": 88.96840483819543,
+   "stop defects": 4.437737577600193,
+   "stop clean": 17.622508691743985,
+   "clean per defect": 3.971056959450441,
+   "pass clean": 351.2212801735302,
+   "pass defects": 0.8887656338205605,
+   "verdicts": 74.24810308109278
+  },
+  "NEW": {
+   "high": 33.90616054941289,
+   "right": 89.79136409020096,
+   "right REJECT": 87.18841624398306,
+   "right APPROVE": 96.63109185256512,
+   "stop defects": 8.565271627172564,
+   "stop clean": 61.671037037037046,
+   "clean per defect": 7.200126244845658,
+   "pass clean": 177.01984999999996,
+   "pass defects": 0.12595,
+   "verdicts": 74.24810308109278
+  },
+  "LOWER": {
+   "high": 20.070867185555258,
+   "right": 94.2915641077131,
+   "right REJECT": 92.5879255358892,
+   "right APPROVE": 96.81041003133505,
+   "stop defects": 4.4341871730300495,
+   "stop clean": 17.393842025077316,
+   "clean per defect": 3.9226675253745413,
+   "pass clean": 153.65746666666664,
+   "pass defects": 0.10331666666666667,
+   "verdicts": 74.24810308109278
+  },
+  "NEW, calibrated": {
+   "high": 0.4814348037808305,
+   "right": 97.6026522021202,
+   "right REJECT": 100.0,
+   "right APPROVE": 97.59840471649038,
+   "stop defects": 0.00034058817899886126,
+   "stop clean": 0.0,
+   "clean per defect": 0.0,
+   "pass clean": 9.193216666666666,
+   "pass defects": 0.0046166666666666665,
+   "verdicts": 74.24810308109278
+  },
+  "NO LABELS, with weights": {
+   "high": 33.966666666666654,
+   "right": 89.84298331697744,
+   "right REJECT": 87.24559023066486,
+   "right APPROVE": 96.63120567375887,
+   "stop defects": 8.57333333333333,
+   "stop clean": 61.41333333333334,
+   "clean per defect": 7.163297045101093,
+   "pass clean": 178.0333333333333,
+   "pass defects": 0.12666666666666665,
+   "verdicts": 74.99721570153059
+  },
+  "LEARNED": {
+   "high": 31.301283234019174,
+   "right": 90.29389399912112,
+   "right REJECT": 92.42349294851869,
+   "right APPROVE": 89.04985950782454,
+   "stop defects": 4.267161106778084,
+   "stop clean": 17.14043241616771,
+   "clean per defect": 4.016823360369812,
+   "pass clean": 344.86679684019686,
+   "pass defects": 0.8654495489445945,
+   "verdicts": 74.16308026012072
+  }
+ },
+ "1000, stops, defects found later": {
+  "labels": [
+   20.0,
+   61.755833333333335
+  ],
+  "slope": -0.5656416923782998,
+  "calibrated": 1.0,
+  "omega": 0.22646276246669161,
+  "NO LABELS": {
+   "high": 33.98333333333333,
+   "right": 89.79892103972534,
+   "right REJECT": 87.1864406779661,
+   "right APPROVE": 96.63120567375887,
+   "stop defects": 8.57333333333333,
+   "stop clean": 61.74,
+   "clean per defect": 7.201399688958012,
+   "pass clean": 178.0333333333333,
+   "pass defects": 0.12666666666666665,
+   "verdicts": 76.10000000000008
+  },
+  "TODAY": {
+   "high": 65.86506196027331,
+   "right": 27.858928775592464,
+   "right REJECT": 29.75699732767862,
+   "right APPROVE": 6.894720633835796,
+   "stop defects": 7.188912346997023,
+   "stop clean": 831.5210166666666,
+   "clean per defect": 115.66715193210173,
+   "pass clean": 7.389588707588707,
+   "pass defects": 2.036487837637701,
+   "verdicts": 32.73923163907284
+  },
+  "NEW": {
+   "high": 2.4931282445613276,
+   "right": 74.07122405966008,
+   "right REJECT": 74.07122405966008,
+   "right APPROVE": NaN,
+   "stop defects": 0.7386762432494764,
+   "stop clean": 12.670177674177674,
+   "clean per defect": 17.152545232050354,
+   "pass clean": 0.0,
+   "pass defects": 0.0,
+   "verdicts": 32.73923163907284
+  },
+  "LOWER": {
+   "high": 0.0,
+   "right": NaN,
+   "right REJECT": NaN,
+   "right APPROVE": NaN,
+   "stop defects": 0.0,
+   "stop clean": 0.0,
+   "clean per defect": NaN,
+   "pass clean": 0.0,
+   "pass defects": 0.0,
+   "verdicts": 32.73923163907284
+  },
+  "NEW, calibrated": {
+   "high": 20.24568764538034,
+   "right": 10.907240109418217,
+   "right REJECT": 10.91615024067899,
+   "right APPROVE": 0.0,
+   "stop defects": 0.8832983053137811,
+   "stop clean": 353.2099666666666,
+   "clean per defect": 399.8761964579939,
+   "pass clean": 0.0,
+   "pass defects": 0.006610086171688454,
+   "verdicts": 32.73923163907284
+  },
+  "NO LABELS, with weights": {
+   "high": 33.94833333333332,
+   "right": 89.78840394717464,
+   "right REJECT": 87.1864406779661,
+   "right APPROVE": 96.61861541199502,
+   "stop defects": 8.57333333333333,
+   "stop clean": 61.74,
+   "clean per defect": 7.201399688958012,
+   "pass clean": 177.34733333333332,
+   "pass defects": 0.12666666666666665,
+   "verdicts": 75.39053504727539
+  },
+  "LEARNED": {
+   "high": 49.18048981085687,
+   "right": 25.285222936708212,
+   "right REJECT": 25.511218354136663,
+   "right APPROVE": 5.417139604344321,
+   "stop defects": 4.962173144430639,
+   "stop clean": 709.9498388888887,
+   "clean per defect": 143.07236330229838,
+   "pass clean": 0.5872871276871277,
+   "pass defects": 0.20926510610443608,
+   "verdicts": 33.34439690274591
+  }
+ },
+ "1000, every REJECT, defects found later": {
+  "labels": [
+   20.0,
+   310.0325
+  ],
+  "slope": 0.1879097902914696,
+  "calibrated": 1.0,
+  "omega": 0.24751016124082761,
+  "NO LABELS": {
+   "high": 33.98333333333333,
+   "right": 89.79892103972534,
+   "right REJECT": 87.1864406779661,
+   "right APPROVE": 96.63120567375887,
+   "stop defects": 8.57333333333333,
+   "stop clean": 61.74,
+   "clean per defect": 7.201399688958012,
+   "pass clean": 178.0333333333333,
+   "pass defects": 0.12666666666666665,
+   "verdicts": 76.10000000000008
+  },
+  "TODAY": {
+   "high": 14.481250530507284,
+   "right": 87.70821699352562,
+   "right REJECT": 83.12790660803091,
+   "right APPROVE": 91.33254393723753,
+   "stop defects": 2.127065586686294,
+   "stop clean": 21.154320901320904,
+   "clean per defect": 9.945307297400607,
+   "pass clean": 144.71822037037037,
+   "pass defects": 0.28028072201271514,
+   "verdicts": 69.10148477123053
+  },
+  "NEW": {
+   "high": 29.91285344103185,
+   "right": 89.6343086042079,
+   "right REJECT": 87.17734342595391,
+   "right APPROVE": 96.63492116113343,
+   "stop defects": 7.721071746263566,
+   "stop clean": 55.64780626780627,
+   "clean per defect": 7.207264495986032,
+   "pass clean": 147.18619999999996,
+   "pass defects": 0.1046001144796595,
+   "verdicts": 69.10148477123053
+  },
+  "LOWER": {
+   "high": 9.789507278027486,
+   "right": 94.67802725216464,
+   "right REJECT": 92.94619978441499,
+   "right APPROVE": 97.04860135125081,
+   "stop defects": 2.1031382807507355,
+   "stop clean": 7.820876456876457,
+   "clean per defect": 3.718669632167372,
+   "pass clean": 78.60906666666666,
+   "pass defects": 0.048788240183868826,
+   "verdicts": 69.10148477123053
+  },
+  "NEW, calibrated": {
+   "high": 0.08182450375990413,
+   "right": 80.05558981194419,
+   "right REJECT": 1.9667779302334008,
+   "right APPROVE": 97.7107616043935,
+   "stop defects": 0.00011870230494174888,
+   "stop clean": 0.28991666666666666,
+   "clean per defect": 2442.3844744121716,
+   "pass clean": 1.2780833333333332,
+   "pass defects": 0.0006110991990199041,
+   "verdicts": 69.10148477123053
+  },
+  "NO LABELS, with weights": {
+   "high": 33.966666666666654,
+   "right": 89.84298331697744,
+   "right REJECT": 87.24559023066486,
+   "right APPROVE": 96.63120567375887,
+   "stop defects": 8.57333333333333,
+   "stop clean": 61.41333333333334,
+   "clean per defect": 7.163297045101093,
+   "pass clean": 178.0333333333333,
+   "pass defects": 0.12666666666666665,
+   "verdicts": 74.99139360091934
+  },
+  "LEARNED": {
+   "high": 2.573055230909285,
+   "right": 92.7824046054217,
+   "right REJECT": 52.12790394825587,
+   "right APPROVE": 95.53377810264172,
+   "stop defects": 0.03400794619622853,
+   "stop clean": 1.5303425925925924,
+   "clean per defect": 44.99955933129261,
+   "pass clean": 45.12552393162393,
+   "pass defects": 0.04305360485694426,
+   "verdicts": 66.56518936388353
+  }
+ },
+ "1000, the examples of the policy": {
+  "labels": [
+   11.32,
+   61.755833333333335
+  ],
+  "slope": -1.3032867017446312,
+  "calibrated": 0.77,
+  "omega": 0.140906167261628,
+  "NO LABELS": {
+   "high": 33.98333333333333,
+   "right": 89.79892103972534,
+   "right REJECT": 87.1864406779661,
+   "right APPROVE": 96.63120567375887,
+   "stop defects": 8.57333333333333,
+   "stop clean": 61.74,
+   "clean per defect": 7.201399688958012,
+   "pass clean": 178.0333333333333,
+   "pass defects": 0.12666666666666665,
+   "verdicts": 76.10000000000008
+  },
+  "TODAY": {
+   "high": 74.12366371205282,
+   "right": 33.82374283986727,
+   "right REJECT": 38.10602407492352,
+   "right APPROVE": 19.836342006745472,
+   "stop defects": 8.650008548280695,
+   "stop clean": 688.4420051152558,
+   "clean per defect": 79.58859245891647,
+   "pass clean": 67.54897012432012,
+   "pass defects": 5.571069686753171,
+   "verdicts": 40.30214125810234
+  },
+  "NEW": {
+   "high": 8.16818601306101,
+   "right": 88.200427714062,
+   "right REJECT": 85.5442943384519,
+   "right APPROVE": 96.77036845395943,
+   "stop defects": 2.1336666666666657,
+   "stop clean": 17.667329189329187,
+   "clean per defect": 8.2802667658159,
+   "pass clean": 36.656083333333335,
+   "pass defects": 0.024966666666666665,
+   "verdicts": 40.31242681380061
+  },
+  "LOWER": {
+   "high": 8.15013376438376,
+   "right": 88.26031009169854,
+   "right REJECT": 85.61507834927178,
+   "right APPROVE": 96.77036845395943,
+   "stop defects": 2.129249999999999,
+   "stop clean": 17.52992178192178,
+   "clean per defect": 8.232909137922643,
+   "pass clean": 36.656083333333335,
+   "pass defects": 0.024966666666666665,
+   "verdicts": 40.31242681380061
+  },
+  "NEW, calibrated": {
+   "high": 48.74646037364575,
+   "right": 30.813932938160097,
+   "right REJECT": 30.65402572631391,
+   "right APPROVE": 31.754701957373854,
+   "stop defects": 5.108742505916657,
+   "stop clean": 566.2964384485884,
+   "clean per defect": 110.84849897851298,
+   "pass clean": 44.077368751618764,
+   "pass defects": 1.9332333333333334,
+   "verdicts": 40.31242681380061
+  },
+  "NO LABELS, with weights": {
+   "high": 33.89679166666666,
+   "right": 89.77287673489255,
+   "right REJECT": 87.1864406779661,
+   "right APPROVE": 96.59990247088668,
+   "stop defects": 8.57333333333333,
+   "stop clean": 61.74,
+   "clean per defect": 7.201399688958012,
+   "pass clean": 176.33711666666665,
+   "pass defects": 0.12666666666666665,
+   "verdicts": 74.90072071555797
+  },
+  "LEARNED": {
+   "high": 74.12366371205282,
+   "right": 33.82374283986727,
+   "right REJECT": 38.10602407492352,
+   "right APPROVE": 19.836342006745472,
+   "stop defects": 8.650008548280695,
+   "stop clean": 688.4420051152558,
+   "clean per defect": 79.58859245891647,
+   "pass clean": 67.54897012432012,
+   "pass defects": 5.571069686753171,
+   "verdicts": 40.30214125810234
+  }
+ },
+ "1000, as in this repository's log": {
+  "labels": [
+   4.726666666666667,
+   405.85333333333335
+  ],
+  "slope": 0.6833022847751925,
+  "calibrated": 0.010833333333333334,
+  "omega": 0.7861598572296744,
+  "NO LABELS": {
+   "high": 33.98333333333333,
+   "right": 89.79892103972534,
+   "right REJECT": 87.1864406779661,
+   "right APPROVE": 96.63120567375887,
+   "stop defects": 8.57333333333333,
+   "stop clean": 61.74,
+   "clean per defect": 7.201399688958012,
+   "pass clean": 178.0333333333333,
+   "pass defects": 0.12666666666666665,
+   "verdicts": 76.10000000000008
+  },
+  "TODAY": {
+   "high": 34.31045295506775,
+   "right": 89.64236705037504,
+   "right REJECT": 87.0027392479247,
+   "right APPROVE": 96.58532879990524,
+   "stop defects": 8.65129767110394,
+   "stop clean": 63.32806828509429,
+   "clean per defect": 7.320065808926603,
+   "pass clean": 178.91777673861742,
+   "pass defects": 0.12909075533720707,
+   "verdicts": 76.28122091639075
+  },
+  "NEW": {
+   "high": 33.98333333333333,
+   "right": 89.79892103972534,
+   "right REJECT": 87.1864406779661,
+   "right APPROVE": 96.63120567375887,
+   "stop defects": 8.57333333333333,
+   "stop clean": 61.74,
+   "clean per defect": 7.201399688958012,
+   "pass clean": 178.0333333333333,
+   "pass defects": 0.12666666666666665,
+   "verdicts": 76.28122091639075
+  },
+  "LOWER": {
+   "high": 33.97684451033878,
+   "right": 89.79846184772063,
+   "right REJECT": 87.1864406779661,
+   "right APPROVE": 96.63426433731424,
+   "stop defects": 8.57333333333333,
+   "stop clean": 61.74,
+   "clean per defect": 7.201399688958012,
+   "pass clean": 177.91606825831502,
+   "pass defects": 0.12646430226513805,
+   "verdicts": 76.28122091639075
+  },
+  "NEW, calibrated": {
+   "high": 33.826319047089186,
+   "right": 89.78874459754047,
+   "right REJECT": 87.19287452733286,
+   "right APPROVE": 96.63681096235116,
+   "stop defects": 8.55481520706733,
+   "stop clean": 61.57116650838597,
+   "clean per defect": 7.197252660410549,
+   "pass clean": 176.1097082861267,
+   "pass defects": 0.12508231392114727,
+   "verdicts": 76.28122091639075
+  },
+  "NO LABELS, with weights": {
+   "high": 33.98333333333333,
+   "right": 89.79892103972534,
+   "right REJECT": 87.1864406779661,
+   "right APPROVE": 96.63120567375887,
+   "stop defects": 8.57333333333333,
+   "stop clean": 61.74,
+   "clean per defect": 7.201399688958012,
+   "pass clean": 178.0333333333333,
+   "pass defects": 0.12666666666666665,
+   "verdicts": 76.31065033521413
+  },
+  "LEARNED": {
+   "high": 34.31045295506775,
+   "right": 89.64236705037504,
+   "right REJECT": 87.0027392479247,
+   "right APPROVE": 96.58532879990524,
+   "stop defects": 8.65129767110394,
+   "stop clean": 63.32806828509429,
+   "clean per defect": 7.320065808926603,
+   "pass clean": 178.91777673861742,
+   "pass defects": 0.12909075533720707,
+   "verdicts": 76.28122091639075
+  }
+ },
+ "1000, every review gets its true label": {
+  "labels": [
+   20.0,
+   980.0
+  ],
+  "slope": 0.5600046831606039,
+  "calibrated": 1.0,
+  "omega": 0.6857195271355402,
+  "NO LABELS": {
+   "high": 33.98741247082361,
+   "right": 89.79705495450638,
+   "right REJECT": 87.18271569997516,
+   "right APPROVE": 96.63229078813534,
+   "stop defects": 8.57333333333333,
+   "stop clean": 61.76058686228744,
+   "clean per defect": 7.203800955943327,
+   "pass clean": 178.0926975658553,
+   "pass defects": 0.12666666666666665,
+   "verdicts": 76.0947260197844
+  },
+  "TODAY": {
+   "high": 52.65881923602631,
+   "right": 86.68434577986778,
+   "right REJECT": 83.88481818537183,
+   "right APPROVE": 91.83252556021766,
+   "stop defects": 11.44527709680036,
+   "stop clean": 107.73932090287542,
+   "clean per defect": 9.413430534853106,
+   "pass clean": 333.8617000797728,
+   "pass defects": 0.6059848632704017,
+   "verdicts": 76.66238936493106
+  },
+  "NEW": {
+   "high": 33.98741247082361,
+   "right": 89.79705495450638,
+   "right REJECT": 87.18271569997516,
+   "right APPROVE": 96.63229078813534,
+   "stop defects": 8.57333333333333,
+   "stop clean": 61.76058686228744,
+   "clean per defect": 7.203800955943327,
+   "pass clean": 178.0926975658553,
+   "pass defects": 0.12666666666666665,
+   "verdicts": 76.66238936493106
+  },
+  "LOWER": {
+   "high": 33.94784762070301,
+   "right": 89.79393711376954,
+   "right REJECT": 87.18240168150322,
+   "right APPROVE": 96.65008428114011,
+   "stop defects": 8.573092416106672,
+   "stop clean": 61.76058686228744,
+   "clean per defect": 7.20400339395093,
+   "pass clean": 177.3874069134156,
+   "pass defects": 0.1254753306295711,
+   "verdicts": 76.66238936493106
+  },
+  "NEW, calibrated": {
+   "high": 6.869795445823618,
+   "right": 93.90143414086157,
+   "right REJECT": 93.37726825928408,
+   "right APPROVE": 97.80718425041916,
+   "stop defects": 2.262319427009156,
+   "stop clean": 7.8622347050156325,
+   "clean per defect": 3.4752982320492682,
+   "pass clean": 15.582742421522013,
+   "pass defects": 0.0071298303705438605,
+   "verdicts": 76.66238936493106
+  },
+  "NO LABELS, with weights": {
+   "high": 33.98741247082361,
+   "right": 89.79705495450638,
+   "right REJECT": 87.18271569997516,
+   "right APPROVE": 96.63229078813534,
+   "stop defects": 8.57333333333333,
+   "stop clean": 61.76058686228744,
+   "clean per defect": 7.203800955943327,
+   "pass clean": 178.0926975658553,
+   "pass defects": 0.12666666666666665,
+   "verdicts": 76.4511066021397
+  },
+  "LEARNED": {
+   "high": 15.464244749332165,
+   "right": 94.54373275582745,
+   "right REJECT": 92.88782373153992,
+   "right APPROVE": 97.14839334246314,
+   "stop defects": 3.5126183585858572,
+   "stop clean": 13.17864534228322,
+   "clean per defect": 3.7518010774130337,
+   "pass clean": 114.44299530820037,
+   "pass defects": 0.06855626256571178,
+   "verdicts": 76.54394711336255
+  }
+ },
+ "older, random": [
+  74.05952380952392,
+  75.24602473478433
+ ],
+ "older, every REJECT": [
+  74.05952380952392,
+  70.04275932774901
+ ],
+ "older, every REJECT, defects found later": [
+  74.05952380952392,
+  63.08884575643127
+ ]
+}

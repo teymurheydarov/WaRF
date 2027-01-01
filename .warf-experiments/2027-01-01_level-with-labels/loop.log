@@ -1,0 +1,71 @@
+1,000 reviews with 20 defects, 60 histories in each of three projects; measured after 250, 500, 750 and 1,000 reviews on changes that the history does not hold
+
+stops
+  without labels: right verdicts 76.6%, REJECT for 84% of the defects and 31% of the clean changes, HIGH 34%, 90% right; of the next 1,000 it stops 70, 8.6 of them defects
+  TODAY  right verdicts 76.1, 76.1, 73.7, 68.9%; at the end HIGH 22%, 90% right; of the next 1,000 it stops 47, 5.5 of them defects | in the history 65 stops, 8.0 defects; labels: 8 defects, 57 clean; calibrated in 33%, after 802 reviews; slope at the end 0.01
+         at the end -7.7 ± 0.9 points against without labels; REJECT for 82% of the defects and 44% of the clean changes; the calibrated histories alone: right verdicts 55.4%, 1 stops, 0.0 defects | in the history right verdicts for 67% of all reviews, 12% of the labelled ones
+  NEW    right verdicts 76.1, 76.1, 73.4, 68.5%; at the end HIGH 30%, 89% right; of the next 1,000 it stops 65, 7.9 of them defects | in the history 69 stops, 8.4 defects; labels: 8 defects, 61 clean; calibrated in 33%, after 802 reviews; slope at the end -0.01
+         at the end -8.1 ± 1.0 points against without labels; REJECT for 80% of the defects and 43% of the clean changes; the calibrated histories alone: right verdicts 54.3%, 56 stops, 7.4 defects | in the history right verdicts for 66% of all reviews, 12% of the labelled ones
+  LOWER  right verdicts 76.1, 76.1, 73.5, 68.2%; at the end HIGH 22%, 90% right; of the next 1,000 it stops 46, 5.5 of them defects | in the history 65 stops, 8.0 defects; labels: 8 defects, 57 clean; calibrated in 33%, after 802 reviews; slope at the end -0.01
+         at the end -8.4 ± 1.0 points against without labels; REJECT for 80% of the defects and 44% of the clean changes; the calibrated histories alone: right verdicts 53.3%, 0 stops, 0.0 defects | in the history right verdicts for 67% of all reviews, 12% of the labelled ones
+
+every REJECT
+  without labels: right verdicts 76.6%, REJECT for 84% of the defects and 31% of the clean changes, HIGH 34%, 90% right; of the next 1,000 it stops 70, 8.6 of them defects
+  TODAY  right verdicts 75.5, 75.0, 74.2, 73.5%; at the end HIGH 20%, 92% right; of the next 1,000 it stops 10, 2.2 of them defects | in the history 48 stops, 6.5 defects; labels: 14 defects, 193 clean; calibrated in 96%, after 632 reviews; slope at the end 0.26
+         at the end -3.0 ± 0.4 points against without labels; REJECT for 59% of the defects and 12% of the clean changes; the calibrated histories alone: right verdicts 73.6%, 8 stops, 2.0 defects | in the history right verdicts for 80% of all reviews, 7% of the labelled ones
+  NEW    right verdicts 75.5, 75.0, 74.2, 73.5%; at the end HIGH 34%, 90% right; of the next 1,000 it stops 70, 8.6 of them defects | in the history 70 stops, 8.5 defects; labels: 14 defects, 193 clean; calibrated in 96%, after 632 reviews; slope at the end 0.26
+         at the end -3.1 ± 0.4 points against without labels; REJECT for 59% of the defects and 12% of the clean changes; the calibrated histories alone: right verdicts 73.5%, 71 stops, 8.6 defects | in the history right verdicts for 80% of all reviews, 7% of the labelled ones
+  LOWER  right verdicts 75.5, 75.0, 74.2, 73.5%; at the end HIGH 13%, 95% right; of the next 1,000 it stops 10, 2.2 of them defects | in the history 47 stops, 6.5 defects; labels: 14 defects, 193 clean; calibrated in 96%, after 632 reviews; slope at the end 0.26
+         at the end -3.1 ± 0.4 points against without labels; REJECT for 59% of the defects and 12% of the clean changes; the calibrated histories alone: right verdicts 73.5%, 8 stops, 2.0 defects | in the history right verdicts for 80% of all reviews, 7% of the labelled ones
+
+stops, defects found later
+  without labels: right verdicts 76.6%, REJECT for 84% of the defects and 31% of the clean changes, HIGH 34%, 90% right; of the next 1,000 it stops 70, 8.6 of them defects
+  TODAY  right verdicts 75.9, 49.8, 38.7, 38.4%; at the end HIGH 0%, never; of the next 1,000 it stops 0, 0.0 of them defects | in the history 41 stops, 4.3 defects; labels: 20 defects, 37 clean; calibrated in 100%, after 466 reviews; slope at the end -0.05
+         at the end -38.1 ± 1.0 points against without labels; REJECT for 60% of the defects and 83% of the clean changes; the calibrated histories alone: right verdicts 38.4%, 0 stops, 0.0 defects | in the history right verdicts for 39% of all reviews, 26% of the labelled ones
+  NEW    right verdicts 75.9, 46.8, 32.6, 32.0%; at the end HIGH 2%, 77% right; of the next 1,000 it stops 8, 0.5 of them defects | in the history 39 stops, 4.6 defects; labels: 20 defects, 35 clean; calibrated in 100%, after 466 reviews; slope at the end -0.43
+         at the end -44.6 ± 0.5 points against without labels; REJECT for 58% of the defects and 94% of the clean changes; the calibrated histories alone: right verdicts 32.0%, 8 stops, 0.5 defects | in the history right verdicts for 35% of all reviews, 26% of the labelled ones
+  LOWER  right verdicts 75.9, 46.8, 32.7, 32.0%; at the end HIGH 0%, never; of the next 1,000 it stops 0, 0.0 of them defects | in the history 33 stops, 4.3 defects; labels: 20 defects, 29 clean; calibrated in 100%, after 466 reviews; slope at the end -0.43
+         at the end -44.5 ± 0.5 points against without labels; REJECT for 58% of the defects and 94% of the clean changes; the calibrated histories alone: right verdicts 32.0%, 0 stops, 0.0 defects | in the history right verdicts for 35% of all reviews, 30% of the labelled ones
+
+every REJECT, defects found later
+  without labels: right verdicts 76.6%, REJECT for 84% of the defects and 31% of the clean changes, HIGH 34%, 90% right; of the next 1,000 it stops 70, 8.6 of them defects
+  TODAY  right verdicts 75.7, 73.6, 75.4, 75.7%; at the end HIGH 3%, 94% right; of the next 1,000 it stops 1, 0.3 of them defects | in the history 35 stops, 4.6 defects; labels: 20 defects, 247 clean; calibrated in 100%, after 465 reviews; slope at the end 0.13
+         at the end -0.9 ± 0.4 points against without labels; REJECT for 71% of the defects and 20% of the clean changes; the calibrated histories alone: right verdicts 75.7%, 1 stops, 0.3 defects | in the history right verdicts for 75% of all reviews, 6% of the labelled ones
+  NEW    right verdicts 75.7, 73.6, 75.3, 75.7%; at the end HIGH 34%, 90% right; of the next 1,000 it stops 70, 8.6 of them defects | in the history 70 stops, 8.4 defects; labels: 20 defects, 247 clean; calibrated in 100%, after 465 reviews; slope at the end 0.13
+         at the end -0.9 ± 0.4 points against without labels; REJECT for 71% of the defects and 20% of the clean changes; the calibrated histories alone: right verdicts 75.7%, 70 stops, 8.6 defects | in the history right verdicts for 75% of all reviews, 6% of the labelled ones
+  LOWER  right verdicts 75.7, 73.6, 75.3, 75.7%; at the end HIGH 2%, 96% right; of the next 1,000 it stops 1, 0.3 of them defects | in the history 34 stops, 4.6 defects; labels: 20 defects, 247 clean; calibrated in 100%, after 465 reviews; slope at the end 0.13
+         at the end -0.9 ± 0.4 points against without labels; REJECT for 71% of the defects and 20% of the clean changes; the calibrated histories alone: right verdicts 75.7%, 1 stops, 0.3 defects | in the history right verdicts for 75% of all reviews, 6% of the labelled ones
+
+the examples of the policy
+  without labels: right verdicts 76.6%, REJECT for 84% of the defects and 31% of the clean changes, HIGH 34%, 90% right; of the next 1,000 it stops 70, 8.6 of them defects
+  TODAY  right verdicts 75.5, 74.2, 60.6, 42.6%; at the end HIGH 13%, 63% right; of the next 1,000 it stops 79, 2.6 of them defects | in the history 79 stops, 7.5 defects; labels: 12 defects, 72 clean; calibrated in 76%, after 765 reviews; slope at the end -0.14
+         at the end -33.9 ± 1.4 points against without labels; REJECT for 64% of the defects and 79% of the clean changes; the calibrated histories alone: right verdicts 32.4%, 81 stops, 0.5 defects | in the history right verdicts for 56% of all reviews, 10% of the labelled ones
+  NEW    right verdicts 75.5, 74.1, 60.5, 41.4%; at the end HIGH 8%, 89% right; of the next 1,000 it stops 19, 2.2 of them defects | in the history 60 stops, 7.4 defects; labels: 13 defects, 53 clean; calibrated in 76%, after 765 reviews; slope at the end -1.02
+         at the end -35.2 ± 1.5 points against without labels; REJECT for 62% of the defects and 79% of the clean changes; the calibrated histories alone: right verdicts 30.8%, 2 stops, 0.0 defects | in the history right verdicts for 55% of all reviews, 14% of the labelled ones
+  LOWER  right verdicts 75.5, 74.1, 60.5, 41.4%; at the end HIGH 8%, 90% right; of the next 1,000 it stops 17, 2.2 of them defects | in the history 60 stops, 7.4 defects; labels: 13 defects, 52 clean; calibrated in 76%, after 765 reviews; slope at the end -1.02
+         at the end -35.2 ± 1.5 points against without labels; REJECT for 62% of the defects and 79% of the clean changes; the calibrated histories alone: right verdicts 30.8%, 0 stops, 0.0 defects | in the history right verdicts for 55% of all reviews, 14% of the labelled ones
+
+as in this repository's log
+  without labels: right verdicts 76.6%, REJECT for 84% of the defects and 31% of the clean changes, HIGH 34%, 90% right; of the next 1,000 it stops 70, 8.6 of them defects
+  TODAY  right verdicts 76.8, 76.8, 76.8, 76.7%; at the end HIGH 34%, 90% right; of the next 1,000 it stops 70, 8.7 of them defects | in the history 70 stops, 8.5 defects; labels: 5 defects, 415 clean; calibrated in 1%, after 984 reviews; slope at the end 0.48
+         at the end +0.2 ± 0.1 points against without labels; REJECT for 83% of the defects and 29% of the clean changes; the calibrated histories alone: right verdicts 74.5%, 112 stops, 14.2 defects | in the history right verdicts for 70% of all reviews, 86% of the labelled ones
+  NEW    right verdicts 76.8, 76.8, 76.8, 76.7%; at the end HIGH 34%, 90% right; of the next 1,000 it stops 70, 8.6 of them defects | in the history 70 stops, 8.5 defects; labels: 5 defects, 415 clean; calibrated in 1%, after 984 reviews; slope at the end 0.48
+         at the end +0.2 ± 0.1 points against without labels; REJECT for 83% of the defects and 29% of the clean changes; the calibrated histories alone: right verdicts 74.5%, 56 stops, 6.8 defects | in the history right verdicts for 70% of all reviews, 86% of the labelled ones
+  LOWER  right verdicts 76.8, 76.8, 76.8, 76.7%; at the end HIGH 34%, 90% right; of the next 1,000 it stops 70, 8.6 of them defects | in the history 70 stops, 8.5 defects; labels: 5 defects, 415 clean; calibrated in 1%, after 984 reviews; slope at the end 0.48
+         at the end +0.2 ± 0.1 points against without labels; REJECT for 83% of the defects and 29% of the clean changes; the calibrated histories alone: right verdicts 74.5%, 56 stops, 6.8 defects | in the history right verdicts for 70% of all reviews, 86% of the labelled ones
+
+every review gets its true label
+  without labels: right verdicts 76.6%, REJECT for 84% of the defects and 31% of the clean changes, HIGH 34%, 90% right; of the next 1,000 it stops 70, 8.6 of them defects
+  TODAY  right verdicts 76.8, 76.4, 76.5, 76.9%; at the end HIGH 52%, 87% right; of the next 1,000 it stops 124, 11.7 of them defects | in the history 103 stops, 10.3 defects; labels: 20 defects, 980 clean; calibrated in 100%, after 465 reviews; slope at the end 0.55
+         at the end +0.4 ± 0.2 points against without labels; REJECT for 84% of the defects and 30% of the clean changes; the calibrated histories alone: right verdicts 76.9%, 124 stops, 11.7 defects | in the history right verdicts for 69% of all reviews, 69% of the labelled ones
+  NEW    right verdicts 76.8, 76.3, 76.6, 77.1%; at the end HIGH 34%, 90% right; of the next 1,000 it stops 70, 8.6 of them defects | in the history 70 stops, 8.5 defects; labels: 20 defects, 980 clean; calibrated in 100%, after 465 reviews; slope at the end 0.56
+         at the end +0.5 ± 0.2 points against without labels; REJECT for 82% of the defects and 28% of the clean changes; the calibrated histories alone: right verdicts 77.1%, 70 stops, 8.6 defects | in the history right verdicts for 70% of all reviews, 70% of the labelled ones
+  LOWER  right verdicts 76.8, 76.3, 76.6, 77.1%; at the end HIGH 34%, 90% right; of the next 1,000 it stops 70, 8.6 of them defects | in the history 70 stops, 8.5 defects; labels: 20 defects, 980 clean; calibrated in 100%, after 465 reviews; slope at the end 0.56
+         at the end +0.5 ± 0.2 points against without labels; REJECT for 82% of the defects and 28% of the clean changes; the calibrated histories alone: right verdicts 77.1%, 70 stops, 8.6 defects | in the history right verdicts for 70% of all reviews, 70% of the labelled ones
+
+Does WaRF repair itself within 1,000 reviews (right verdicts at most 0.2 points fewer than without labels)?
+  TODAY  stops: NO; every REJECT: NO; stops, defects found later: NO; every REJECT, defects found later: NO; the examples of the policy: NO; as in this repository's log: yes; every review gets its true label: yes
+  NEW    stops: NO; every REJECT: NO; stops, defects found later: NO; every REJECT, defects found later: NO; the examples of the policy: NO; as in this repository's log: yes; every review gets its true label: yes
+  LOWER  stops: NO; every REJECT: NO; stops, defects found later: NO; every REJECT, defects found later: NO; the examples of the policy: NO; as in this repository's log: yes; every review gets its true label: yes
+
+WaRF's own code on 18 of these histories: 18720 reviews, 5011 of them calibrated, 137 with an early stop; different verdict, level, seats, order of the seats or calibration: 0
