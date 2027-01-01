@@ -1,0 +1,24 @@
+87,432 pairs of equal size, type and project; 4,000 of 4,200 defects and 4,007 of 4,200 clean changes have a partner
+  size of the change               51.4   minus panel -23.63 [-25.84, -21.42]   minus LOCATE -22.84 [-25.06, -20.54]   minus BOUNDARY -21.90 [-24.04, -19.64]
+  BOUNDARY, 1.16                   73.3   minus panel -1.74 [-2.51, -0.89]   minus LOCATE -0.95 [-2.25, +0.46]   minus BOUNDARY +0.00 [+0.00, +0.00]
+  LOCATE, 1.16                     74.3   minus panel -0.79 [-1.82, +0.19]   minus LOCATE +0.00 [+0.00, +0.00]   minus BOUNDARY +0.95 [-0.46, +2.25]
+  CHECKLIST, 1.16                  72.5   minus panel -2.60 [-3.66, -1.52]   minus LOCATE -1.81 [-3.33, -0.27]   minus BOUNDARY -0.86 [-2.20, +0.47]
+  panel, 1.16 (mean of three)      75.1   minus panel +0.00 [+0.00, +0.00]   minus LOCATE +0.79 [-0.19, +1.82]   minus BOUNDARY +1.74 [+0.89, +2.51]
+  BOUNDARY, old                    69.6   minus panel -5.49 [-7.24, -3.78]   minus LOCATE -4.70 [-6.53, -2.91]   minus BOUNDARY -3.75 [-5.57, -1.94]
+  LOCATE, old                      70.7   minus panel -4.40 [-6.06, -2.89]   minus LOCATE -3.61 [-5.31, -2.05]   minus BOUNDARY -2.66 [-4.52, -0.88]
+  CHECKLIST, old                   68.6   minus panel -6.49 [-8.26, -4.58]   minus LOCATE -5.70 [-7.73, -3.66]   minus BOUNDARY -4.75 [-6.84, -2.80]
+  panel, old                       71.0   minus panel -4.06 [-5.51, -2.50]   minus LOCATE -3.27 [-4.80, -1.49]   minus BOUNDARY -2.32 [-3.97, -0.67]
+  BOUNDARY + LOCATE, 1.16          75.1   minus panel +0.01 [-0.55, +0.56]   minus LOCATE +0.80 [-0.03, +1.72]   minus BOUNDARY +1.74 [+0.97, +2.49]
+  panel + old B, L                 75.1   minus panel +0.03 [-0.62, +0.66]   minus LOCATE +0.82 [-0.18, +1.87]   minus BOUNDARY +1.77 [+0.82, +2.70]
+  L, C + old B, L                  74.9   minus panel -0.16 [-0.98, +0.65]   minus LOCATE +0.64 [-0.35, +1.61]   minus BOUNDARY +1.58 [+0.31, +2.76]
+  all six                          74.7   minus panel -0.41 [-1.34, +0.51]   minus LOCATE +0.38 [-0.81, +1.63]   minus BOUNDARY +1.33 [+0.20, +2.51]
+  panel + other form of B, L       75.2   minus panel +0.10 [-0.31, +0.49]   minus LOCATE +0.89 [-0.01, +1.90]   minus BOUNDARY +1.84 [+1.00, +2.65]
+
+within-class correlation after size and file type are taken out (mean over projects and classes)
+  Bnew - Lnew: 0.790
+  Bnew - Cnew: 0.831
+  Lnew - Cnew: 0.804
+  Bnew - Bold: 0.707
+  Lnew - Lold: 0.705
+  Cnew - Cold: 0.705
+  Lnew - Bold: 0.585

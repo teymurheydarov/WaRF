@@ -1,0 +1,60 @@
+Haiku as it is: 72.65% right; its REJECT is right in 78.7%, its APPROVE in 68.7% of the cases (half of the set are defects)
+  by project, REJECT / APPROVE right: blender 80/64, krita 76/70, cataclysm 80/71, rdb 79/70, ddb 78/70, pp 82/71
+
+controls
+  a column of noise beside the verdict: -0.01 [-0.04, +0.01]  0 : 1  p 1
+  random order 0%, perfect order 100%
+  420 defects asked twice, second minus first: thinking +0.057 (z +1.3), length +0.014 (z +1.3), hedging words +0.108 (z +3.4); clean minus defects in the set: [-0.655, -0.114, 0.123]
+
+1. share of the changes decided alone at 85, 90 and 95% right; difference to WaRF with its 95% interval; last: unread at a loss of 5% of the defects, 2% defects
+  no labels of the project
+    WaRF, level repaired                 right 76.24%   alone  64 /  42 /  17%   at 90%: +0 [+0, +0]   unread 44.4%
+    WaRF today                           right 76.24%   alone  60 /   2 /   0%   at 90%: -40 [-44, -33]   unread 40.1%
+    Haiku as it is                       right 72.65%   alone   0 /   0 /   0%   at 90%: -42 [-46, -36]   unread 10.9%
+    BOUNDARY (Haiku's question to Jev)   right 73.61%   alone  55 /  38 /  15%   at 90%: -4 [-8, +0]   unread 41.6%
+  weights from the other projects
+    WaRF, three seats                    right 76.48%   alone  66 /  42 /  18%   at 90%: +0 [+0, +0]   unread 43.5%
+    Haiku, verdict and its text          right 74.98%   alone  38 /  12 /   0%   at 90%: -30 [-37, -24]   unread 37.6%
+    Haiku, verdict and size              right 76.96%   alone  64 /  30 /   0%   at 90%: -12 [-18, -4]   unread 38.0%
+    Haiku, verdict, text and size        right 77.65%   alone  67 /  40 /   8%   at 90%: -2 [-10, +5]   unread 41.8%
+    WaRF, three seats and size           right 78.68%   alone  74 /  50 /  15%   at 90%: +8 [+4, +12]   unread 47.1%
+    size alone                           right 73.02%   alone  38 /  17 /   0%   at 90%: -25 [-38, -19]   unread 26.0%
+  labels of the project
+    WaRF                                 right 76.76%   alone  67 /  45 /  18%   at 90%: +0 [+0, +0]   unread 45.1%
+    WaRF, two seats                      right 77.30%   alone  68 /  44 /  18%   at 90%: -1 [-2, +3]   unread 45.0%
+    Haiku, verdict                       right 72.65%   alone   0 /   0 /   0%   at 90%: -45 [-48, -38]   unread 9.0%
+    Haiku, verdict and its text          right 75.04%   alone  38 /  10 /   3%   at 90%: -35 [-39, -26]   unread 37.8%
+    Haiku, verdict and size              right 77.57%   alone  69 /  35 /   3%   at 90%: -10 [-16, +0]   unread 39.6%
+    Haiku, verdict, text and size        right 77.71%   alone  71 /  44 /  11%   at 90%: -1 [-9, +6]   unread 43.1%
+    WaRF, three seats and size           right 79.30%   alone  76 /  56 /  18%   at 90%: +11 [+7, +15]   unread 49.6%
+
+   control on the size-matched changes, which Haiku read in one run (weights from the other projects)
+    Haiku, verdict                       right 72.51%   alone   0 /   0 /   0%
+    Haiku, verdict and its text          right 72.95%   alone  11 /   4 /   0%
+    the same with the hedging words      right 73.08%   alone  19 /   5 /   0%
+    WaRF of that time, three seats       right 71.62%   alone  42 /  26 /  12%
+
+   a Haiku that says how sure it is, estimated
+    WaRF       strength 1.46, at Haiku's 706 false alarms 1.44 (2870 defects); alone at 85/90/95%: measured 67/45/18, formula 68/46/21
+    BOUNDARY   strength 1.37, at Haiku's 706 false alarms 1.36 (2748 defects); alone at 85/90/95%: measured 63/40/13, formula 61/38/16
+    LOCATE     strength 1.42, at Haiku's 706 false alarms 1.39 (2794 defects); alone at 85/90/95%: measured 63/39/12, formula 65/42/18
+    CHECKLIST  strength 1.34, at Haiku's 706 false alarms 1.34 (2712 defects); alone at 85/90/95%: measured 59/36/9, formula 58/36/14
+    Haiku      strength 1.27 [1.21, 1.33] (2609 defects); formula 52/30/10, at 90% between 26 and 35; largest miss of the formula on WaRF, BOUNDARY, LOCATE at 90%: 3.5 points, usable
+    WaRF with noise 2.20 until it finds as many defects as Haiku: right 73.50%, alone 51/29/5% (at 90% between 26 and 32 over ten draws); with the size told as well: right 77.39%, at 90% 42%
+    BOUNDARY with noise 0.50 until it finds as many defects as Haiku: right 73.74%, alone 53/32/1% (at 90% between 30 and 34 over ten draws); with the size told as well: right 77.61%, at 90% 44%
+
+   how many reviews would a test need? Half width of the 95% interval of WaRF minus BOUNDARY at 90% right, no labels
+     1200 reviews: 10.0 points
+     2400 reviews: 7.5 points
+     4200 reviews: 5.0 points
+     8400 reviews: 4.0 points
+
+2. reading in company: what the same idea would cost with Haiku
+   per 1,000 changes, three readings each: Jev $0.11; Haiku $0.79 to read and $2.41 to write (1607 tokens per judged change as today), $3.20
+   420 defects asked twice: 66 verdicts changed (16%), correlation of the two readings 0.86; by the formula of equal readers three identical readings give +1.00 points at the best threshold, any number +1.55
+
+3. two seats instead of three, with labels, against Haiku as it is
+   three seats              76.76%, over Haiku +4.11 [+3.08, +5.13]  1143 : 798  p 4.9e-15; $0.25 per 1,000 changes, Haiku $1.23: 4.8 times
+   two seats                77.30%, over Haiku +4.64 [+3.61, +5.67]  1175 : 785  p 1.2e-18; $0.18 per 1,000 changes, Haiku $1.23: 6.8 times
+   three seats, no labels   76.24%, over Haiku +3.58 [+2.50, +4.67]  1237 : 936  p 1.2e-10; $0.25 per 1,000 changes, Haiku $1.23: 4.8 times
+   two seats, no labels     75.63%, over Haiku +2.98 [+1.87, +4.09]  1259 : 1009  p 1.7e-07; $0.18 per 1,000 changes, Haiku $1.23: 6.8 times

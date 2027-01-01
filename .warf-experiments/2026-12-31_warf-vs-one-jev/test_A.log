@@ -1,0 +1,30 @@
+Within-class correlation of the answers (mean of defects and clean changes, within projects)
+  BOUNDARY - LOCATE, both 1.16             0.816
+  BOUNDARY - CHECKLIST, both 1.16          0.857
+  LOCATE - CHECKLIST, both 1.16            0.832
+  BOUNDARY 1.16 - BOUNDARY 1.13            0.763
+  LOCATE 1.16 - LOCATE 1.14                0.752
+  CHECKLIST 1.16 - CHECKLIST 1.14          0.756
+  LOCATE 1.16 - BOUNDARY 1.13              0.656
+
+Controls: a fourth seat (WaRF's rule with labels), against the panel
+  copy of LOCATE             +0.23 [-0.07, +0.52]  90 : 71  p 0.16
+  noise                      +0.01 [-0.13, +0.15]  18 : 17  p 1
+  planted, d 0.6, draw 1     +1.05 [+0.63, +1.46]  204 : 116  p 9.9e-07
+  planted, d 0.6, draw 2     +1.37 [+0.94, +1.79]  224 : 109  p 2.8e-10
+  planted, d 0.6, draw 3     +1.38 [+0.95, +1.81]  228 : 112  p 3e-10
+
+Arms                 with labels                                                      without labels              riskiest tenth   AUC
+  NOW        76.76%                                                       | 76.24%  +0.00 p 1 | 52.7% | 85.07
+  MIX5       77.61%  +0.85 [+0.32, +1.37]  288 : 217  p 0.0018            | 77.12%  +0.88 p 5.5e-05 | 54.0% | 85.76
+  SAME5      77.25%  +0.49 [+0.16, +0.82]  122 : 81  p 0.0049             | 76.57%  +0.33 p 0.074 | 53.4% | 85.24
+  MIX3       77.57%  +0.81 [+0.32, +1.30]  251 : 183  p 0.0013            | 76.42%  +0.18 p 0.37 | 53.5% | 85.49
+  PAIR       77.37%  +0.61 [-0.07, +1.28]  442 : 391  p 0.083             | 72.50%  -3.74 p 2.5e-17 | 52.8% | 85.02
+  BOUNDARY   75.39%  -1.37 [-1.95, -0.79]  254 : 369  p 4.7e-06           | 73.67%  -2.57 p 7.4e-09 | 49.8% | 83.77
+  LOCATE     76.17%  -0.60 [-1.19, +0.00]  304 : 354  p 0.056             | 74.05%  -2.19 p 2e-09 | 50.8% | 84.03
+  CHECKLIST  74.82%  -1.94 [-2.51, -1.37]  214 : 377  p 2e-11             | 74.40%  -1.83 p 1.8e-10 | 47.6% | 83.46
+
+  MIX5 against SAME5: with labels +0.36 [-0.16, +0.87]  258 : 228  p 0.19; without +0.55 [+0.12, +0.98]  194 : 148  p 0.015
+  against one Jev, with labels: panel over LOCATE +0.60 [-0.00, +1.19]  354 : 304  p 0.056; MIX5 over LOCATE +1.44 [+0.78, +2.10]  462 : 341  p 2.2e-05; MIX3 over LOCATE +1.40 [+0.77, +2.04]  429 : 311  p 1.6e-05
+  per project, MIX5 minus the panel: blender +1.90, krita +0.80, cataclysm +0.25, rdb +1.25, ddb +0.37, pp -0.12
+  RULE A does not pass

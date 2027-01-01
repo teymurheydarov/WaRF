@@ -1,0 +1,45 @@
+  caught  HIGH measured from τ   <- FAIL  SECURITY, p(REJECT) (0.05, 0.05, 0.05): mean +2.94 -> APPROVE MEDIUM, want APPROVE HIGH
+  caught  LOW measured from 0   <- FAIL  SECURITY, p(REJECT) (0.3, 0.3, 0.3): mean +0.85 -> APPROVE MEDIUM, want APPROVE LOW
+  caught  a mean against the verdict is not LOW   <- FAIL  two weak APPROVEs outvote p(REJECT) 0.99, the mean -1.26 says REJECT: APPROVE MEDIUM
+  caught  LOW only against the verdict   <- FAIL  LOGIC, p(REJECT) (0.6, 0.6, 0.6): mean -0.41 -> REJECT MEDIUM, want REJECT LOW
+  caught  every version counts   <- FAIL  jev-1.14: as before, REJECT HIGH
+  caught  a version that begins alike counts   <- FAIL  a name that only begins alike: as before, REJECT HIGH
+  caught  the version behind jev-latest does not count   <- FAIL  jev-latest, answered by 1.16: REJECT MEDIUM
+  caught  only the first seat's version is looked at   <- FAIL  the last seat on jev-1.14: as before, REJECT HIGH
+  caught  a whole file counts   <- FAIL  a whole file: as before, REJECT HIGH
+  caught  a pure deletion counts   <- FAIL  a pure deletion: as before, REJECT HIGH
+  caught  the commit's other files next to the change count   <- FAIL  every seat shown the commit's other files: as before, REJECT HIGH
+  caught  a seat shown other evidence counts   <- FAIL  the first seat shown the whole commit: as before, REJECT HIGH
+  caught  only the first seat's evidence is looked at   <- FAIL  the last seat shown the whole commit: as before, REJECT HIGH
+  caught  a calibrated seat counts   <- FAIL  calibrated CHECKLIST: Λ -4.80 -> REJECT MEDIUM
+  caught  one uncalibrated seat is enough   <- FAIL  the first seat on jev-1.14: as before, REJECT HIGH
+  caught  the review stops before every seat has answered   <- FAIL  ω 0.9, p(REJECT) (0.85, 0.85, 0.85): 2 seats asked, Λ -2.25, mean -1.73 -> REJECT HIGH
+  caught  the stop is off for good after one seat that counts   <- FAIL  a text agent after three seats: as before, REJECT MEDIUM after 4 seats, want 3
+  caught  only the last seat to come is looked at   <- FAIL  a text agent before the last seat: as before, REJECT LOW after 4 seats, want 2
+  caught  the seats to come are not looked at with --no-early-stop   <- FAIL  a text agent after three seats, no early stop: as before, REJECT MEDIUM after 4 seats, want 4
+  caught  a seat to come counts on any version   <- FAIL  a text agent after three seats: as before, REJECT MEDIUM after 4 seats, want 3
+  caught  a seat to come counts with other evidence   <- FAIL  a seat shown the whole commit last: as before, REJECT LOW after 3 seats, want 2
+  caught  a seat to come counts though calibrated   <- FAIL  a calibrated seat last: as before, APPROVE LOW after 3 seats, want 2
+  caught  a calibrated seat to come is looked up under the alias   <- FAIL  a calibrated seat on jev-latest last: as before, APPROVE LOW after 3 seats, want 2
+  caught  the version that answered in this review is not used   <- FAIL  ω 0.9, jev-latest was 1.17 in the log and answers as 1.16 now, p(REJECT) (0.85, 0.85, 0.85): 2 seats asked, Λ -2.25, mean -1.73 -> REJECT HIGH
+  caught  the version in the log is not used   <- FAIL  ω 0.9, the last seat on jev-latest, by the log 1.16, p(REJECT) (0.85, 0.85, 0.85): 2 seats asked, Λ -2.25, mean -1.73 -> REJECT HIGH
+  caught  no mean with --no-early-stop   <- FAIL  no early stop asked for: REJECT MEDIUM
+  caught  no mean in learned mode   <- FAIL  learned mode without labels: REJECT MEDIUM
+  caught  no mean when a seat has timed out   <- FAIL  one seat timed out, the mean of the other two: REJECT MEDIUM
+  caught  no mean when a text agent has timed out   <- FAIL  a text agent timed out, the mean of the three seats: REJECT MEDIUM
+  caught  a seat that has timed out counts as one to come   <- FAIL  ω 0.9, a text agent timed out before them, p(REJECT) (None, 0.85, 0.85, 0.85): 3 seats asked, Λ -2.25, mean -1.73 -> REJECT HIGH
+  caught  LOW below 0.60, not ln 2   <- FAIL  LOGIC, p(REJECT) (0.35, 0.35, 0.35): mean +0.62 -> APPROVE MEDIUM, want APPROVE LOW
+  caught  HIGH from +2.80 and -2.20   <- FAIL  LOGIC, p(REJECT) (0.9, 0.9, 0.91): mean -2.24 -> REJECT HIGH, want REJECT MEDIUM
+  caught  sprt_fired for every HIGH   <- FAIL    every seat was asked, and Λ crossed no boundary: sprt_fired is false
+  caught  sprt_fired never in vote mode   <- FAIL  vote mode: as before, REJECT HIGH after 2 seats
+  caught  the mean of the capped evidence   <- FAIL  LOGIC, p(REJECT) (0.95, 0.9, 0.95): mean -2.70 -> REJECT LOW, want REJECT HIGH
+  caught  seats weigh by ω in the mean   <- FAIL  seats of weight 0.9, 0.5 and 0.5 count alike in the mean: -1.7418
+  caught  a question asked twice counts once   <- FAIL  seats of which two have the same question count alike in the mean: -1.675
+  caught  seats whose capped votes are against each other are LOW, as by Λ   <- FAIL  ω 0.9, p(REJECT) (0.95, 0.95, 0.2): 3 seats asked, Λ -1.37, mean -1.50 -> REJECT LOW
+  caught  seats whose full log-odds are against each other are LOW   <- FAIL  LOGIC, p(REJECT) (0.95, 0.95, 0.2): mean -1.50 -> REJECT LOW, want REJECT MEDIUM
+  caught  the sum, not the mean   <- FAIL    the mean is in the record, and is the risk list's
+  caught  Λ still gives the level   <- FAIL  LOGIC, p(REJECT) (0.95, 0.9, 0.95): mean -2.70 -> REJECT MEDIUM, want REJECT HIGH
+  caught  the mean gives the verdict too   <- FAIL  two weak APPROVEs outvote p(REJECT) 0.99, the mean -1.26 says REJECT: REJECT MEDIUM
+  caught  the log drops the mean   <- FAIL    the mean is in the record, and is the risk list's
+  caught  every logodds record has the field   <- FAIL  jev-1.14: as before, REJECT MEDIUM
+44 of 44 caught; the unchanged copy passes

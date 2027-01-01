@@ -1,0 +1,22 @@
+caps of a seat's evidence without labels: -0.626 to +0.490
+changes on which all three seats are capped on the same side: 50%
+  WaRF today                   all 76.24%   surest 10%: 87.1  20%: 86.7  30%: 85.8  50%: 85.8  70%: 83.2
+  WaRF, uncapped order         all 76.24%   surest 10%: 95.5  20%: 94.7  30%: 92.7  50%: 88.3  70%: 83.9
+  mean, uncapped, minus tau    all 76.52%   surest 10%: 95.8  20%: 94.6  30%: 92.5  50%: 88.3  70%: 83.9
+  mean, uncapped               all 76.57%   surest 10%: 95.5  20%: 94.7  30%: 92.7  50%: 88.3  70%: 84.0
+  BOUNDARY                     all 73.61%   surest 10%: 95.3  20%: 94.1  30%: 91.7  50%: 86.5  70%: 81.4
+  LOCATE                       all 74.29%   surest 10%: 93.2  20%: 92.5  30%: 89.6  50%: 85.5  70%: 81.1
+  CHECKLIST                    all 74.50%   surest 10%: 92.5  20%: 92.2  30%: 90.1  50%: 86.1  70%: 81.4
+decisions of WaRF whose sign differs from the uncapped mean: 3.7%
+  uncapped order minus WaRF today at 30%: +6.90 [+5.79, +7.94]  p 0
+  uncapped order minus WaRF today at 50%: +2.49 [+1.89, +3.25]  p 0
+  uncapped order minus WaRF today at 70%: +0.67 [+0.20, +1.16]  p 0.005
+  uncapped order minus BOUNDARY   at 30%: +0.95 [-0.02, +1.87]  p 0.057
+  uncapped order minus BOUNDARY   at 50%: +1.79 [+0.97, +2.63]  p 0
+  uncapped order minus BOUNDARY   at 70%: +2.48 [+1.82, +3.16]  p 0
+  uncapped order minus LOCATE     at 30%: +3.03 [+2.13, +3.76]  p 0
+  uncapped order minus LOCATE     at 50%: +2.74 [+1.98, +3.49]  p 0
+  uncapped order minus LOCATE     at 70%: +2.80 [+2.20, +3.50]  p 0
+  uncapped order minus CHECKLIST  at 30%: +2.58 [+1.71, +3.40]  p 0
+  uncapped order minus CHECKLIST  at 50%: +2.17 [+1.54, +2.81]  p 0
+  uncapped order minus CHECKLIST  at 70%: +2.51 [+1.95, +3.11]  p 0

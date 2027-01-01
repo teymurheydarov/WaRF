@@ -1,0 +1,3 @@
+G1: 4200 of 4200 messages with the old reply format have the stored hash; 4200 new messages differ from them in the reply format only
+2100 clean changes and 2100 defects; numbers read as intended in 8 cases: True; binary '2.1.358 (Claude Code)'
+G1 PASS

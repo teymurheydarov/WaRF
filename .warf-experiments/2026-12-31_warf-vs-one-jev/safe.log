@@ -1,0 +1,15 @@
+defects lost if the least risky part of the changes is not read (lowest risk first), in % of all defects; difference to the panel with its 95% interval
+  10% not read: panel 0.1; BOUNDARY 0.2 (+0.1 [-0.0, +0.2]); LOCATE 0.2 (+0.0 [-0.1, +0.1]); CHECKLIST 0.2 (+0.1 [-0.0, +0.2]); smallest first 1.9 (+1.7 [+1.3, +2.1])
+  20% not read: panel 0.9; BOUNDARY 1.0 (+0.1 [-0.1, +0.4]); LOCATE 0.9 (-0.0 [-0.3, +0.3]); CHECKLIST 1.0 (+0.2 [-0.1, +0.4]); smallest first 3.8 (+2.9 [+2.4, +3.5])
+  30% not read: panel 2.1; BOUNDARY 2.3 (+0.2 [-0.1, +0.6]); LOCATE 2.5 (+0.4 [+0.1, +0.9]); CHECKLIST 2.5 (+0.3 [+0.0, +0.7]); smallest first 5.9 (+3.8 [+2.9, +4.8])
+  50% not read: panel 6.9; BOUNDARY 7.7 (+0.8 [+0.1, +1.5]); LOCATE 7.9 (+1.0 [+0.2, +1.7]); CHECKLIST 8.5 (+1.6 [+1.0, +2.4]); smallest first 14.4 (+7.5 [+6.1, +8.9])
+
+what WaRF prints without labels, today and with the proposed rule. Per 1,000 changes of which 20 are defects; right: in this set, half defects
+  today LOW                        REJECT:  1.5 defects and  75 clean;  APPROVE: 138 clean and 1.5 defects;  19% of the changes, 58.8% right
+  today MEDIUM                     REJECT: 14.8 defects and 214 clean;  APPROVE: 554 clean and 2.1 defects;  81% of the changes, 80.2% right
+  proposed LOW                     REJECT:  2.7 defects and 119 clean;  APPROVE: 128 clean and 1.6 defects;  23% of the changes, 56.8% right
+  proposed MEDIUM                  REJECT:  5.7 defects and 116 clean;  APPROVE: 382 clean and 1.9 defects;  44% of the changes, 76.0% right
+  proposed HIGH                    REJECT:  8.0 defects and  54 clean;  APPROVE: 182 clean and 0.1 defects;  32% of the changes, 90.6% right
+  the mean points to the other verdict in 3.5% of the changes (LOW)
+  BOUNDARY alone, its surest 32%   REJECT:  4.5 defects and  22 clean;  APPROVE: 371 clean and 0.8 defects;  33% of the changes, 90.9% right
+  LOCATE alone, its surest 32%     REJECT:  8.5 defects and  64 clean;  APPROVE: 151 clean and 0.1 defects;  33% of the changes, 89.2% right

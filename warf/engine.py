@@ -36,7 +36,7 @@ class Decision(str, Enum):
 
 
 class Confidence(str, Enum):
-    HIGH   = "HIGH"    # SPRT boundary crossed
+    HIGH   = "HIGH"    # SPRT boundary crossed: by Λ, or without labels by the seats' mean (unlabelled_confidence)
     MEDIUM = "MEDIUM"  # pool exhausted, margin >= 0.2
     LOW    = "LOW"     # pool exhausted, margin < 0.2
 
@@ -205,6 +205,20 @@ def logodds_decision(
     low = abs(lambda_ - tau) < LOGODDS_MARGIN or models_disagree(group_means)
     normalised = 2.0 / (1.0 + math.exp(-(lambda_ - tau))) - 1.0
     return decision, Confidence.LOW if low else Confidence.MEDIUM, normalised
+
+
+def unlabelled_confidence(mean: float, decision: Decision, domain: str) -> Confidence:
+    """
+    The confidence of a panel without labels, from the mean of its seats' uncapped log-odds for APPROVE
+    (docs/spec/logodds-aggregation.md §4). Λ cannot give it: capped, a seat that is nearly sure counts no more
+    than one that is in doubt.
+
+    LOW within ln 2 of τ, or when the mean is on the other side of τ than the verdict; HIGH beyond an SPRT boundary.
+    """
+    margin = mean - logodds_tau(domain)
+    if abs(margin) < LOGODDS_MARGIN or (margin >= 0) != (decision is Decision.APPROVE):
+        return Confidence.LOW
+    return Confidence.MEDIUM if sprt_boundary(mean) is None else Confidence.HIGH
 
 
 def learned_decision(lambda_: float, domain: str) -> tuple[Decision, Confidence, float]:

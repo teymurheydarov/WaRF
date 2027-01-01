@@ -1,0 +1,8 @@
+4200 changes, 2100 defects
+no labels: all decisions WaRF 75.71%, Haiku 71.88%; alone at 90% right WaRF 36%, Haiku 24%, +12 [+5, +22]; surest half 88.1 against 83.0%, [+3.5, +6.7]
+labels of the project: all decisions WaRF 75.98%, Haiku 72.52%; alone at 90% right WaRF 41%, Haiku 18%, +23 [+7, +43]; surest half 88.0 against 84.7%, [+2.0, +5.1]
+one Jev, BOUNDARY: 73.40%, alone 33%
+size told, weights from the other projects: all decisions WaRF 78.43%, Haiku 78.02%; alone WaRF 43%, Haiku 46%, -3 [-11, +5]
+order alone (AUC): WaRF 84.6, Haiku 81.7
+beyond the limits for HIGH: WaRF 32% of the changes, 90% right
+beyond the limits for HIGH: Haiku 23% of the changes, 93% right

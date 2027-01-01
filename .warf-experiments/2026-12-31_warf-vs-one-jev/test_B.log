@@ -1,0 +1,11 @@
+with labels: 76.26% against the panel's 76.76%, -0.50 [-0.81, -0.19]  69 : 111  p 0.0022; tokens 51.2% of the panel's; first seat and limit per project: [('CHECKLIST', 0.7), ('CHECKLIST', 0.78), ('CHECKLIST', 0.82), ('LOCATE', 0.18), ('LOCATE', 0.06), ('LOCATE', 0.02)]
+   one Jev: LOCATE 76.17% at 47% of the tokens, BOUNDARY 75.39% at 24%; cascade over LOCATE +0.10 [-0.44, +0.63]  264 : 256  p 0.76
+   in hindsight, BOUNDARY first, tokens at a loss of at most 0.0: 65%, 0.1: 53%, 0.2: 49%, 0.3: 43%, 0.5: 35%
+   in hindsight, LOCATE first, tokens at a loss of at most 0.0: 55%, 0.1: 53%, 0.2: 49%, 0.3: 48%, 0.5: 48%
+   in hindsight, CHECKLIST first, tokens at a loss of at most 0.0: 70%, 0.1: 50%, 0.2: 46%, 0.3: 45%, 0.5: 40%
+without labels: 75.98% against the panel's 76.24%, -0.26 [-0.87, +0.34]  327 : 349  p 0.42; tokens 39.7% of the panel's; first seat and limit per project: [('BOUNDARY', 0.38), ('BOUNDARY', 0.62), ('BOUNDARY', 0.76), ('BOUNDARY', 0.54), ('BOUNDARY', 0.58), ('BOUNDARY', 0.58)]
+   one Jev: LOCATE 74.29% at 47% of the tokens, BOUNDARY 73.61% at 24%; cascade over LOCATE +1.69 [+0.77, +2.61]  854 : 712  p 0.00036
+   in hindsight, BOUNDARY first, tokens at a loss of at most 0.0: 41%, 0.1: 41%, 0.2: 39%, 0.3: 39%, 0.5: 38%
+   in hindsight, LOCATE first, tokens at a loss of at most 0.0: 60%, 0.1: 59%, 0.2: 59%, 0.3: 55%, 0.5: 54%
+   in hindsight, CHECKLIST first, tokens at a loss of at most 0.0: 100%, 0.1: 66%, 0.2: 59%, 0.3: 57%, 0.5: 52%
+RULE B does not pass

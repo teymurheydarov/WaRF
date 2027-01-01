@@ -1,0 +1,5 @@
+questions per project: [7]; changes by number of yes answers: [5157, 1425, 923, 518, 252, 100, 24, 1]
+share of defects by number of yes answers: 0: 33%, 1: 69%, 2: 77%, 3: 86%, 4: 96%, 5: 99%, 6: 79%, 7: 100%
+joint fit of the three seats 77.18%; with the number of yes answers 77.33%, +0.15 [-0.12, +0.43]  74 : 61  p 0.3
+control, planted column d 0.6: +1.85 [+1.18, +2.51]  480 : 325  p 5.2e-08
+RULE E does not pass

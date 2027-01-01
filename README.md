@@ -214,9 +214,18 @@ Two limits. Jev reads 32k tokens per question by default; a longer file is
 refused with a message, not truncated. Laya reads the first 512 (`laya`) or
 1,024 (`multilingual`, the default here) tokens of the state and ignores the
 rest, and by ConvAI's own numbers sits near chance until fine-tuned on the task
-— the labelled sessions in `.warf/` are the material for that. Neither has
-been calibrated here: a decision agent starts at ω = 0.5 like everyone else.
+— the labelled sessions in `.warf/` are the material for that. A decision agent
+starts at $\omega = 0.5$ like everyone else.
 `TYPESAFE_BASE_URL` and `LAYA_BASE_URL` move either endpoint.
+
+**Jev 1.16 needs no labels for its confidence.** With `--aggregate logodds`, a panel
+whose votes all come from `jev-1.16` takes its confidence from the probabilities they
+state. On 8,400 changes of six C++ projects, half of them defects, `HIGH` was right in
+91%. A change is one file of one commit. At 2% defects, `review-commit --fail-on HIGH`
+stops 62 of 1,000 of them, and 8 of these are defects
+([ADR 0005](docs/adr/0005-confidence-without-labels.md)). This holds for changes with
+added lines, without `--commit-context`. Otherwise, and on other models, the three seats
+need labels before they say `HIGH`.
 
 ---
 

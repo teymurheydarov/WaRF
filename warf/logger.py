@@ -73,7 +73,7 @@ def session_dict(
             for v in result.votes
         ],
         "sprt_lambda":      round(result.sprt_lambda, 4),
-        "sprt_fired":       result.confidence.value == "HIGH",
+        "sprt_fired":       result.confidence.value == "HIGH" and result.mean_logodds is None,   # the HIGH is Λ's
         "decision":         result.decision.value,
         "confidence":       result.confidence.value,
         "normalised_score": round(result.normalised_score, 4)
@@ -94,6 +94,8 @@ def session_dict(
         # docs/spec/logodds-aggregation.md §6; vote-mode records keep their shape
         entry["aggregate"] = result.aggregate
         entry["tau"] = round(logodds_tau(result.domain), 4)   # the decision threshold; theta is vote mode's
+        if result.mean_logodds is not None:                   # without labels: what the confidence came from
+            entry["mean_logodds"] = round(result.mean_logodds, 4)
         for rec, v in zip(entry["votes"], result.votes):
             rec["p_reject"]    = v.p_reject
             rec["evidence"]    = round(v.evidence, 4) if v.evidence is not None else None

@@ -1,0 +1,52 @@
+8,400 changes, half defects. Verdict from the capped sum, level from the mean of the full log-odds
+
+Jev 1.16
+  BOUNDARY + LOCATE + CHECKLIST                HIGH  32% (91% right: APPROVE 97, REJECT 88)  MEDIUM 44% (76)  LOW 23% (57)  projects 93 87 90 94 90 95  | per 1,000: REJECT 8.0 defects, 54 clean; APPROVE 182 clean, 0.12 defects
+  BOUNDARY + LOCATE                            HIGH  30% (91% right: APPROVE 97, REJECT 89)  MEDIUM 46% (77)  LOW 25% (54)  projects 94 89 92 95 89 94  | per 1,000: REJECT 7.1 defects, 43 clean; APPROVE 182 clean, 0.13 defects
+  BOUNDARY + CHECKLIST                         HIGH  32% (91% right: APPROVE 95, REJECT 88)  MEDIUM 44% (75)  LOW 23% (52)  projects 91 86 93 96 91 94  | per 1,000: REJECT 7.1 defects, 46 clean; APPROVE 227 clean, 0.26 defects
+  LOCATE + CHECKLIST                           HIGH  36% (88% right: APPROVE 98, REJECT 86)  MEDIUM 41% (73)  LOW 23% (53)  projects 89 85 89 92 88 94  | per 1,000: REJECT 9.7 defects, 80 clean; APPROVE 153 clean, 0.08 defects
+  BOUNDARY                                     HIGH  29% (92% right: APPROVE 93, REJECT 90)  MEDIUM 47% (73)  LOW 24% (54)  projects 92 89 93 97 92 93  | per 1,000: REJECT 4.8 defects, 24 clean; APPROVE 293 clean, 0.44 defects
+  LOCATE                                       HIGH  36% (88% right: APPROVE 97, REJECT 85)  MEDIUM 41% (71)  LOW 22% (57)  projects 91 85 88 88 84 90  | per 1,000: REJECT 9.9 defects, 84 clean; APPROVE 139 clean, 0.08 defects
+  CHECKLIST                                    HIGH  38% (87% right: APPROVE 95, REJECT 84)  MEDIUM 41% (71)  LOW 21% (57)  projects 85 84 89 93 90 92  | per 1,000: REJECT 9.2 defects, 85 clean; APPROVE 199 clean, 0.20 defects
+
+older Jev (1.13 and 1.14)
+  BOUNDARY + LOCATE + CHECKLIST                HIGH  18% (91% right: APPROVE 98, REJECT 88)  MEDIUM 53% (78)  LOW 29% (55)  projects 93 88 92 95 93 95  | per 1,000: REJECT 4.3 defects, 28 clean; APPROVE 109 clean, 0.04 defects
+  BOUNDARY + LOCATE                            HIGH  16% (92% right: APPROVE 98, REJECT 90)  MEDIUM 53% (80)  LOW 31% (55)  projects 95 89 92 98 89 95  | per 1,000: REJECT 3.8 defects, 22 clean; APPROVE 93 clean, 0.04 defects
+  BOUNDARY + CHECKLIST                         HIGH  21% (91% right: APPROVE 95, REJECT 88)  MEDIUM 51% (74)  LOW 28% (54)  projects 93 87 93 94 91 96  | per 1,000: REJECT 3.8 defects, 27 clean; APPROVE 195 clean, 0.21 defects
+  LOCATE + CHECKLIST                           HIGH  21% (89% right: APPROVE 98, REJECT 86)  MEDIUM 50% (76)  LOW 29% (55)  projects 88 87 90 92 90 93  | per 1,000: REJECT 5.8 defects, 46 clean; APPROVE 88 clean, 0.03 defects
+  BOUNDARY                                     HIGH  21% (91% right: APPROVE 92, REJECT 89)  MEDIUM 53% (72)  LOW 26% (53)  projects 92 90 93 92 88 96  | per 1,000: REJECT 2.4 defects, 14 clean; APPROVE 263 clean, 0.44 defects
+  LOCATE                                       HIGH  23% (86% right: APPROVE 99, REJECT 85)  MEDIUM 50% (72)  LOW 27% (55)  projects 89 87 86 85 83 84  | per 1,000: REJECT 7.0 defects, 61 clean; APPROVE 44 clean, 0.00 defects
+  CHECKLIST                                    HIGH  25% (86% right: APPROVE 93, REJECT 82)  MEDIUM 49% (73)  LOW 26% (57)  projects 83 83 91 91 87 94  | per 1,000: REJECT 5.3 defects, 56 clean; APPROVE 167 clean, 0.24 defects
+
+Two other rules, three seats on 1.16
+  verdict from the mean too: 76.52% right against 76.24% (161 changes better, 137 worse)
+  HIGH from the sum of the full log-odds instead of their mean: 72% of the changes, 83.4% right
+
+By domain, three seats on 1.16
+  LOGIC        7204 changes, HIGH 32%, 90.4% right
+  SECURITY     629 changes, HIGH 34%, 93.0% right
+  PERFORMANCE  567 changes, HIGH 37%, 90.1% right
+
+Two seats against each other by ln 2 each: 10.1% of all changes, 1 of the 2713 HIGH ones (0% right; the other HIGH ones 90.6%)
+
+A few labels, no calibration yet: the weight ω has grown, the evidence is still capped at ω times its vote
+  ω 0.50: today's HIGH (Λ beyond A or B) 0% of the changes; by the mean 32%, 91% right; Λ beyond, the mean not: 0%
+  ω 0.60: today's HIGH (Λ beyond A or B) 26% of the changes, 87% right; by the mean 32%, 91% right; Λ beyond, the mean not: 5%, 81% right
+  ω 0.65: today's HIGH (Λ beyond A or B) 28% of the changes, 87% right; by the mean 32%, 91% right; Λ beyond, the mean not: 6%, 80% right
+  ω 0.70: today's HIGH (Λ beyond A or B) 29% of the changes, 86% right; by the mean 32%, 91% right; Λ beyond, the mean not: 7%, 79% right
+  ω 0.75: today's HIGH (Λ beyond A or B) 30% of the changes, 85% right; by the mean 32%, 91% right; Λ beyond, the mean not: 8%, 78% right
+  ω 0.80: today's HIGH (Λ beyond A or B) 32% of the changes, 85% right; by the mean 32%, 91% right; Λ beyond, the mean not: 9%, 77% right
+  ω 0.90: today's HIGH (Λ beyond A or B) 34% of the changes, 84% right; by the mean 32%, 91% right; Λ beyond, the mean not: 12%, 76% right
+
+With labels: every seat calibrated, HIGH from Λ as before, early stop included
+  on nine tenths of the project, 360 to 900 labels of each class: verdicts right 76.8%, HIGH 60% of the changes, 86.7% right  | per 1,000: REJECT 11.0 defects, 98 clean; APPROVE 489 clean, 1.22 defects
+  on ten labels of each class, mean of 100 draws in each project: verdicts right 76.4%, HIGH 61% of the changes, 85.3% right  | per 1,000: REJECT 11.2 defects, 111 clean; APPROVE 479 clean, 1.34 defects
+    from the 5th to the 95th percentile of these draws: HIGH 34 to 79% of the changes, REJECT HIGH 43 to 219 of 1,000, 122 on average
+
+Five persona seats, older Jev, 800 changes each, defects and clean ones of equal size
+  RocksDB, 800 changes, 400 defects            HIGH  11% (92% right: APPROVE 91, REJECT 92)  MEDIUM 52% (76)  LOW 37% (55)  | per 1,000: REJECT 2.8 defects, 12 clean; APPROVE 51 clean, 0.10 defects
+  DuckDB, 800 changes, 400 defects             HIGH  19% (99% right: APPROVE 100, REJECT 98)  MEDIUM 53% (77)  LOW 28% (54)  | per 1,000: REJECT 5.5 defects, 5 clean; APPROVE 88 clean, 0.00 defects
+  PPSSPP, 800 changes, 400 defects             HIGH  15% (94% right: APPROVE 100, REJECT 94)  MEDIUM 53% (65)  LOW 32% (49)  | per 1,000: REJECT 5.5 defects, 17 clean; APPROVE 7 clean, 0.00 defects
+
+Laya, one seat, labels from the later history
+  22293 reviews, 3567 defects                  HIGH   3% (80% right: APPROVE 80, REJECT 72)  MEDIUM 93% (50)  LOW 4% (45)  | per 1,000: REJECT 0.0 defects, 0 clean; APPROVE 41 clean, 0.21 defects

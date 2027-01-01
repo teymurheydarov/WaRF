@@ -1,0 +1,116 @@
+{
+ "labels": {
+  "best seat": [
+   3,
+   13,
+   4
+  ],
+  "panel at least as good as the best seat": 10,
+  "mean behind the best seat": [
+   1.3944444444444448,
+   0.4444444444444444,
+   1.9555555555555557,
+   -0.18611111111110923
+  ],
+  "worst behind the best seat": [
+   3.875,
+   3.125,
+   6.450000000000003,
+   0.7500000000000142
+  ]
+ },
+ "free": {
+  "best seat": [
+   6,
+   8,
+   5
+  ],
+  "panel at least as good as the best seat": 14,
+  "mean behind the best seat": [
+   2.6472222222222226,
+   1.9361111111111124,
+   1.1902777777777784,
+   -0.6986111111111097
+  ],
+  "worst behind the best seat": [
+   12.0,
+   8.0,
+   3.1499999999999915,
+   0.6000000000000085
+  ]
+ },
+ "approves everything, BOUNDARY": {
+  "panel": 66.38095238095238,
+  "one Jev": 50.0,
+  "panel, free": 76.35714285714286,
+  "one Jev, free": 50.0
+ },
+ "approves everything, LOCATE": {
+  "panel": 61.238095238095234,
+  "one Jev": 50.0,
+  "panel, free": 74.10714285714286,
+  "one Jev, free": 50.0
+ },
+ "approves everything, CHECKLIST": {
+  "panel": 65.25,
+  "one Jev": 50.0,
+  "panel, free": 74.83333333333333,
+  "one Jev, free": 50.0
+ },
+ "rejects everything, BOUNDARY": {
+  "panel": 61.416666666666664,
+  "one Jev": 50.0,
+  "panel, free": 69.89285714285714,
+  "one Jev, free": 50.0
+ },
+ "rejects everything, LOCATE": {
+  "panel": 67.27380952380952,
+  "one Jev": 50.0,
+  "panel, free": 72.55952380952381,
+  "one Jev, free": 50.0
+ },
+ "rejects everything, CHECKLIST": {
+  "panel": 68.21428571428572,
+  "one Jev": 50.0,
+  "panel, free": 71.5,
+  "one Jev, free": 50.0
+ },
+ "gives another change's answer, BOUNDARY": {
+  "panel": 73.83333333333333,
+  "one Jev": 50.27380952380952,
+  "panel, free": 74.19047619047619,
+  "one Jev, free": 50.28571428571429
+ },
+ "gives another change's answer, LOCATE": {
+  "panel": 73.26190476190476,
+  "one Jev": 50.72619047619048,
+  "panel, free": 73.57142857142858,
+  "one Jev, free": 51.07142857142857
+ },
+ "gives another change's answer, CHECKLIST": {
+  "panel": 74.02380952380952,
+  "one Jev": 50.33333333333333,
+  "panel, free": 73.45238095238096,
+  "one Jev, free": 50.28571428571429
+ },
+ "notice within 10": [
+  "BOUNDARY 98%",
+  "LOCATE 97%",
+  "CHECKLIST 99%"
+ ],
+ "notice within 20": [
+  "BOUNDARY 100%",
+  "LOCATE 100%",
+  "CHECKLIST 100%"
+ ],
+ "notice within 30": [
+  "BOUNDARY 100%",
+  "LOCATE 100%",
+  "CHECKLIST 100%"
+ ],
+ "notice within 50": [
+  "BOUNDARY 100%",
+  "LOCATE 100%",
+  "CHECKLIST 100%"
+ ]
+}

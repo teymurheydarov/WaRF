@@ -1,0 +1,37 @@
+G4: decided alone at 90% right on all 8,400: WaRF 42%, BOUNDARY 38%, Haiku's bare verdict 0%: PASS
+G3: 4200 answers to 4200 changes, 0 without a number, only claude-haiku-5-5: PASS
+G4: BOUNDARY 33%, with its probability in whole percent 33%: PASS
+G4: WaRF in Haiku's place: difference 0 in every draw: PASS
+G4: Haiku's numbers shuffled within project and verdict: 0%: PASS
+
+RESULT on 4200 changes, 2100 defects
+  PRIMARY, no labels
+     all decisions: WaRF 75.71% right, Haiku 71.88%
+     decided alone: at 85% right WaRF 64%, Haiku 42%, +22 [+16, +27]; at 90% right WaRF 36%, Haiku 24%, +12 [+6, +22]; at 95% right WaRF 10%, Haiku 8%, +2 [-9, +13]
+     surest half: WaRF 88.1% right, Haiku 83.0%, [+3.6, +6.7]
+  -> at 90% right +12 points [+6, +22], p 0: WaRF keeps this strength
+  SECONDARY 1, labels of the project on both sides
+     all decisions: WaRF 75.98% right, Haiku 72.52%
+     decided alone: at 85% right WaRF 67%, Haiku 47%, +20 [+10, +24]; at 90% right WaRF 41%, Haiku 18%, +23 [+8, +43]; at 95% right WaRF 14%, Haiku 0%, +14 [+5, +20]
+     surest half: WaRF 88.0% right, Haiku 84.7%, [+2.0, +5.0]
+  SECONDARY 2, size and type told to both sides, weights from the other projects
+     all decisions: WaRF 78.43% right, Haiku 78.02%
+     decided alone: at 85% right WaRF 72%, Haiku 72%, +0 [-6, +5]; at 90% right WaRF 43%, Haiku 46%, -3 [-11, +5]; at 95% right WaRF 11%, Haiku 8%, +3 [-10, +10]
+     surest half: WaRF 88.8% right, Haiku 89.5%, [-1.9, +0.4]
+  SECONDARY 3, the order alone (AUC): WaRF 84.6, Haiku 81.7, +2.9 [+1.7, +4.1]; one Jev, BOUNDARY 83.3
+  SECONDARY 4 (amendment), the surest half without labels: WaRF 88.1% right, Haiku 83.0%, +5.2 [+3.6, +6.7]
+     labels: p 0.0005, Holm p 0.001
+     size: p 0.57, Holm p 0.57
+     order: p 0.00025, Holm p 0.00025 (no draw on the other side)
+     surest half: p 0.00025, Holm p 0.00025 (no draw on the other side)
+
+DESCRIPTIVE
+  one Jev, BOUNDARY without labels: 73.40% right, alone 54 / 33 / 11%; at 90% minus Haiku +9 [+4, +16]
+  by project, alone at 90%, WaRF / Haiku: blender 38 / 20, krita 31 / 23, cataclysm 49 / 36, rdb 51 / 16, ddb 45 / 31, pp 60 / 19
+  Haiku's number and the true share of defects in %: 0-3: 211 changes, said 3, defects 1; 4-7: 380 changes, said 5, defects 9; 8-12: 871 changes, said 10, defects 28; 13-20: 680 changes, said 17, defects 45; 21-35: 549 changes, said 28, defects 54; 36-49: 23 changes, said 40, defects 52; 50-50: 2 changes, said 50, defects 50; 51-64: 228 changes, said 60, defects 72; 65-79: 311 changes, said 72, defects 71; 80-87: 279 changes, said 83, defects 82; 88-92: 435 changes, said 90, defects 88; 93-96: 190 changes, said 95, defects 88; 97-100: 41 changes, said 97, defects 88
+  different numbers used: 47; number against the verdict in 13 changes
+  beyond WaRF's limits for HIGH: WaRF 32% of the changes, 90% right; APPROVE there holds 19% of the clean changes and 0.7% of the defects
+  beyond WaRF's limits for HIGH: Haiku 23% of the changes, 93% right; APPROVE there holds 23% of the clean changes and 1.1% of the defects
+  21,027 pairs of equal size, type and project, the defect ranked higher: WaRF 72.5%, Haiku 72.2%, BOUNDARY 71.4%, size alone 51.7%; WaRF minus Haiku +0.3 [-2.8, +3.1]
+  the verdict: 87.0% as stored; right 71.88% (1200 defects, 281 false alarms), stored 72.43% (1283, 341); 262 : 285, p 0.35
+  list price $1.24 per 1,000 changes; 1603 tokens written per review; asked twice 1

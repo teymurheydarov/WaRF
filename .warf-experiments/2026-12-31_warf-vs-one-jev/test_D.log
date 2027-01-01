@@ -1,0 +1,22 @@
+Which single seat is best? 18 cases: six projects, three sets of answers; right decisions with labels, in %
+  labels: best seat BOUNDARY / LOCATE / CHECKLIST in [3, 13, 4] cases; panel at least as good as the best seat in 10 of 18
+     behind the best seat, mean (worst): BOUNDARY 1.39 (3.88), LOCATE 0.44 (3.12), CHECKLIST 1.96 (6.45), panel -0.19 (0.75)
+  free: best seat BOUNDARY / LOCATE / CHECKLIST in [6, 8, 5] cases; panel at least as good as the best seat in 14 of 18
+     behind the best seat, mean (worst): BOUNDARY 2.65 (12.00), LOCATE 1.94 (8.00), CHECKLIST 1.19 (3.15), panel -0.70 (0.60)
+
+One broken seat; the others and the calibration stay as they were. Right decisions in %
+  BOUNDARY  approves everything              panel 66.4 (no labels 76.4) | that seat as the only Jev 50.0 (no labels 50.0)
+  LOCATE    approves everything              panel 61.2 (no labels 74.1) | that seat as the only Jev 50.0 (no labels 50.0)
+  CHECKLIST approves everything              panel 65.2 (no labels 74.8) | that seat as the only Jev 50.0 (no labels 50.0)
+  BOUNDARY  rejects everything               panel 61.4 (no labels 69.9) | that seat as the only Jev 50.0 (no labels 50.0)
+  LOCATE    rejects everything               panel 67.3 (no labels 72.6) | that seat as the only Jev 50.0 (no labels 50.0)
+  CHECKLIST rejects everything               panel 68.2 (no labels 71.5) | that seat as the only Jev 50.0 (no labels 50.0)
+  BOUNDARY  gives another change's answer    panel 73.8 (no labels 74.2) | that seat as the only Jev 50.3 (no labels 50.3)
+  LOCATE    gives another change's answer    panel 73.3 (no labels 73.6) | that seat as the only Jev 50.7 (no labels 51.1)
+  CHECKLIST gives another change's answer    panel 74.0 (no labels 73.5) | that seat as the only Jev 50.3 (no labels 50.3)
+
+How soon would WaRF notice without labels? Correlation of a seat with the mean of the two others over the last n reviews; alarm below the value that a healthy seat falls under in 1% of the windows
+  scrambled seat noticed within 10 reviews: BOUNDARY 98%, LOCATE 97%, CHECKLIST 99%
+  scrambled seat noticed within 20 reviews: BOUNDARY 100%, LOCATE 100%, CHECKLIST 100%
+  scrambled seat noticed within 30 reviews: BOUNDARY 100%, LOCATE 100%, CHECKLIST 100%
+  scrambled seat noticed within 50 reviews: BOUNDARY 100%, LOCATE 100%, CHECKLIST 100%

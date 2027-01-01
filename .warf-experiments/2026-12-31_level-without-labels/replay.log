@@ -1,0 +1,19 @@
+8400 changes, three seats on Jev 1.16, no labels (ω 0.50); before is 4d6e733
+  verdict, Λ and score different from before: 0; seats asked: [3]; verdicts right 76.24%
+  levels different from the rule that was measured (scope.py): 0; the logged mean differs from the mean of the answers by at most 0.00005; sprt_fired: 0
+
+  before: share of the changes, right verdicts with half defects (per project), and per 1,000 changes of which 20 are defects
+    LOW     19%  58.8% (61 59 55 66 54 58)  REJECT  1.5 defects,  75 clean; APPROVE 138 clean, 1.53 defects
+    MEDIUM  81%  80.2% (80 79 80 81 80 82)  REJECT 14.8 defects, 214 clean; APPROVE 554 clean, 2.10 defects
+    HIGH     0%
+
+  the changed code: share of the changes, right verdicts with half defects (per project), and per 1,000 changes of which 20 are defects
+    LOW     23%  56.8% (58 58 54 60 56 55)  REJECT  2.7 defects, 119 clean; APPROVE 128 clean, 1.60 defects
+    MEDIUM  44%  76.0% (75 74 78 79 74 77)  REJECT  5.7 defects, 116 clean; APPROVE 382 clean, 1.90 defects
+    HIGH    32%  90.6% (93 87 90 94 90 95)  REJECT  8.0 defects,  54 clean; APPROVE 182 clean, 0.12 defects
+
+A few labels have raised the weights, no seat is calibrated yet: before, Λ of the capped evidence could cross a boundary
+  ω 0.50: verdicts different 0, Λ 0, levels not as without labels 0 | before: REJECT HIGH    0, APPROVE HIGH    0, stopped early 0 | now: REJECT HIGH 1906 (88% right), APPROVE HIGH  807 (97% right), stopped early 0
+  ω 0.67: verdicts different 0, Λ 0, levels not as without labels 4 | before: REJECT HIGH 2362 (86% right), APPROVE HIGH    0, stopped early 0 | now: REJECT HIGH 1906 (88% right), APPROVE HIGH  807 (97% right), stopped early 0
+  ω 0.75: verdicts different 0, Λ 0, levels not as without labels 4 | before: REJECT HIGH 2558 (85% right), APPROVE HIGH    0, stopped early 0 | now: REJECT HIGH 1906 (88% right), APPROVE HIGH  807 (97% right), stopped early 0
+  ω 0.90: verdicts different 0, Λ 1900, levels not as without labels 6 | before: REJECT HIGH 2900 (84% right), APPROVE HIGH    0, stopped early 1900 | now: REJECT HIGH 1906 (88% right), APPROVE HIGH  807 (97% right), stopped early 0

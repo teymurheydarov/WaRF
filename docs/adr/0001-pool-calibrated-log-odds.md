@@ -2,7 +2,9 @@
 
 - Status: accepted, implemented as an opt-in mode (`--aggregate logodds`); the default stays `vote`.
   Revised the same day after an independent review: calibration is per model, the boundary is
-  tested on whole models, and readouts are checked.
+  tested on whole models, and readouts are checked. Changed 2026-12-31 by
+  [ADR 0005](0005-confidence-without-labels.md): without labels, Jev 1.16's own probabilities give the
+  confidence. The cap below still gives the verdict.
 - Date: 2026-11-03
 - Spec: [`docs/spec/logodds-aggregation.md`](../spec/logodds-aggregation.md)
 

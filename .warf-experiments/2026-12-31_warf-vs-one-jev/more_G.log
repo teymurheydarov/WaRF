@@ -1,0 +1,27 @@
+three seats, one per question, every choice of versions (with labels | without)
+  Bnew Lnew Cnew     76.76%  vs panel +0.00 [+0.00, +0.00]  0 : 0  p 1                 vs LOCATE +0.60 | 76.24% +0.00
+  Bnew Lnew Cold     77.10%  vs panel +0.33 [-0.15, +0.81]  227 : 199  p 0.19          vs LOCATE +0.93 | 76.85% +0.61
+  Bnew Lold Cnew     77.17%  vs panel +0.40 [-0.12, +0.93]  270 : 236  p 0.14          vs LOCATE +1.00 | 75.74% -0.50
+  Bnew Lold Cold     76.64%  vs panel -0.12 [-0.79, +0.56]  414 : 424  p 0.76          vs LOCATE +0.48 | 74.88% -1.36
+  Bold Lnew Cnew     77.57%  vs panel +0.81 [+0.32, +1.30]  251 : 183  p 0.0013        vs LOCATE +1.40 | 76.42% +0.18
+  Bold Lnew Cold     77.02%  vs panel +0.26 [-0.41, +0.93]  426 : 404  p 0.47          vs LOCATE +0.86 | 75.49% -0.75
+  Bold Lold Cnew     77.25%  vs panel +0.49 [-0.19, +1.16]  438 : 397  p 0.17          vs LOCATE +1.08 | 75.51% -0.73
+  Bold Lold Cold     75.88%  vs panel -0.88 [-1.71, -0.05]  590 : 664  p 0.039         vs LOCATE -0.29 | 74.06% -2.18
+
+controls with three seats: BOUNDARY, LOCATE or CHECKLIST on 1.16 with the other form of the input
+  BOUNDARY   76.93%  +0.17 [-0.12, +0.46]  84 : 70  p 0.29
+  LOCATE     76.89%  +0.13 [-0.14, +0.40]  72 : 61  p 0.39
+  CHECKLIST  77.01%  +0.25 [-0.04, +0.54]  86 : 65  p 0.1
+
+best choice of seats, made on the other five projects and judged on the sixth
+  one seat                       76.17%  vs panel -0.60 [-1.19, +0.00]  304 : 354  p 0.056  vs LOCATE +0.00 [+0.00, +0.00]  0 : 0  p 1
+      Lnew | Lnew | Lnew | Lnew | Lnew | Lnew
+  up to 3 seats, 1.16 only       77.30%  vs panel +0.54 [+0.13, +0.94]  172 : 127  p 0.011  vs LOCATE +1.13 [+0.59, +1.67]  317 : 222  p 4.9e-05
+      Bnew+Lnew | Bnew+Lnew | Bnew+Lnew | Bnew+Lnew | Bnew+Lnew | Bnew+Lnew
+  up to 3 seats, both versions   77.45%  vs panel +0.69 [+0.10, +1.28]  347 : 289  p 0.024  vs LOCATE +1.29 [+0.66, +1.91]  412 : 304  p 6.2e-05
+      Bnew+Lnew+Lold | Bnew+Lnew+Lold | Lnew+Bold+Lold | Lnew+Bold+Lold | Bnew+Lnew+Lold | Bnew+Lnew+Lold
+  up to 5 seats, both versions   77.86%  vs panel +1.10 [+0.52, +1.67]  348 : 256  p 0.00021  vs LOCATE +1.69 [+1.03, +2.35]  469 : 327  p 5.4e-07
+      Lnew+Cnew+Bold+Lold | Lnew+Cnew+Bold+Lold | Lnew+Cnew+Bold+Lold | Lnew+Cnew+Bold+Lold | Lnew+Cnew+Bold+Lold | Bnew+Lnew+Bold+Lold
+
+all three seats of 1.16 wrong: 1286 changes; right on them: Bold 23%, Lold 25%, Cold 22%; other form of the input, 1.16: BOUNDARY 7%, LOCATE 5%, CHECKLIST 6%
+all three right: 5512 changes; wrong on them: Bold 9%, Lold 8%, Cold 11%

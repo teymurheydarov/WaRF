@@ -17,8 +17,9 @@ from .engine import (
     SPRTState, sprt_update, synthesis, bayesian_update, apply_decay,
     Decision, Confidence, THETA, A, B,
     pool_evidence, logodds_boundary, logodds_decision, logodds_tau, vote_evidence, learned_decision,
+    unlabelled_confidence,
 )
-from .calibration import Calibrator, p_reject_from_text, seat_logodds
+from .calibration import MEASURED_VERSION, Calibrator, approve_logodds, p_reject_from_text, seat_logodds
 from .questions import QUESTIONS, mark_added_lines
 from .state import AgentProfile, DomainWeight, ORACLE_TIERS, load_profiles, save_profiles
 from .sast import bandit_vote, SAST_AGENT_NAME, SAST_OMEGA
@@ -127,6 +128,8 @@ class ReviewResult:
     debate_sprt_lambda: float = 0.0
     debate_normalised_score: float | None = None
     aggregate: str = "vote"
+    # aggregate "logodds" without labels: the mean log-odds that gave the confidence; None when Λ gave it
+    mean_logodds: float | None = None
     # aggregate "learned": the fit the verdict used (bias, n_clean, n_defective)
     learned: dict | None = None
 
@@ -562,11 +565,34 @@ def run_review(
         for p in profiles:
             unasked[group_of[p.name]] = unasked.get(group_of[p.name], 0) + 1
 
-    def _logodds_step(votes_so_far: list[VoteRecord]) -> tuple[SPRTState, Decision | None]:
-        """Pooled Λ after a vote, and a boundary only when every model seen has answered fully."""
+    # What the confidence without labels was measured on: a change with added lines and nothing next to it.
+    measured_input = labelled is not None and commit_context is None and bool(mark_added_lines(code)[1])
+
+    def _unlabelled_mean(votes_so_far: list[VoteRecord]) -> float | None:
+        """The seats' mean uncapped log-odds, which gives the confidence while none is calibrated (logodds spec §4);
+        None where that was not measured: on another input or version, or with a vote that states no probability."""
+        if not measured_input or not all(v.calibration == "capped" and MEASURED_VERSION.fullmatch(v.model)
+                                         and not v.evidence_source for v in votes_so_far):
+            return None
+        return sum(approve_logodds(v.p_reject) for v in votes_so_far) / len(votes_so_far)
+
+    def _will_count(seat: AgentProfile, votes_so_far: list[VoteRecord]) -> bool:
+        """Whether a seat still to be asked can count in _unlabelled_mean, as far as this review and the log tell."""
+        prov = seat.provider or detect_default_provider()
+        name = resolve_model(prov, seat.model)
+        model = next((v.model for v in votes_so_far if (v.provider, v.asked_model) == (prov, name)),
+                     labelled.expected_model(prov, name))
+        return (MEASURED_VERSION.fullmatch(model) is not None and not seat.evidence
+                and not labelled.is_calibrated(seat, prov, model))
+
+    def _logodds_step(votes_so_far: list[VoteRecord], to_ask: list[AgentProfile]) -> tuple[SPRTState, Decision | None]:
+        """Pooled Λ after a vote, and a boundary only when every model seen has answered fully. No boundary while
+        _unlabelled_mean can still give the confidence: it takes every seat's answer."""
         lam, means = _pooled(votes_so_far)
         complete = all(unasked.get(g, 0) == 0 for g in means)
-        return SPRTState(lambda_=lam, k=len(votes_so_far)), logodds_boundary(lam, means) if complete else None
+        by_mean = _unlabelled_mean(votes_so_far) is not None and all(_will_count(p, votes_so_far) for p in to_ask)
+        return (SPRTState(lambda_=lam, k=len(votes_so_far)),
+                logodds_boundary(lam, means) if complete and not by_mean else None)
 
     # --- Sequential agent calls (heaviest omega first for SPRT efficiency) -
     # In learned mode Λ starts at the fitted bias, so each seat's Δλ is its own evidence.
@@ -602,7 +628,7 @@ def run_review(
                 sprt_state, boundary = _learned_step(votes)
             elif calibrator is not None:
                 sast_record.evidence, sast_record.calibration = vote_evidence(sast_v, SAST_OMEGA), "fixed"
-                sprt_state, boundary = _logodds_step(votes)
+                sprt_state, boundary = _logodds_step(votes, profiles)
             else:
                 sprt_state, boundary = sprt_update(sprt_state, sast_v, SAST_OMEGA)
             delta = sprt_state.lambda_ - lambda_before
@@ -709,7 +735,7 @@ def run_review(
             sprt_state, boundary = _learned_step(votes + [record])
         elif calibrator is not None:
             _weigh(profile, record)
-            sprt_state, boundary = _logodds_step(votes + [record])
+            sprt_state, boundary = _logodds_step(votes + [record], profiles[i + 1:])
         else:
             sprt_state, boundary = sprt_update(sprt_state, vote, omega)
         delta = sprt_state.lambda_ - lambda_before
@@ -832,9 +858,14 @@ def run_review(
         # Pool exhausted — the pooled evidence against the domain threshold τ
         lam, group_means = _pooled(votes)
         decision, confidence, norm = logodds_decision(lam, group_means, domain)
+        mean = _unlabelled_mean(votes)
+        if mean is not None:
+            confidence = unlabelled_confidence(mean, decision, domain)
         if verbose:
             print(f"  Pool exhausted  L={lam:.3f}  tau={logodds_tau(domain):.3f}  "
                   f"models={', '.join(f'{g} {m:+.2f}' for g, m in group_means.items())}")
+            if mean is not None:
+                print(f"  Not calibrated yet: the confidence comes from the seats' mean log-odds, {mean:+.3f}")
             print(f"  -> {decision.value} [{confidence.value}]")
         return ReviewResult(
             decision=decision,
@@ -844,6 +875,7 @@ def run_review(
             sprt_lambda=lam,
             normalised_score=norm,
             aggregate=aggregate,
+            mean_logodds=mean,
         )
 
     # Pool exhausted — fall back to synthesis

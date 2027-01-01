@@ -1,0 +1,27 @@
+control, margins shuffled: 10%: 77.6, 30%: 76.5, 50%: 76.5, 70%: 76.6, 100%: 76.8
+
+share of right decisions among the surest part of each project's changes
+   10%  panel 96.19  LOCATE 96.05  BOUNDARY 94.76  MIX5 96.55  panel, no labels 87.05  LOCATE, no labels 93.22  BOUNDARY, no labels 95.34  CHECKLIST, no labels 92.53
+   20%  panel 94.58  LOCATE 93.52  BOUNDARY 93.82  MIX5 94.58  panel, no labels 86.69  LOCATE, no labels 92.46  BOUNDARY, no labels 94.14  CHECKLIST, no labels 92.16
+   30%  panel 93.33  LOCATE 92.17  BOUNDARY 91.98  MIX5 93.13  panel, no labels 85.76  LOCATE, no labels 89.63  BOUNDARY, no labels 91.71  CHECKLIST, no labels 90.08
+   50%  panel 88.93  LOCATE 87.89  BOUNDARY 87.90  MIX5 89.76  panel, no labels 85.77  LOCATE, no labels 85.53  BOUNDARY, no labels 86.47  CHECKLIST, no labels 86.09
+   70%  panel 84.47  LOCATE 83.58  BOUNDARY 82.96  MIX5 85.29  panel, no labels 83.21  LOCATE, no labels 81.08  BOUNDARY, no labels 81.40  CHECKLIST, no labels 81.37
+  100%  panel 76.76  LOCATE 76.17  BOUNDARY 75.39  MIX5 77.61  panel, no labels 76.24  LOCATE, no labels 74.29  BOUNDARY, no labels 73.61  CHECKLIST, no labels 74.50
+
+differences with 95% bootstrap intervals (2,000 draws)
+  panel - LOCATE, 30%: +1.16 [+0.36, +2.02]  p 0.009
+  panel - LOCATE, 50%: +1.04 [+0.23, +1.62]  p 0.005
+  panel - LOCATE, 70%: +0.89 [+0.23, +1.38]  p 0.008
+  panel - BOUNDARY, 30%: +1.35 [+0.53, +2.06]  p 0
+  panel - BOUNDARY, 50%: +1.02 [+0.31, +1.61]  p 0.004
+  panel - BOUNDARY, 70%: +1.51 [+0.88, +1.94]  p 0
+  MIX5 - panel, 30%: -0.20 [-0.71, +0.48]  p 0.678
+  MIX5 - panel, 50%: +0.83 [+0.26, +1.45]  p 0.006
+  MIX5 - panel, 70%: +0.82 [+0.41, +1.43]  p 0
+  panel, no labels - LOCATE, no labels, 30%: -3.87 [-5.00, -2.82]  p 0
+  panel, no labels - LOCATE, no labels, 50%: +0.25 [-0.66, +1.03]  p 0.637
+  panel, no labels - LOCATE, no labels, 70%: +2.13 [+1.45, +2.85]  p 0
+  panel, no labels - BOUNDARY, no labels, 30%: -5.95 [-7.27, -4.65]  p 0
+  panel, no labels - BOUNDARY, no labels, 50%: -0.70 [-1.72, +0.20]  p 0.123
+  panel, no labels - BOUNDARY, no labels, 70%: +1.81 [+1.12, +2.52]  p 0
+RULE C passes

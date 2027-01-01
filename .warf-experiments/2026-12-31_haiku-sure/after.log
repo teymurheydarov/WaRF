@@ -1,0 +1,27 @@
+decided alone at 85 / 90 / 95% right, difference at 90% to the repaired WaRF with its 95% interval, surest half
+  WaRF, repaired                                 right 75.71%   alone 64 / 36 / 10%   +0 [+0, +0]   half 88.1%
+  WaRF today                                     right 75.71%   alone 56 / 0 / 0%   -36 [-45, -29]   half 85.4%
+  one Jev (BOUNDARY)                             right 73.40%   alone 54 / 33 / 11%   -3 [-11, +3]   half 86.4%
+  Haiku with a number                            right 71.88%   alone 42 / 24 / 8%   -12 [-22, -6]   half 83.0%
+  Haiku, number weighted by the other projects   right 72.12%   alone 51 / 28 / 0%   -8 [-31, -1]   half 85.3%
+  size and type alone                            right 73.10%   alone 36 / 9 / 0%   -27 [-42, -14]   half 82.5%
+  WaRF and size                                  right 78.43%   alone 72 / 43 / 11%   +7 [-1, +14]   half 88.8%
+  one Jev and size                               right 77.71%   alone 67 / 41 / 4%   +5 [-5, +12]   half 88.6%
+  Haiku and size                                 right 78.02%   alone 72 / 46 / 8%   +10 [-1, +19]   half 89.5%
+  WaRF today minus Haiku with a number: at 85% right +14 [-41, +22]; at 90% right -24 [-29, -18]; at 95% right -8 [-15, -2]; surest half +2.4 [+0.7, +4.0]
+
+unread at a loss of 2, 5 and 10% of the defects, 2% defects; difference to WaRF at 5% with its 95% interval
+  WaRF                   30.1 / 44.3 / 56.2%   +0.0 [+0.0, +0.0]
+  one Jev (BOUNDARY)     27.2 / 41.3 / 54.7%   -3.0 [-5.8, +1.1]
+  Haiku with a number    26.7 / 36.4 / 48.7%   -7.9 [-11.5, -2.0]
+  smallest first         9.5 / 25.8 / 39.4%   -18.5 [-24.0, -11.3]
+  WaRF and size          25.1 / 42.9 / 59.4%   -1.4 [-5.5, +3.9]
+  Haiku and size         25.2 / 42.2 / 58.2%   -2.1 [-6.7, +4.6]
+
+by size (added plus removed lines): share of defects | rejected by WaRF, Haiku | right among each one's own surest half: WaRF, Haiku | mean of Haiku's number
+    0 to    5: 1416 changes, 22% defects | 27%, 16% | 88.5% of 697, 89.2% of 869 | 23
+    6 to   20: 1260 changes, 48% defects | 51%, 33% | 85.3% of 524, 78.9% of 588 | 37
+   21 to   60: 855 changes, 71% defects | 76%, 49% | 87.1% of 410, 77.8% of 379 | 49
+   61 to more: 669 changes, 86% defects | 94%, 61% | 91.7% of 469, 79.2% of 264 | 57
+
+within project and class: risk against the logarithm of the size: WaRF 0.41, Haiku 0.25; WaRF against Haiku 0.65, WaRF against BOUNDARY 0.94

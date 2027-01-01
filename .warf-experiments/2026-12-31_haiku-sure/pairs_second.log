@@ -1,0 +1,4 @@
+21,027 pairs, 1899 defects with a partner: WaRF 72.5%, Haiku 72.2%, BOUNDARY 71.4%
+WaRF minus Haiku +0.3 [-2.1, +2.6]
+WaRF alone at 90% on 400 random halves: middle 42%, 5 to 95% of them 36 to 45%; this half 36%, as low or lower in 7% of them
+BOUNDARY alone at 90% on 400 random halves: middle 37%, 5 to 95% of them 33 to 41%; this half 33%, as low or lower in 8% of them

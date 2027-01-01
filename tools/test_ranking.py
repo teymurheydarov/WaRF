@@ -685,6 +685,13 @@ says.update({"F1": (.9, .9, .9), "F2": (.1, .1, .1)})
 for floor, want in (("LOW", 1), ("MEDIUM", 1), ("HIGH", 0)):
     code, doc = warf("HEAD~2..HEAD", "--fail-on", floor)
     check(code == want and doc["summary"]["failing"] == want, f"a REJECT MEDIUM with --fail-on {floor}: exit {code}")
+says.update({"F1": (.95, .95, .95), "F2": (.05, .05, .05)})
+for version, level, want in (("jev-1.16", "HIGH", 1), ("jev-1.14", "MEDIUM", 0)):
+    answered_by = version
+    code, doc = warf("HEAD~2..HEAD", "--fail-on", "HIGH", "--aggregate", "logodds", "--force")
+    check(code == want and [(r["decision"], r["confidence"]) for r in doc["ranking"]] == [("REJECT", level), ("APPROVE", level)],
+          f"logodds without labels on {version}: {level}, exit {code} with --fail-on HIGH")
+answered_by = "jev-1.16.0"
 
 print("\na single commit is as before")
 code, doc = warf("HEAD~1")

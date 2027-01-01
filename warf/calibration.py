@@ -24,6 +24,11 @@ MIN_PER_CLASS_LEARNED  = 20   # learned weights over a panel (docs/spec/learned-
 LEARNED_PRIOR_SD       = 1.0  # every learned coefficient ~ N(0, 1)
 P_FLOOR = 0.01                # the readout has two decimals; keeps |log-odds| <= 4.6
 
+# The versions whose own probabilities give the confidence of a panel without labels. The service calls 1.16
+# typesafe/jev-1.16-20261216 when jev-latest was asked. Another version may mean something else by its probabilities:
+# it is added here only after a measurement as in docs/adr/0005-confidence-without-labels.md.
+MEASURED_VERSION = re.compile(r"(typesafe/)?jev-1\.16(-\d+)?")
+
 # WaRF's own rendering of a decision-model answer (providers.SystemOneProvider).
 # The tag keeps a text agent's prose from ever being read as a probability.
 _DECISION_TAG = "decision model, no reasoning"
@@ -361,6 +366,10 @@ class Calibrator:
                       and sum(1 for _, y in pairs if y == -1) >= MIN_PER_CLASS_DECISION)
             self._fits[key] = fit_platt([r for r, _ in pairs], [y for _, y in pairs]) if enough else None
         return self._fits[key]
+
+    def is_calibrated(self, profile: AgentProfile, provider: str, model: str) -> bool:
+        """Whether this decision seat has enough labels for a fit of its own."""
+        return self._platt(profile, provider, model) is not None
 
     def evidence(self, profile: AgentProfile, vote: int, p_reject: float | None,
                  omega: float, provider: str, model: str) -> tuple[float, str]:

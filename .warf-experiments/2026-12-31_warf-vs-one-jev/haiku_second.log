@@ -1,0 +1,12 @@
+Haiku finds 2609 of 4200 defects, 706 false alarms, 72.65% right; REJECT right 78.7%, APPROVE right 68.7%
+three seats, labels: 76.76%, over Haiku 1143 : 798, +4.11, p 4.9e-15
+two seats, labels: 77.30%, over Haiku 1175 : 785, +4.64, p 1.2e-18
+three seats, no labels: 76.24%, over Haiku 1237 : 936, +3.58, p 1.2e-10
+alone at 90% right: WaRF repaired 42%, with labels 45%, WaRF today 2%
+Haiku, verdict and size, weights from the other five projects: 76.96% right, alone at 90% right 30%
+three seats and size, weights from the other five projects: 78.68% right, alone at 90% right 50%
+changes of equal size, one run, no labels: WaRF of that time 70.92% right, alone at 90% right 25%; Haiku 72.51% right, alone 0%
+a drawn reader of Haiku's strength 1.27: alone at 85/90/95% right 52%, 30%, 10%
+420 defects asked twice, 66 verdicts changed; correlation 0.87
+  three identical readings of a drawn reader: 74.75 against 73.76% right at the best threshold
+Haiku writes 1607 tokens per review; it reads 0.44 tokens per character

@@ -1,7 +1,9 @@
 # Spec: log-odds aggregation (`--aggregate logodds`)
 
-Decision record: [`docs/adr/0001-pool-calibrated-log-odds.md`](../adr/0001-pool-calibrated-log-odds.md).
-Status: implemented on branch `probability-pooling`, revised after an independent review (2026-11-03).
+Decision records: [`docs/adr/0001-pool-calibrated-log-odds.md`](../adr/0001-pool-calibrated-log-odds.md), and for the
+confidence without labels [`docs/adr/0005-confidence-without-labels.md`](../adr/0005-confidence-without-labels.md).
+Status: implemented on branch `probability-pooling`, revised after an independent review (2026-11-03);
+confidence without labels since 2026-12-31.
 `vote` mode (SPECIFICATION.md §2) is unchanged and remains the default.
 
 ## 1. Scope
@@ -97,6 +99,9 @@ Each vote `i` contributes evidence `e_i` in natural log-likelihood-ratio units:
     model is not asked, so disagreement cannot be known.
   - **with `no_early_stop`,** every agent is asked and the first crossing is the verdict, as in
     `vote` mode.
+  - **none while the seats' mean can still give the confidence** (below), because it takes every seat's answer: every vote
+    so far counts in it, and every seat still to be asked can. The version of a seat to come is the one that already
+    answered to its name in this review, else the one in the log (§5).
 - **Threshold:** `τ_d = logit((1 + θ_d) / 2)`, which gives LOGIC 0, SECURITY +0.405 and PERFORMANCE
   −0.201.
   - τ is a threshold on evidence at prior odds 1:1. The base rate of clean changes is not added,
@@ -107,7 +112,17 @@ Each vote `i` contributes evidence `e_i` in natural log-likelihood-ratio units:
 - **Pool exhausted:**
   - APPROVE if Λ ≥ τ, else REJECT;
   - LOW if `|Λ − τ| < ln 2` or the models disagree (as above), else MEDIUM.
-- **What this means for an uncalibrated agent at ω = 0.5:** its evidence is at most `+0.490`
+- **Confidence without labels (ADR 0005):** the mean of the seats' uncapped log-odds, $m = \frac{1}{n}\sum_i r_i$, gives the
+  confidence instead of $\Lambda$. The verdict and the score still come from $\Lambda$, which now holds every seat's vote.
+  - **LOW** if $|m - \tau| < \ln 2$, or if $m$ lies on the other side of $\tau$ than the verdict; **HIGH** if $m \ge A$ or
+    $m \le B$; **MEDIUM** otherwise. The disagreement rule is not used.
+  - **When:** no crossing of $\Lambda$ has decided the review (above), every vote is `capped` (§3) and was cast by a
+    measured version (`calibration.MEASURED_VERSION`: Jev 1.16, named or behind `jev-latest`), the input is a change with
+    added lines, without `--commit-context`, and no seat was shown other evidence. One vote that does not fit, such as a
+    calibrated seat, a text agent, Laya or SAST, and $\Lambda$ gives the confidence, with its early stop.
+  - **Why the version counts:** another model may mean something else by its probabilities. Laya's would give HIGH
+    verdicts of which 80% are right, Jev 1.16's 91%.
+- **What this means for another uncalibrated agent at $\omega = 0.5$:** its evidence is at most `+0.490`
   (APPROVE) or `−0.627` (REJECT).
   - **LOGIC:** a single model stays at LOW. It reaches MEDIUM once ω > 0.553 (REJECT) or ω > 0.707
     (APPROVE).
@@ -115,7 +130,8 @@ Each vote `i` contributes evidence `e_i` in natural log-likelihood-ratio units:
     unanimous APPROVE is at most LOW, and below ω ≈ 0.413 it becomes REJECT.
   - **PERFORMANCE:** REJECT stays LOW; APPROVE is LOW up to ω ≈ 0.501, then MEDIUM.
   - These follow from comparing weak, uncalibrated evidence with a non-zero τ and are intended: a
-    reviewer without a track record cannot approve security code with confidence.
+    reviewer without a track record cannot approve security code with confidence. For Jev 1.16 the 8,400 changes of
+    ADR 0005 are that record.
 - **`normalised_score`:** `2 · σ(Λ − τ) − 1`, in [−1, 1] with its threshold at **0**, not at θ. The
   record logs `tau` next to `theta` (§6).
 
@@ -172,6 +188,8 @@ In `logodds` mode the session record gains:
 
 - `"aggregate": "logodds"`;
 - `"tau"`, the decision threshold of §4;
+- `"mean_logodds"`, $m$ of §4 to 4 decimals, only when it gave the confidence. `sprt_fired` is then false, also at HIGH:
+  every seat was asked, and the HIGH is not from $\Lambda$;
 - on each vote:
   - `"p_reject"` (`null` without a usable readout);
   - `"evidence"` (`e_i`, rounded to 4 decimals);
@@ -265,17 +283,39 @@ p(APPROVE)=0.12  p(REJECT)=0.88  confidence=0.76  [jev-1.13.0: decision model, n
     - the assumed version comes from the last logged answer through the alias, not from a vote of the
       same seat while it was pinned.
 
+15. **Confidence without labels** (§4):
+    - LOW, MEDIUM and HIGH on both sides and just inside each limit, with $\tau$ in SECURITY, and LOW when the mean
+      contradicts the verdict;
+    - verdict, $\Lambda$ and score unchanged on 300 random answers at $\omega = 0.5$;
+    - every vote counts alike in the mean, whatever its weight and question, and two seats against the third are no LOW;
+    - the mean is in the log and equals the risk list's number, and `sprt_fired` is false;
+    - it holds for `jev-latest` answered by 1.16, for one seat alone, with `--no-early-stop`, after a seat or a text agent
+      has timed out, and for `learned` mode without labels, also when the alias moves during the review;
+    - it does not hold for another version, an alias whose version is not named, Laya, a text agent, a SAST vote,
+      `--commit-context`, a whole file, a pure deletion or a calibrated seat, nor when only the first or only the last seat
+      is on another version or shown other evidence;
+    - no early stop at $\omega = 0.9$, where the capped evidence alone would cross $B$ after two seats;
+    - but the early stop as before when a seat still to be asked cannot count, be it the last one or not: text agents, a
+      calibrated seat, a seat shown other evidence, a seat on another version by the log;
+    - `vote` mode as before;
+    - `--fail-on HIGH` fails on a REJECT HIGH without labels (`tools/test_ranking.py`).
+
 `.warf-experiments/logodds-replay/mutants.py` breaks the code eleven ways, one at a time, in a copy
 of the package (calibration scope, the early-stop test, disagreement, readout check, contradiction
 check, log decoding, mean versus sum, base rate, τ, persona filter, CLI check). The tests catch
 11 of 11. `mutants_evidence.py` breaks the evidence-source change ten ways (pooling, early stop, refusal,
 seat input, both again in vote mode only, debate refusing every seat, log write, a log key on
-untagged votes, calibration); the tests catch all ten.
+untagged votes, calibration); the tests catch all ten. `.warf-experiments/2026-12-31_level-without-labels/mutants.py`
+breaks the confidence without labels 44 ways; the tests catch all 44.
 
 ## 10. Known limitations
 
 - **An alias and the version behind it are two names:** in one panel, a seat on `jev-latest` and one on
   `jev-1.16` count as two models, and neither calibrates from the other's votes.
+- **The confidence without labels was measured on changes of six C++ projects,** each with its own project context and
+  checklist. Other questions, personas and languages use the same limits unmeasured.
+- **A whole file that holds a patch,** such as a test with a diff in a string, counts as a change with added lines, for
+  LOCATE and for the confidence without labels.
 - **Only `jev` and `laya` report the version that answered.** A moving alias of a text provider
   (`claude-...-latest`) is still logged as requested.
 - **Dashboards:** `dashboard.html` and `slide06` draw every session as a `vote`-mode ω·LLR trace,

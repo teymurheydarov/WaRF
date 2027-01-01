@@ -1,0 +1,7 @@
+answers of 25 December, as WaRF printed them: LOW 1509 changes, 58.1% right, MEDIUM 6891 changes, 80.1% right
+the surest 82% of each project's changes by another order: WaRF, uncapped order 80.8%, BOUNDARY 77.7%, LOCATE 78.9%, CHECKLIST 78.4%
+a printed level from the uncapped mean, the same limits for every project (|mean log-odds| of the three seats):
+  below 0.4   1109 changes (13%), right 53.6%, projects 48.5 to 58.7%; REJECT right 50.4%, APPROVE right 58.1%
+  0.4 to 1    1643 changes (20%), right 62.4%, projects 58.9 to 64.5%; REJECT right 60.9%, APPROVE right 64.2%
+  1 to 2      2199 changes (26%), right 76.3%, projects 72.8 to 82.1%; REJECT right 71.8%, APPROVE right 80.5%
+  above 2     3449 changes (41%), right 89.8%, projects 86.2 to 93.2%; REJECT right 87.3%, APPROVE right 93.4%

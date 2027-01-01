@@ -1,0 +1,9 @@
+Which seats, on each stored set of answers? Right decisions with labels | without labels, WaRF's rule
+  old versions           B 74.63|71.00  L 75.63|70.65  C 72.26|71.96  B+L 76.20|74.12  B+C 74.33|72.21  L+C 75.63|72.71  B+L+C 75.88|74.06
+      BOUNDARY + LOCATE against all three: +0.32 [-0.08, +0.72]  162 : 135  p 0.13
+  1.16, with the text    B 75.11|73.29  L 76.55|74.58  C 74.75|74.02  B+L 77.10|75.64  B+C 75.68|74.31  L+C 76.60|74.30  B+L+C 76.65|76.12
+      BOUNDARY + LOCATE against all three: +0.44 [+0.03, +0.85]  174 : 137  p 0.041
+  1.16, diff alone       B 75.70|73.40  L 76.07|73.81  C 74.86|74.10  B+L 77.15|75.18  B+C 76.05|74.56  L+C 76.62|73.86  B+L+C 76.94|75.88
+      BOUNDARY + LOCATE against all three: +0.21 [-0.19, +0.62]  160 : 142  p 0.33
+  1.16, 29 December      B 75.39|73.67  L 76.17|74.05  C 74.82|74.40  B+L 77.30|75.63  B+C 75.85|74.63  L+C 76.65|74.20  B+L+C 76.76|76.24
+      BOUNDARY + LOCATE against all three: +0.54 [+0.13, +0.94]  172 : 127  p 0.011

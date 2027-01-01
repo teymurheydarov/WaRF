@@ -1,0 +1,35 @@
+panel 76.76%, d 1.462 (from the evidence itself 1.478). Planted readers as strong as BOUNDARY; for each size of the probe the middle 90% of the predicted gain
+over 400 draws and the share of the draws in which it reaches +1.5
+
+100 defects and 100 clean changes
+  correlation 0.85, true gain +0.32    +0.00 to +1.64   8%
+  correlation 0.75, true gain +0.89    +0.09 to +2.52   24%
+  correlation 0.70, true gain +1.21    +0.32 to +3.59   43%
+  correlation 0.65, true gain +1.54    +0.41 to +3.55   55%
+  correlation 0.60, true gain +1.88    +0.51 to +4.31   68%
+  correlation 0.55, true gain +2.25    +0.76 to +4.78   75%
+  correlation 0.50, true gain +2.62    +0.96 to +4.93   86%
+  LOCATE 1.14, stored                  +0.01 to +1.59   7%
+  BOUNDARY 1.13, stored                +0.01 to +1.78   8%
+
+200 defects and 200 clean changes
+  correlation 0.85, true gain +0.32    +0.05 to +1.23   2%
+  correlation 0.75, true gain +0.89    +0.24 to +1.94   15%
+  correlation 0.70, true gain +1.21    +0.57 to +2.47   40%
+  correlation 0.65, true gain +1.54    +0.74 to +2.93   55%
+  correlation 0.60, true gain +1.88    +0.87 to +3.16   68%
+  correlation 0.55, true gain +2.25    +1.22 to +3.73   88%
+  correlation 0.50, true gain +2.62    +1.40 to +4.52   93%
+  LOCATE 1.14, stored                  +0.05 to +1.32   3%
+  BOUNDARY 1.13, stored                +0.05 to +1.25   2%
+
+300 defects and 300 clean changes
+  correlation 0.85, true gain +0.32    +0.10 to +1.07   0%
+  correlation 0.75, true gain +0.89    +0.33 to +1.62   8%
+  correlation 0.70, true gain +1.21    +0.56 to +2.27   33%
+  correlation 0.65, true gain +1.54    +0.74 to +2.80   59%
+  correlation 0.60, true gain +1.88    +0.98 to +2.96   75%
+  correlation 0.55, true gain +2.25    +1.38 to +3.69   90%
+  correlation 0.50, true gain +2.62    +1.58 to +3.92   96%
+  LOCATE 1.14, stored                  +0.09 to +1.04   0%
+  BOUNDARY 1.13, stored                +0.10 to +1.07   0%

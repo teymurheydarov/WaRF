@@ -1,0 +1,37 @@
+second reader            alone    correlation with the panel   d2/d1   predicted together   decisions that differ from the panel's
+  BOUNDARY 1.13            74.63%   0.747   0.907   77.39% (+0.63)   17.1%
+  LOCATE 1.14              75.63%   0.755   0.950   77.72% (+0.96)   16.7%
+  CHECKLIST 1.14           72.26%   0.747   0.808   76.85% (+0.09)   18.3%
+  old panel                75.88%   0.804   0.961   77.52% (+0.75)   14.9%
+  B, L on the other form   77.00%   0.958   1.011   77.13% (+0.37)   6.1%
+  BOUNDARY and LOCATE on 1.16 decide differently on 13.3% of the changes
+
+questions to one version only: the model of equal seats
+  1 seats: 75.46%
+  2 seats: 76.41%
+  3 seats: 76.75%   (measured 76.76%)
+  5 seats: 77.03%
+  10 seats: 77.24%
+  inf seats: 77.46%
+  mean strength 1.378, mean correlation 0.835
+
+the same at equal size, type and project (AUC)
+  BOUNDARY 1.13    AUC 69.6   correlation 0.680   d2/d1 0.757   predicted together 75.2 against 75.1
+  LOCATE 1.14      AUC 70.7   correlation 0.695   d2/d1 0.804   predicted together 75.3 against 75.1
+  old panel        AUC 71.0   correlation 0.753   d2/d1 0.818   predicted together 75.2 against 75.1
+
+how different must a fourth reading be? As strong as BOUNDARY; gain over the panel by its correlation with the panel
+  0.90: +0.09
+  0.80: +0.59
+  0.70: +1.21
+  0.65: +1.54
+  0.60: +1.88
+  0.50: +2.62
+
+from the share of different decisions to the correlation of the errors, two readers as strong as BOUNDARY: 11%: 0.91, 13%: 0.88, 17%: 0.80, 22%: 0.66
+
+lead of the panel over one Jev by the size of the change (added plus removed lines), balanced accuracy in %
+    0 to    5: 625 defects, 2171 clean; with labels panel 68.8, BOUNDARY 67.6, LOCATE 68.3; without 70.3, 65.8, 70.5
+    6 to   20: 1202 defects, 1287 clean; with labels panel 71.1, BOUNDARY 69.3, LOCATE 71.9; without 71.5, 68.0, 71.2
+   21 to   60: 1223 defects, 539 clean; with labels panel 69.1, BOUNDARY 69.2, LOCATE 67.8; without 67.5, 67.4, 65.6
+   61 to more: 1150 defects, 203 clean; with labels panel 62.5, BOUNDARY 62.9, LOCATE 62.5; without 59.4, 64.8, 59.4

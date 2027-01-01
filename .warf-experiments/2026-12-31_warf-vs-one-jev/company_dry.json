@@ -1,0 +1,49 @@
+{
+ "targets": 400,
+ "calls": 1200,
+ "characters": 28444502,
+ "tokens per character": 0.3066924895992411,
+ "tokens": 8723715,
+ "dollars": 0.18319801780960246,
+ "longest call, tokens": 19864,
+ "different companions": 2224,
+ "most calls with one companion": 9,
+ "projects": {
+  "blender": {
+   "targets": 96,
+   "calls": 288,
+   "characters": 6582907,
+   "groups with two changes of one file": 0
+  },
+  "krita": {
+   "targets": 96,
+   "calls": 288,
+   "characters": 6293090,
+   "groups with two changes of one file": 0
+  },
+  "cataclysm": {
+   "targets": 88,
+   "calls": 264,
+   "characters": 7044416,
+   "groups with two changes of one file": 12
+  },
+  "rdb": {
+   "targets": 40,
+   "calls": 120,
+   "characters": 3317225,
+   "groups with two changes of one file": 3
+  },
+  "ddb": {
+   "targets": 40,
+   "calls": 120,
+   "characters": 2554945,
+   "groups with two changes of one file": 1
+  },
+  "pp": {
+   "targets": 40,
+   "calls": 120,
+   "characters": 2651919,
+   "groups with two changes of one file": 2
+  }
+ }
+}

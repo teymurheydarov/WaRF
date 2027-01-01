@@ -60,10 +60,16 @@ Field notes that matter when parsing:
 - **`vote` is an integer** (`+1` approve, `-1` reject). The human-readable string is
   in **`label`**. Comparing `vote` against `"REJECT"` will never match.
 - **`votes` is ordered by descending ω** — heaviest-weighted agent first.
-- **`sprt_fired`** is `true` exactly when `confidence == "HIGH"`. It is the
+- **`sprt_fired`** is `true` exactly when `confidence == "HIGH"`, except next to
+  `mean_logodds` (below). It is the
   mechanical fact behind the label: the boundary was crossed and — unless
   `--no-early-stop` was given (§10), or the session has `"aggregate": "learned"`,
   which always asks every seat — the review stopped there.
+- **`mean_logodds`** appears only when it, and not `sprt_lambda`, gave the `confidence`: a
+  Jev 1.16 panel without labels, with `--aggregate logodds` (§3). Every seat was asked and
+  `sprt_fired` is `false`, also at `HIGH`. `sprt_lambda` then gives only the verdict: it may lie
+  inside the boundaries at `HIGH` or beyond one at `MEDIUM` and `LOW`, and votes may follow a
+  crossing. None of this is a contradiction.
 - **`normalised_score`** is the weighted-average fallback and is `null` on many
   boundary-crossing sessions. Do not rely on it being present.
 - **`provider`, `model`, `persona`** on each vote record which backend answered and
@@ -130,6 +136,7 @@ The other options are not compared: an earlier session counts whatever `--domain
 `--agents`, `--max-agents`, `--debate`, `--sast` or `--commit-context` it ran with, and
 whatever `warf_context.md` said. After changing one of these, review again with
 `review-commit --force`, or for a directory with a fresh data directory (`WARF_HOME`).
+The same goes for an update of WaRF: an earlier session keeps the `confidence` it was given then.
 
 ---
 
@@ -201,6 +208,33 @@ Note that `MEDIUM` and `LOW` are the *same* mechanical situation — no boundary
 crossed. They differ only in how far the weighted average sat from the threshold.
 Neither carries the statistical guarantee that `HIGH` does.
 
+### Jev 1.16 without labels
+
+With `--aggregate logodds`, a panel whose votes all come from Jev 1.16 needs no labels for its
+confidence. Until a seat is calibrated (10 changes labelled `APPROVE` and 10 labelled `REJECT`,
+§7), the mean of the probabilities the seats state, as log-odds (`mean_logodds`), is compared
+with the same two boundaries:
+
+- **`HIGH`** — the mean is beyond a boundary: at least `+2.890` (approve) or at most
+  `−2.251` (reject), about 5% or 90% for REJECT.
+- **`LOW`** — the mean is near the threshold, or contradicts the verdict.
+- **`MEDIUM`** — in between.
+
+This holds for changes with added lines (`review-commit` without `--commit-context`), not for
+whole files. A change is one file of one commit. Measured on 8,400 changes of six C++ projects,
+half of them defects: `HIGH` 91% right, `MEDIUM` 76%, `LOW` 57%. Real changes hold fewer
+defects, and then the two `HIGH` verdicts differ. Of 1,000 changes with 20 defects:
+
+| Verdict | Changes | Defects among them |
+|---|---|---|
+| `APPROVE` `HIGH` | 182 | 0.1 |
+| `REJECT` `HIGH`  | 62  | 8 |
+
+So an `APPROVE HIGH` hardly ever hid a defect, though Jev may have known later fixes of these
+projects. A `REJECT HIGH` blocks as §2 says, but tell the human that most such changes turn out
+clean: it is a reason to look, not a proof. One such file fails the whole run, so the more files
+a commit has, the more often the gate stops it: about one commit in four at five independent files.
+
 ### Observed accuracy on the reference corpus
 
 Measured on 62 oracle-labelled sessions (`psf/requests`, Claude Haiku agents):
@@ -219,7 +253,7 @@ no coherent signal.
 > A fresh install starts at uniform weights (ω = 0.5 for every agent) and its
 > confidence bands are **not yet calibrated**. They become meaningful only as oracle
 > labels accumulate — see §7. Until then, treat `HIGH` as "the panel agreed early",
-> not as "75% likely correct".
+> not as "75% likely correct". Only a session with `mean_logodds` needs no labels (above).
 
 ---
 
@@ -229,7 +263,7 @@ The boundaries are deliberately asymmetric: `|λ_B| = 2.251` vs `λ_A = 2.890`, 
 REJECT vote carries more log-likelihood weight than an APPROVE vote
 (`≈ −1.253` vs `≈ +0.981`).
 
-Consequences an agent should know:
+Consequences an agent should know (for a Jev 1.16 panel without labels, §3 holds instead):
 
 - `HIGH REJECT` is reachable with **three** agreeing agents once their weights
   average ω ≥ 0.60; at the uniform ω = 0.5 of a fresh install it takes four.
@@ -314,7 +348,7 @@ under `--json`) rather than guessing.
 
 This is what makes WaRF improve. Each labelled outcome updates the Beta posterior for
 every agent that voted, per domain. Without labels, weights stay at their priors and
-the confidence bands never calibrate.
+the confidence bands never calibrate (only Jev 1.16 has bands without them, §3).
 
 When the session included a debate round, the **Round-2** votes are scored, not
 Round-1 — the oracle credits each agent's final position, not its opening one.
@@ -417,13 +451,14 @@ warf providers                                     # which model backend answers
 `--max-agents 3` caps the reachable λ. With three agents `HIGH APPROVE` becomes
 effectively unreachable (§4), so a run capped this way will never clear a
 `--fail-on HIGH` gate on merit — it can only fail or return `MEDIUM`. Use it for a
-fast screen, not for a merge gate.
+fast screen, not for a merge gate. (Three seats on Jev 1.16 without labels do reach
+`HIGH`, §3.)
 
 `--no-early-stop` keeps polling after a boundary is crossed. The verdict is
 unchanged — the first crossing decides — and every agent votes. `sprt_lambda` then
 sums *all* the votes, so a late dissent can leave it back inside the boundaries on a
-session that is nevertheless `HIGH`: read `confidence` / `sprt_fired`, never infer
-them from λ. The same applies to the debate round's own `sprt_lambda`. Use the flag
+session that is nevertheless `HIGH`: read `confidence`, never infer it from
+`sprt_lambda`. The same applies to the debate round's own `sprt_lambda`. Use the flag
 when measuring per-agent behaviour (early stopping under-samples low-weight agents),
 never to "get more opinions" on a verdict that is already decided.
 

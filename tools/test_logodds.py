@@ -31,7 +31,8 @@ from warf.calibration import (  # noqa: E402
     Calibrator, fit_platt, p_reject_from_text,
 )
 from warf.logger import session_dict  # noqa: E402
-from warf.state import AgentProfile, load_profiles, persona_hash, save_profiles  # noqa: E402
+from warf.ranking import risk  # noqa: E402
+from warf.state import AgentProfile, DomainWeight, load_profiles, persona_hash, save_profiles  # noqa: E402
 
 
 def check(cond, what):
@@ -430,8 +431,194 @@ calls.clear()
 r = run_with({"F": -3.0, "W": 1.0}, ev, seat_inputs=WHOLE)
 check(len(calls) == 1 and r.confidence is Confidence.HIGH, f"file seat -3.0 stops alone: {len(calls)} call(s), {r.confidence.value}")
 
-# The CLI refuses --debate with --aggregate logodds before reviewing anything.
+print("\n=== the confidence without labels ===")
 import subprocess  # noqa: E402
+PATCH = "@@ -1,1 +1,2 @@\n a\n+b\n"
+V16, V17 = "typesafe/jev-1.16-20261216", "typesafe/jev-1.17-20270301"
+
+
+def seat(name, question=None, provider="jev", model="jev-1.16", omega=.5):
+    return AgentProfile(name=name, persona=f"P {name}", provider=provider, model=model, question=question,
+                        persona_hash=persona_hash(f"P {name}"),
+                        weights={d: DomainWeight(20 * omega, 20 * (1 - omega)) for d in ("LOGIC", "SECURITY", "PERFORMANCE")})
+
+
+def text_agent(name, omega=.5, model="haiku"):
+    return seat(name, provider="claude_cli", model=model, omega=omega)
+
+
+def three(**kw):
+    """The documented panel."""
+    return [seat("BOUNDARY", **kw), seat("LOCATE", "locate", **kw), seat("CHECKLIST", "check", **kw)]
+
+
+def review(ps, panel=None, domain="LOGIC", answered=None, code=PATCH, history=empty_log, aggregate="logodds", **kw):
+    """The record of a review whose seats state these p(REJECT). A text agent only gives the verdict; None is a timeout."""
+    panel = panel or three()
+    says = dict(zip((s.persona for s in panel), ps))
+
+    def answer(persona, code, domain, **kw):
+        calls.append(persona)
+        if says[persona] is None:
+            raise subprocess.TimeoutExpired("stub", 1)
+        verdict, reasoning = readout(says[persona]).split("\n", 1)
+        return (-1 if verdict == "REJECT" else 1, reasoning if kw["provider"] != "claude_cli" else "prose", 1, 1, kw["provider"],
+                answered if answered and kw["model"] == "jev-latest" else kw["model"])
+
+    calls.clear()
+    orchestrator._call_agent = answer
+    save_profiles(profiles_path, panel)
+    return session_dict(orchestrator.run_review(code, domain, profiles_path, verbose=False, aggregate=aggregate,
+                                                log_path=history, **kw), "x.cc")
+
+
+def level(rec):
+    return f"{rec['decision']} {rec['confidence']}"
+
+
+def mean_of(ps):
+    ps = [p for p in ps if p is not None]
+    return sum(logit(1 - p) for p in ps) / len(ps)
+
+
+def labelled_log(name, names, n, model="jev-1.16", **kw):
+    """A log with n labels of each class for these seats of the documented panel; kw goes into every vote."""
+    write_log(Path(_HOME) / name, [
+        {"votes": [{"agent": s.name, "vote": y, "persona": s.persona_hash, "provider": "jev", "model": model, **kw,
+                    "reasoning": readout(.2 if y > 0 else .8).split("\n", 1)[1], **({"question": s.question} if s.question else {})}
+                   for s in three() if s.name in names],
+         "oracle": {"type": "DEVELOPER", "x_star": y}} for y in (1, -1) for _ in range(n)])
+    return Path(_HOME) / name
+
+
+ALL = ("BOUNDARY", "LOCATE", "CHECKLIST")
+
+
+# The mean of the seats' uncapped log-odds gives the level: B = -2.25, A = +2.89, LOW within ln 2 of τ.
+for ps, domain, want in (((.95, .90, .95), "LOGIC", "REJECT HIGH"), ((.80, .80, .80), "LOGIC", "REJECT MEDIUM"),
+                         ((.60, .60, .60), "LOGIC", "REJECT LOW"), ((.05, .05, .05), "LOGIC", "APPROVE HIGH"),
+                         ((.06, .06, .06), "LOGIC", "APPROVE MEDIUM"), ((.40, .40, .40), "LOGIC", "APPROVE LOW"),
+                         ((.30, .30, .30), "LOGIC", "APPROVE MEDIUM"), ((.30, .30, .30), "SECURITY", "APPROVE LOW"),
+                         ((.05, .05, .05), "SECURITY", "APPROVE HIGH"),
+                         # just inside each limit: ln 2 = 0.693, B, A
+                         ((.35, .35, .35), "LOGIC", "APPROVE LOW"), ((.90, .90, .91), "LOGIC", "REJECT MEDIUM"),
+                         ((.05, .06, .05), "LOGIC", "APPROVE MEDIUM"),
+                         # two seats against the third: the mean says how much that weighs, no rule of its own
+                         ((.95, .95, .20), "LOGIC", "REJECT MEDIUM")):
+    rec = review(ps, domain=domain)
+    check(level(rec) == want, f"{domain}, p(REJECT) {ps}: mean {mean_of(ps):+.2f} -> {level(rec)}, want {want}")
+    check(close(rec.get("mean_logodds", 9), mean_of(ps), 1e-4) and close(risk(rec), logodds_tau(domain) - mean_of(ps)),
+          "  the mean is in the record, and is the risk list's")
+    check(rec["sprt_fired"] is False and len(calls) == 3, "  every seat was asked, and Λ crossed no boundary: sprt_fired is false")
+for what, ps, panel in (("of weight 0.9, 0.5 and 0.5", (.60, .95, .95), three(omega=.9)[:1] + three()[1:]),
+                        ("of which two have the same question", (.95, .95, .60), [seat("BOUNDARY"), seat("SECOND"), three()[1]])):
+    rec = review(ps, panel=panel)
+    check(rec.get("mean_logodds") == -2.0981, f"seats {what} count alike in the mean: {rec.get('mean_logodds')}")
+rec = review((.99, .40, .40))
+check(level(rec) == "APPROVE LOW", f"two weak APPROVEs outvote p(REJECT) 0.99, the mean {mean_of((.99, .4, .4)):+.2f} "
+                                   f"says REJECT: {level(rec)}")
+
+# Only the level: verdict, Λ and score are those of the capped evidence, as before.
+rng = random.Random(11)
+for domain in ("LOGIC", "SECURITY", "PERFORMANCE"):
+    changed = 0
+    for _ in range(100):
+        ps = [rng.randint(1, 99) / 100 for _ in range(3)]
+        rec = review(ps, domain=domain)
+        lam = sum(capped_evidence(logit(1 - p), .5) for p in ps)
+        want, _, score = logodds_decision(lam, {}, domain)
+        changed += not (rec["decision"] == want.value and close(rec["sprt_lambda"], lam, 1e-4)
+                        and close(rec["normalised_score"], score, 1e-4))
+    check(changed == 0, f"{domain}: verdict, Λ and score unchanged on 100 random answers ({changed} changed)")
+
+# Where it was measured, and only there: else as before, never HIGH without labels.
+strong = (.95, .95, .95)
+for what, kw in (("jev-latest, answered by 1.16", dict(panel=three(model="jev-latest"), answered=V16)),
+                 ("the BOUNDARY seat alone", dict(agents=["BOUNDARY"])),
+                 ("no early stop asked for", dict(no_early_stop=True)),
+                 ("learned mode without labels", dict(aggregate="learned")),
+                 ("learned mode, jev-latest moved from labelled 1.14 to 1.16",
+                  dict(aggregate="learned", panel=three(model="jev-latest"), answered=V16,
+                       history=labelled_log("moved.jsonl", ALL, 20, model="typesafe/jev-1.14-20260801", asked_model="jev-latest")))):
+    rec = review(strong, **kw)
+    check(level(rec) == "REJECT HIGH" and rec.get("mean_logodds") == -2.9444, f"{what}: {level(rec)}")
+for what, ps, kw in (("one seat timed out, the mean of the other two", (.95, None, .95), {}),
+                     ("a text agent timed out, the mean of the three seats", strong + (None,), dict(panel=three() + [text_agent("HAIKU")]))):
+    rec = review(ps, **kw)
+    check(level(rec) == "REJECT HIGH" and rec.get("mean_logodds") == -2.9444 and len(rec["votes"]) == len(ps) - 1, f"{what}: {level(rec)}")
+sees_commit, sees_commit_last = three(), three()
+sees_commit[0].evidence = sees_commit_last[2].evidence = "whole-commit"
+for what, kw in (("jev-1.14", dict(panel=three(model="jev-1.14"))),
+                 ("jev-latest, answered by the next version", dict(panel=three(model="jev-latest"), answered=V17)),
+                 ("jev-latest, the version not named", dict(panel=three(model="jev-latest"))),
+                 ("a name that only begins alike", dict(panel=three(model="jev-1.160"))),
+                 ("the first seat on jev-1.14", dict(panel=[seat("BOUNDARY", model="jev-1.14")] + three()[1:])),
+                 ("the last seat on jev-1.14", dict(panel=three()[:2] + [seat("CHECKLIST", "check", model="jev-1.14")])),
+                 ("Laya in the panel", dict(panel=[seat("BOUNDARY", provider="laya", model="multilingual")] + three()[1:])),
+                 ("a text agent in the panel", dict(panel=[text_agent("BOUNDARY")] + three()[1:])),
+                 ("the first seat shown the whole commit", dict(panel=sees_commit, seat_inputs=WHOLE)),
+                 ("the last seat shown the whole commit", dict(panel=sees_commit_last, seat_inputs=WHOLE)),
+                 ("every seat shown the commit's other files", dict(commit_context="the other files"))):
+    rec = review(strong, **kw)
+    check(level(rec) == "REJECT MEDIUM" and "mean_logodds" not in rec, f"{what}: as before, {level(rec)}")
+for what, code in (("a whole file", "a\nb\n"), ("a pure deletion", "@@ -1,2 +1,1 @@\n a\n-b\n")):
+    rec = review(strong, code=code)
+    check(len(rec["votes"]) == 2 and level(rec) == "REJECT MEDIUM" and "mean_logodds" not in rec, f"{what}: as before, {level(rec)}")
+real_bandit = orchestrator.bandit_vote
+orchestrator.bandit_vote = lambda path: (1, "clean", 0, 0)
+rec = review((.05, .05, .05), domain="SECURITY", sast_path=Path(_HOME) / "x.py")
+orchestrator.bandit_vote = real_bandit
+check(len(rec["votes"]) == 4 and rec["confidence"] == "MEDIUM" and "mean_logodds" not in rec, f"a SAST vote: as before, {level(rec)}")
+
+# The first labels raise ω, and Λ of capped votes can cross B: still no early stop, and the level is the mean's.
+latest_last = three(omega=.9)[:2] + [seat("CHECKLIST", "check", model="jev-latest")]
+for what, ps, want, kw in (("", (.85, .85, .85), "REJECT MEDIUM", dict(panel=three(omega=.9))),
+                           ("", strong, "REJECT HIGH", dict(panel=three(omega=.9))),
+                           ("", (.95, .95, .20), "REJECT MEDIUM", dict(panel=three(omega=.9))),
+                           (", a text agent timed out before them", (None, .85, .85, .85), "REJECT MEDIUM",
+                            dict(panel=[text_agent("HAIKU", .95)] + three(omega=.9))),
+                           (", the last seat on jev-latest, by the log 1.16", (.85, .85, .85), "REJECT MEDIUM",
+                            dict(panel=latest_last, answered=V16, history=labelled_log("is16.jsonl", ("CHECKLIST",), 1, V16, asked_model="jev-latest"))),
+                           (", jev-latest was 1.17 in the log and answers as 1.16 now", (.85, .85, .85), "REJECT MEDIUM",
+                            dict(panel=three(omega=.9, model="jev-latest"), answered=V16,
+                                 history=labelled_log("was17.jsonl", ALL, 1, V17, asked_model="jev-latest")))):
+    rec = review(ps, **kw)
+    check(len(calls) == len(ps) and level(rec) == want and "mean_logodds" in rec,
+          f"ω 0.9{what}, p(REJECT) {ps}: {len(calls)} seats asked, Λ {rec['sprt_lambda']:+.2f}, mean {mean_of(ps):+.2f} -> {level(rec)}")
+
+# A seat still to be asked that cannot count in the mean: Λ stops the review as before, whatever the votes so far would give.
+tag_last = three(omega=.9)
+tag_last[2].evidence = "whole-commit"
+for what, asked, ps, kw in (
+        ("a text agent after three seats", 3, strong + (.05,), dict(panel=three(omega=.6) + [text_agent("HAIKU")])),
+        ("a text agent after two that reject", 2, (.95, .95, .20, .05), dict(panel=three(omega=.9) + [text_agent("HAIKU")])),
+        ("a text agent after three seats, no early stop", 4, strong + (.05,),
+         dict(panel=three(omega=.7) + [text_agent("HAIKU")], no_early_stop=True)),
+        ("a text agent before the last seat", 2, (.95, .95, .05, .05), dict(panel=three(omega=.9)[:2] + [text_agent("HAIKU", .8)] + three()[2:])),
+        ("three text models that would approve", 2, (.95, .95, .05, .05, .05),
+         dict(panel=three(omega=.9)[:2] + [text_agent(m, .8, m) for m in ("haiku", "sonnet", "opus")])),
+        ("a calibrated seat last", 2, (.95, .95, .05),
+         dict(panel=three(omega=.9)[:2] + three()[2:], history=labelled_log("last.jsonl", ("CHECKLIST",), 20))),
+        ("a calibrated seat on jev-latest last", 2, (.95, .95, .05),
+         dict(panel=latest_last, answered=V16, history=labelled_log("last_alias.jsonl", ("CHECKLIST",), 20, V16, asked_model="jev-latest"))),
+        ("a seat shown the whole commit last", 2, (.95, .95, .05), dict(panel=tag_last, seat_inputs=WHOLE)),
+        ("a seat on jev-latest last, by the log 1.17", 2, (.95, .95, .05),
+         dict(panel=latest_last, history=labelled_log("is17.jsonl", ("CHECKLIST",), 1, V17, asked_model="jev-latest")))):
+    rec = review(ps, **kw)
+    check(level(rec) == "REJECT HIGH" and len(calls) == asked and rec["sprt_fired"] is True and "mean_logodds" not in rec,
+          f"{what}: as before, {level(rec)} after {len(calls)} seats, want {asked}")
+
+rec = review(strong, panel=three(omega=.9), aggregate="vote")
+check(level(rec) == "REJECT HIGH" and len(calls) == 2 and rec["sprt_fired"] is True and "mean_logodds" not in rec,
+      f"vote mode: as before, {level(rec)} after {len(calls)} seats")
+
+# Once a seat is calibrated, Λ decides the level.
+for who in (ALL, ("CHECKLIST",)):
+    rec = review((.80, .80, .80), history=labelled_log("calibrated.jsonl", who, 20))
+    check(level(rec) == "REJECT HIGH" and rec["sprt_lambda"] < B and rec["sprt_fired"] is True and "mean_logodds" not in rec,
+          f"calibrated {', '.join(who)}: Λ {rec['sprt_lambda']:+.2f} -> {level(rec)}")
+
+# The CLI refuses --debate with --aggregate logodds before reviewing anything.
 target = Path(_HOME) / "x.py"
 target.write_text("x = 1\n", encoding="utf-8")
 proc = subprocess.run([sys.executable, "-B", "-m", "warf", "review", str(target), "--aggregate", "logodds", "--debate"],
